@@ -14,6 +14,7 @@ import SkillPage, {
 import { AdPlaceholder } from "../src/components/AdPlaceholder";
 import { SITE_URL } from "../src/config/siteConfig";
 import { courses } from "../src/lib/catalog-adapter";
+import { isCourseDetailIndexable } from "../src/lib/course-detail-seo";
 import {
   getDecisionReadyPairsForSkill,
   getDecisionReadySkillSlugs
@@ -240,16 +241,17 @@ assert.match(
 
 const sitemapEntries = sitemap();
 const sitemapUrls = sitemapEntries.map((entry) => entry.url).sort();
+const indexableCourses = courses.filter((course) => isCourseDetailIndexable(course.id));
 const expectedSitemapUrls = [
   `${SITE_URL}/`,
-  ...getSkillSummaries().map((skill) => `${SITE_URL}/skills/${skill.slug}`),
-  ...courses.map((course) => `${SITE_URL}/courses/${course.id}`)
+  ...getSkillSummaries(indexableCourses).map((skill) => `${SITE_URL}/skills/${skill.slug}`),
+  ...indexableCourses.map((course) => `${SITE_URL}/courses/${course.id}`)
 ].sort();
 
 assert.deepEqual(
   sitemapUrls,
   expectedSitemapUrls,
-  "The sitemap should contain only the existing homepage, canonical skills, and course details."
+  "The sitemap should contain only the homepage, eligible skill hubs and eligible course details."
 );
 assert.ok(
   sitemapEntries.every((entry) => entry.lastModified == null),

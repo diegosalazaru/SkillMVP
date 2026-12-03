@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCoursesForSkill, getSkillSummary } from "@/lib/skill-catalog";
+import { isCourseDetailIndexable } from "@/lib/course-detail-seo";
 import {
   getDecisionReadyPairsForSkill,
   getDecisionReadySkillIntro
@@ -21,26 +22,24 @@ export const generateMetadata = ({ params }: SkillPageProps): Metadata => {
     notFound();
   }
 
-  const courseCount = getCoursesForSkill(skill.slug).length;
+  const skillCourses = getCoursesForSkill(skill.slug);
+  const courseCount = skillCourses.length;
   const pairCount = getDecisionReadyPairsForSkill(skill.slug).length;
-
-  if (pairCount > 0) {
-    return buildPageMetadata({
-      title: `${skill.title} course comparison guide | Skills Compare`,
-      description: getDecisionReadySkillIntro({
-        courseCount,
-        pairCount,
-        skillTitle: skill.title
-      }),
-      path: `/skills/${skill.slug}`
-    });
-  }
-
-  return buildPageMetadata({
-    title: `Compare ${skill.title} courses online | Skills Compare`,
-    description: `Compare ${courseCount} ${skill.title} courses by platform, price, duration, and level before choosing.`,
+  const metadata = buildPageMetadata({
+    title: pairCount > 0
+      ? `${skill.title} course comparison guide | Skills Compare`
+      : `Compare ${skill.title} courses online | Skills Compare`,
+    description: pairCount > 0 ? getDecisionReadySkillIntro({
+      courseCount,
+      pairCount,
+      skillTitle: skill.title
+    }) : `Compare ${courseCount} ${skill.title} courses by platform, price, duration, and level before choosing.`,
     path: `/skills/${skill.slug}`
   });
+
+  return skillCourses.some((course) => isCourseDetailIndexable(course.id))
+    ? metadata
+    : { ...metadata, robots: { index: false, follow: true } };
 };
 
 export default function SkillPage({ params }: SkillPageProps) {

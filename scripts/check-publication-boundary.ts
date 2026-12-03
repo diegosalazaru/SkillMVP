@@ -6,12 +6,15 @@ import decisionGradeManifest from "../data/decision-grade-manifest.json";
 import sourceMetadata from "../data/normalized/course-source-metadata.json";
 import normalizedCatalog from "../data/normalized/courses.json";
 import CourseDetailPage from "../app/courses/[courseId]/page";
+import { generateMetadata as generateSkillMetadata } from "../app/skills/[skillSlug]/page";
 import sitemap from "../app/sitemap";
 import { SITE_URL } from "../src/config/siteConfig";
 import { courses, isPublishedCourseId } from "../src/lib/catalog-adapter";
+import { buildCourseDetailIndexability, isCourseDetailIndexable } from "../src/lib/course-detail-seo";
 import { getMicrosoftLearnAttribution } from "../src/lib/microsoft-learn-attribution";
 import { buildSeoPageMetadata } from "../src/lib/metadata";
 import { getAllSeoPages } from "../src/lib/seo/seoPages";
+import { getCoursesForSkill, getSkillSummaries } from "../src/lib/skill-catalog";
 
 type PublicationStatus = "published" | "source_blocked";
 type SourceMetadata = {
@@ -37,6 +40,22 @@ const rawCourseIds = (normalizedCatalog as Array<{ id: string }>).map(
 );
 const runtimeCourseIds = courses.map((course) => course.id);
 const sitemapUrls = sitemap().map((entry) => entry.url);
+
+for (const course of courses) {
+  assert.equal(
+    sitemapUrls.includes(`${SITE_URL}/courses/${course.id}`),
+    isCourseDetailIndexable(course.id),
+    `${course.id} sitemap admission must follow the independent SEO policy.`
+  );
+}
+
+for (const skill of getSkillSummaries()) {
+  const skillCourses = getCoursesForSkill(skill.slug);
+  const eligible = skillCourses.some((course) => isCourseDetailIndexable(course.id));
+  const page = generateSkillMetadata({ params: { skillSlug: skill.slug } });
+  assert.equal(sitemapUrls.includes(`${SITE_URL}/skills/${skill.slug}`), eligible);
+  assert.deepEqual(page.robots, eligible ? undefined : { index: false, follow: true });
+}
 
 assert.deepEqual(
   sourceBlockedIds,
@@ -166,6 +185,38 @@ assert.deepEqual(getMicrosoftLearnAttribution(fixtureCourse, attributionFixture)
   creator: "Microsoft and contributors",
   noticesUrl: pinnedBase + "/ThirdPartyNotices"
 });
+const curatedMicrosoftId = "data-analytics-microsoft-learn";
+const curatedMicrosoftMetadata = sourceMetadata.find(({ courseId }) => courseId === curatedMicrosoftId);
+assert.ok(curatedMicrosoftMetadata);
+const fixtureIndexability = buildCourseDetailIndexability([
+  attributionFixture,
+  { ...attributionFixture, courseId: "source-marker-only", machineDecision: undefined },
+  { ...attributionFixture, courseId: "policy-marker-only", ingestion: undefined },
+  {
+    courseId: "other-machine-source",
+    ingestion: { sourceIdentity: { sourceId: "other-source" } },
+    machineDecision: { policyId: "other-source-policy" }
+  },
+  curatedMicrosoftMetadata
+]);
+assert.equal(fixtureIndexability(fixtureCourse.id), false);
+assert.equal(fixtureIndexability("source-marker-only"), false);
+assert.equal(fixtureIndexability("policy-marker-only"), false);
+assert.equal(fixtureIndexability("other-machine-source"), true);
+assert.equal(fixtureIndexability(curatedMicrosoftId), true);
+assert.ok(sitemapUrls.includes(`${SITE_URL}/courses/${curatedMicrosoftId}`));
+const curatedMicrosoft = courses.find(({ id }) => id === curatedMicrosoftId);
+assert.ok(curatedMicrosoft);
+const fixturesWithSkills = [
+  { ...curatedMicrosoft, id: fixtureCourse.id, skillTags: ["machine-only-skill", "mixed-skill"] },
+  { ...curatedMicrosoft, skillTags: ["mixed-skill"] }
+];
+assert.deepEqual(getSkillSummaries(fixturesWithSkills).map(({ slug }) => slug), ["machine-only-skill", "mixed-skill"]);
+assert.deepEqual(
+  getSkillSummaries(fixturesWithSkills.filter(({ id }) => fixtureIndexability(id))).map(({ slug }) => slug),
+  ["mixed-skill"]
+);
+
 assert.equal(getMicrosoftLearnAttribution(fixtureCourse, undefined), null);
 assert.equal(getMicrosoftLearnAttribution({ ...fixtureCourse, platform: "Coursera" }, attributionFixture), null);
 for (const invalid of [

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { courses } from "@/lib/catalog-adapter";
+import { isCourseDetailIndexable } from "@/lib/course-detail-seo";
 import { buildPageMetadata } from "@/lib/metadata";
 import { getMicrosoftLearnAttribution } from "@/lib/microsoft-learn-attribution";
 import sourceMetadata from "../../../data/normalized/course-source-metadata.json";
@@ -23,7 +24,7 @@ export async function generateMetadata({
 
   const isMicrosoftDataAnalyticsPath = course.id === "data-analytics-microsoft-learn";
 
-  return buildPageMetadata({
+  const metadata = buildPageMetadata({
     title: isMicrosoftDataAnalyticsPath
       ? "Microsoft Data Analytics: Free Power BI Training | Skills Compare"
       : `${course.title} | Skills Compare`,
@@ -33,6 +34,10 @@ export async function generateMetadata({
         `Compare details for ${course.title} on ${course.platform}: level, price, duration, and certificate.`,
     path: `/courses/${course.id}`
   });
+
+  return isCourseDetailIndexable(course.id)
+    ? metadata
+    : { ...metadata, robots: { index: false, follow: true } };
 }
 
 export default function CourseDetailPage({ params }: CoursePageProps) {
