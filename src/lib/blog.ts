@@ -137,9 +137,9 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "free-vs-paid-courses-what-really-changes",
-    title: "Free vs paid courses: what really changes",
+    title: "Free vs. Paid Online Courses: When Is It Worth Paying?",
     description:
-      "A realistic comparison of free and paid online courses, with practical criteria for choosing each path.",
+      "Compare free and paid online courses by certificate options, graded projects, and total subscription cost. See when paying is worth it for your goal.",
     intro:
       "Free and paid courses can both be useful, but they solve different problems. The right choice depends on your objective, timeline, and whether you need verified proof of completion.",
     sections: [
