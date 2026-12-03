@@ -9,6 +9,7 @@ import CourseDetailPage from "../app/courses/[courseId]/page";
 import sitemap from "../app/sitemap";
 import { SITE_URL } from "../src/config/siteConfig";
 import { courses, isPublishedCourseId } from "../src/lib/catalog-adapter";
+import { getMicrosoftLearnAttribution } from "../src/lib/microsoft-learn-attribution";
 import { buildSeoPageMetadata } from "../src/lib/metadata";
 import { getAllSeoPages } from "../src/lib/seo/seoPages";
 
@@ -120,6 +121,71 @@ assert.doesNotMatch(
   /data-analytics-essentials-cisco|introduction-cyber-security-nyux-edx/i,
   "The publication boundary must remain provider-neutral."
 );
+
+
+const sourceRevision = "78abb8f2a6376c3d3448acb24722bf3800a77420";
+const fixtureCourse = {
+  id: "microsoft-learn-licensed-fixture",
+  platform: "Microsoft Learn",
+  externalUrl: "https://learn.microsoft.com/en-us/training/paths/get-started-with-python-fundamentals/"
+};
+const pinnedBase = "https://github.com/MicrosoftDocs/learn/blob/" + sourceRevision;
+const pinnedSource = pinnedBase + "/learn-pr/paths/get-started-with-python-fundamentals/index.yml";
+const fixtureDate = "2026-12-03";
+const attributionFixture = {
+  courseId: fixtureCourse.id,
+  sourceUrl: fixtureCourse.externalUrl,
+  sourceType: "official_provider_repository",
+  verificationStatus: "partially_verified",
+  publicationStatus: "published",
+  lastVerifiedAt: fixtureDate,
+  verifiedFields: { title: true },
+  notes: "Disposable licensed source test fixture",
+  sourceRevision,
+  sourceRecordDigest: "a".repeat(64),
+  fieldEvidence: [{ field: "title", sourceUrl: pinnedSource, observedAt: fixtureDate }],
+  machineDecision: {
+    actor: "skillmvp:source-ready-policy", policyId: "microsoft-learn-github-listing",
+    policyVersion: "1.0.0", decidedAt: fixtureDate + "T12:00:00.000Z",
+    candidateDigest: "b".repeat(64), outcome: "publish", reasons: ["licensed fixture"]
+  },
+  ingestion: {
+    batchId: "synthetic-attribution", platform: "Microsoft Learn", provider: "Microsoft",
+    sourceIdentity: { sourceId: "microsoft-learn-github", providerCourseId: "learn.fixture" },
+    discoveredAt: fixtureDate, observedAt: fixtureDate,
+    availability: { status: "current", evidenceUrls: [fixtureCourse.externalUrl], observedAt: fixtureDate }
+  },
+  attribution: {
+    creator: "Microsoft", sourceUrl: pinnedSource, license: "CC BY 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+    changes: "Selected and normalized factual learning path fields."
+  }
+};
+assert.deepEqual(getMicrosoftLearnAttribution(fixtureCourse, attributionFixture), {
+  ...attributionFixture.attribution,
+  creator: "Microsoft and contributors",
+  noticesUrl: pinnedBase + "/ThirdPartyNotices"
+});
+assert.equal(getMicrosoftLearnAttribution(fixtureCourse, undefined), null);
+assert.equal(getMicrosoftLearnAttribution({ ...fixtureCourse, platform: "Coursera" }, attributionFixture), null);
+for (const invalid of [
+  { courseId: "other-course" },
+  { publicationStatus: "source_blocked" },
+  { verificationStatus: "pending" },
+  { sourceType: "official_provider_api" },
+  { sourceRevision: "main" },
+  { sourceRecordDigest: "unverified" },
+  { fieldEvidence: [] },
+  { machineDecision: { ...attributionFixture.machineDecision, outcome: "quarantine" } },
+  { ingestion: { ...attributionFixture.ingestion, sourceIdentity: { sourceId: "another-source", providerCourseId: "learn.fixture" } } },
+  { attribution: { ...attributionFixture.attribution, sourceUrl: pinnedSource.replace("github.com", "github.com.example.org") } },
+  { attribution: { ...attributionFixture.attribution, sourceUrl: pinnedSource.replace("python-fundamentals", "python-programs") } },
+  { attribution: { ...attributionFixture.attribution, sourceUrl: pinnedSource.replace(sourceRevision, "main") } },
+  { attribution: { ...attributionFixture.attribution, licenseUrl: "https://example.org/" } },
+  { attribution: { ...attributionFixture.attribution, changes: "" } }
+]) {
+  assert.equal(getMicrosoftLearnAttribution(fixtureCourse, { ...attributionFixture, ...invalid }), null);
+}
 
 console.log(
   `[check:publication-boundary] PASS — ${rawCourseIds.length} audited records, ${runtimeCourseIds.length} published courses, ${sourceBlockedIds.length} deliberate 404s, ${generatedSeoPages.length} noindex templates, and ${sitemapUrls.length} sitemap URLs verified.`
