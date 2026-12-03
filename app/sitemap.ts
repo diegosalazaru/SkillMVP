@@ -5,7 +5,8 @@ import { isCourseDetailIndexable } from "../src/lib/course-detail-seo";
 import { getSkillSummaries } from "../src/lib/skill-catalog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const skills = getSkillSummaries();
+  const indexableCourses = courses.filter((course) => isCourseDetailIndexable(course.id));
+  const skills = getSkillSummaries(indexableCourses);
 
   return [
     {
@@ -16,11 +17,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_URL}/skills/${skill.slug}`,
       priority: 0.8
     })),
-    ...courses
-      .filter((course) => isCourseDetailIndexable(course.id))
-      .map((course) => ({
-        url: `${SITE_URL}/courses/${course.id}`,
-        priority: 0.7
-      }))
+    ...indexableCourses.map((course) => ({
+      url: `${SITE_URL}/courses/${course.id}`,
+      priority: 0.7
+    }))
   ];
 }

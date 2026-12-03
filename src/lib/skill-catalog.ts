@@ -8,10 +8,10 @@ export type SkillSummary = {
   courseCount: number;
 };
 
-export const getSkillSummaries = (): SkillSummary[] => {
+export const getSkillSummaries = (catalog: readonly Course[] = courses): SkillSummary[] => {
   const counts = new Map<string, number>();
 
-  courses.forEach((course) => {
+  catalog.forEach((course) => {
     course.skillTags.forEach((tag) => {
       const slug = slugify(tag);
       counts.set(slug, (counts.get(slug) ?? 0) + 1);
