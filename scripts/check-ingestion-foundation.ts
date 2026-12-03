@@ -7,6 +7,8 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { AcceptedSourceMetadataSchema } from "../src/lib/schema/candidate";
+import { CourseSchema } from "../src/lib/schema/course";
 
 import {
   assertSafeStagingTarget,
@@ -20,6 +22,37 @@ import {
 
 const AS_OF = "2026-09-09";
 const OBSERVED_AT = "2026-09-01";
+
+// The real legacy sample remains a permanent regression baseline, not a catalog size limit.
+const legacyCourseIds = [
+  "ai-for-everyone-deeplearningai",
+  "aws-cloud-technical-essentials-aws",
+  "aws-foundations-cloud-essentials-pluralsight",
+  "azure-architecture-services-microsoft-learn",
+  "become-data-analyst-linkedin-learning",
+  "data-analytics-essentials-cisco",
+  "data-analytics-microsoft-learn",
+  "deep-learning-specialization-deeplearningai",
+  "google-advanced-data-analytics-google",
+  "google-cloud-fundamentals-core-infrastructure-google",
+  "google-cybersecurity-google",
+  "google-data-analytics-google",
+  "google-project-management-google",
+  "ibm-ai-engineering-ibm",
+  "ibm-cybersecurity-analyst-ibm",
+  "ibm-data-analyst-ibm",
+  "ibm-data-science-ibm",
+  "introduction-cyber-security-nyux-edx",
+  "introduction-project-management-edx-adelaidex",
+  "introduction-to-cloud-computing-ibm",
+  "machine-learning-stanford-university",
+  "meta-front-end-developer-meta",
+  "project-management-principles-practices-umci"
+] as const;
+const historicalBlockedIds = [
+  "data-analytics-essentials-cisco",
+  "introduction-cyber-security-nyux-edx"
+] as const;
 
 type PriceKind = "exact" | "starting_at" | "free" | "zero_paid";
 
@@ -186,6 +219,35 @@ const productionMetadataPath = resolve(
 );
 const manifestBefore = readFileSync(manifestPath, "utf8");
 
+const readAcceptedPair = () => {
+  const catalog = CourseSchema.array().parse(JSON.parse(readFileSync(catalogPath, "utf8")));
+  const metadata = AcceptedSourceMetadataSchema.array().parse(
+    JSON.parse(readFileSync(metadataPath, "utf8"))
+  );
+  const catalogById = new Map(catalog.map((course) => [course.id, course]));
+  const metadataById = new Map(metadata.map((record) => [record.courseId, record]));
+  assert.equal(catalogById.size, catalog.length, "Accepted course IDs must be unique.");
+  assert.equal(metadataById.size, metadata.length, "Accepted metadata course IDs must be unique.");
+  assert.deepEqual(
+    [...catalogById.keys()].sort(),
+    [...metadataById.keys()].sort(),
+    "Accepted courses and source metadata must contain the same IDs."
+  );
+  for (const [id, course] of catalogById) {
+    assert.equal(metadataById.get(id)?.sourceUrl, course.url, `Source URL must match for ${id}.`);
+  }
+  assert.deepEqual(
+    metadata.filter((record) => record.lastVerifiedAt === null).map((record) => record.courseId).sort(),
+    [...historicalBlockedIds],
+    "Preserve the exact two nullable historical metadata rows."
+  );
+  for (const id of historicalBlockedIds) {
+    assert.equal(metadataById.get(id)?.publicationStatus, "source_blocked", `${id} must remain blocked.`);
+    assert.equal(metadataById.get(id)?.verificationStatus, "pending", `${id} must remain unverified.`);
+  }
+  return { catalogById, metadataById };
+};
+
 try {
   const firstImport = ingestCandidateInput(input);
   writeJsonAtomic(stagingPath, firstImport);
@@ -287,26 +349,12 @@ try {
 
   copyFileSync(productionCatalogPath, catalogPath);
   copyFileSync(productionMetadataPath, metadataPath);
-  const initialCatalogCount = JSON.parse(
-    readFileSync(catalogPath, "utf8")
-  ).length;
-  const initialMetadata = JSON.parse(readFileSync(metadataPath, "utf8")) as Array<{
-    courseId: string;
-    lastVerifiedAt: string | null;
-  }>;
-  assert.equal(initialCatalogCount, 23);
-  assert.equal(initialMetadata.length, 23);
-  assert.deepEqual(
-    initialMetadata
-      .filter((record) => record.lastVerifiedAt === null)
-      .map((record) => record.courseId)
-      .sort(),
-    [
-      "data-analytics-essentials-cisco",
-      "introduction-cyber-security-nyux-edx"
-    ],
-    "The regression fixture must include the real nullable historical metadata."
-  );
+  const initial = readAcceptedPair();
+  for (const id of legacyCourseIds) {
+    assert.ok(initial.catalogById.has(id), `The historical regression fixture lost ${id}.`);
+  }
+  const initialCatalogBytes = readFileSync(catalogPath, "utf8");
+  const initialMetadataBytes = readFileSync(metadataPath, "utf8");
   assert.throws(
     () =>
       promoteCandidates({
@@ -329,6 +377,8 @@ try {
       }),
     /lacks an eligible human or machine publication decision/
   );
+  assert.equal(readFileSync(catalogPath, "utf8"), initialCatalogBytes);
+  assert.equal(readFileSync(metadataPath, "utf8"), initialMetadataBytes);
   const firstPromotion = promoteCandidates({
     stagingPath,
     candidateIds: ["valid-exact", "valid-free"],
@@ -339,37 +389,28 @@ try {
   });
   assert.equal(firstPromotion.promoted, 2);
   assert.equal(firstPromotion.acceptedSemanticChanges, 2);
-  assert.equal(
-    JSON.parse(readFileSync(catalogPath, "utf8")).length,
-    initialCatalogCount + 2
+  const promoted = readAcceptedPair();
+  const promotedIds = ["fixture-valid-exact", "fixture-valid-free"];
+  assert.deepEqual(
+    [...promoted.catalogById.keys()].sort(),
+    [...initial.catalogById.keys(), ...promotedIds].sort(),
+    "Subset promotion must add exactly the two approved IDs."
   );
-  const promotedMetadata = JSON.parse(
-    readFileSync(metadataPath, "utf8")
-  ) as Array<{
-    courseId: string;
-    lastVerifiedAt: string | null;
-    publicationStatus?: string;
-  }>;
-  assert.equal(promotedMetadata.length, initialMetadata.length + 2);
-  for (const promotedId of ["fixture-valid-exact", "fixture-valid-free"]) {
+  for (const [id, course] of initial.catalogById) {
+    assert.deepEqual(promoted.catalogById.get(id), course, `Unrelated accepted course changed: ${id}.`);
+    assert.deepEqual(
+      promoted.metadataById.get(id),
+      initial.metadataById.get(id),
+      `Unrelated accepted metadata changed: ${id}.`
+    );
+  }
+  for (const id of promotedIds) {
     assert.equal(
-      promotedMetadata.find((record) => record.courseId === promotedId)
-        ?.publicationStatus,
+      promoted.metadataById.get(id)?.publicationStatus,
       "published",
       "Newly promoted metadata must persist an explicit published decision."
     );
   }
-  assert.deepEqual(
-    promotedMetadata
-      .filter((record) => record.lastVerifiedAt === null)
-      .map((record) => record.courseId)
-      .sort(),
-    [
-      "data-analytics-essentials-cisco",
-      "introduction-cyber-security-nyux-edx"
-    ],
-    "Promotion must preserve nullable historical source-blocked metadata."
-  );
   assert.equal(
     byId.get("valid-starting-at")?.disposition,
     "review_ready",
@@ -469,7 +510,7 @@ try {
   }
 
   console.log(
-    "[check:ingestion-foundation] PASS — real 23-record accepted metadata parsed with 2 historical null dates; 10 candidates staged; missing/source-blocked publication decisions quarantined; subset promotion explicit, atomic, and idempotent; legacy direct publishers disabled."
+    `[check:ingestion-foundation] PASS — ${initial.catalogById.size} accepted courses with matching source metadata and all ${legacyCourseIds.length} legacy IDs, including 2 nullable historical blockers; 10 candidates staged; missing/source-blocked publication decisions quarantined; subset promotion explicit, atomic, and idempotent; legacy direct publishers disabled.`
   );
 } finally {
   rmSync(taskTemp, { recursive: true, force: true });
