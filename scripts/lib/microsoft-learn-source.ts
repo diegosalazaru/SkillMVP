@@ -44,11 +44,13 @@ const PATHS = {
   "microsoft-azure-fundamentals-describe-cloud-concepts": "cloud-computing",
   "transform-your-business-with-microsoft-ai": "ai"
 } as const;
-type Slug = keyof typeof PATHS;
+export type MicrosoftPathSlug = keyof typeof PATHS;
+type Slug = MicrosoftPathSlug;
+export const isMicrosoftPathSlug = (slug: string): slug is Slug => Object.hasOwn(PATHS, slug);
 type Level = "beginner" | "intermediate" | "advanced";
 export const MICROSOFT_AVAILABLE_PILOT_PATHS = Object.keys(PATHS).length;
 const sha256 = (value: string) => createHash("sha256").update(value).digest("hex");
-const courseUrl = (slug: Slug) => "https://learn.microsoft.com/en-us/training/paths/" + slug + "/";
+export const microsoftCanonicalCourseUrl = (slug: Slug) => "https://learn.microsoft.com/en-us/training/paths/" + slug + "/";
 const sourcePath = (slug: Slug) => "learn-pr/paths/" + slug + "/index.yml";
 const evidenceUrl = (slug: Slug) => REPO + "/blob/" + MICROSOFT_REVISION + "/" + sourcePath(slug);
 
@@ -100,15 +102,38 @@ export const parseMicrosoftLearningPath = (body: string) => {
   return { uid, title, level };
 };
 
-type Observed = {
+// A date-valued upstream retirement marker is distinct from hidden or absent.
+// Reuse the same restricted identity projection, excluding all ambiguous YAML.
+const parseExplicitRetirement = (body: string) => {
+  const lines = body.replace(/^\uFEFF/, "").split(/\r?\n/);
+  const hits = (pattern: RegExp) => lines.flatMap((line, i) => pattern.test(line) ? [i] : []);
+  const metadata = hits(/^metadata:\s*$/);
+  const retirement = hits(/^\s*(?:gs-retired\.data|'gs-retired\.data'|"gs-retired\.data")\s*:/);
+  const hidden = hits(/^hidden\s*:/);
+  if (metadata.length !== 1 || retirement.length !== 1 || hidden.length > 1) return null;
+  const ix = retirement[0];
+  if (ix <= metadata[0] || lines.slice(metadata[0] + 1, ix).some((line) => /^(?:\S[^:]*:|- )/.test(line))) return null;
+  const day = /^  gs-retired\.data: (\d{4}-\d{2}-\d{2})\s*$/.exec(lines[ix])?.[1];
+  if (!day) return null;
+  const value = new Date(day);
+  if (!Number.isFinite(value.getTime()) || value.toISOString().slice(0, 10) !== day) return null;
+  lines[ix] = "  gs-retired.data: null";
+  if (hidden.length === 1 && /^hidden: true\s*$/.test(lines[hidden[0]])) lines[hidden[0]] = "";
+  const parsed = parseMicrosoftLearningPath(lines.join("\n"));
+  return parsed ? { uid: parsed.uid, day } : null;
+};
+
+export type MicrosoftPathObservation = {
   slug: Slug;
   parsed: ReturnType<typeof parseMicrosoftLearningPath>;
   directAvailable: boolean;
   sourceRecordDigest: string | null;
+  canonicalStatus?: number;
+  retired?: { uid: string; day: string };
   reason?: "repository_unavailable" | "unsupported_source_yaml" | "canonical_not_direct" | "request_failed";
 };
 
-const readBounded = async (response: Response) => {
+export const readMicrosoftSourceDocument = async (response: Response) => {
   const reader = response.body?.getReader();
   if (!reader) throw new Error("Missing GitHub response body.");
   const decoder = new TextDecoder("utf-8", { fatal: true });
@@ -125,14 +150,28 @@ const readBounded = async (response: Response) => {
   } finally { await reader.cancel(); }
 };
 
+// Refresh may select only already accepted slugs and pins a single validated
+// upstream revision. The first isolated pilot keeps its original fixed pin.
 export const fetchMicrosoftLearnPaths = async ({
-  limit, fetchImpl = fetch
-}: { limit: number; fetchImpl?: typeof fetch }) => {
+  limit, fetchImpl = fetch, revision = MICROSOFT_REVISION, acceptedSlugs
+}: {
+  limit: number;
+  fetchImpl?: typeof fetch;
+  revision?: string;
+  acceptedSlugs?: ReadonlyArray<Slug>;
+}) => {
   if (!Number.isInteger(limit) || limit < 20 || limit > 50) throw new Error("Invalid pilot limit.");
-  const slugs = (Object.keys(PATHS) as Slug[]).slice(0, limit);
-  const results: Observed[] = [];
+  if (!/^[a-f0-9]{40}$/.test(revision)) throw new Error("A full Microsoft source commit is required.");
+  const slugs = acceptedSlugs
+    ? [...acceptedSlugs]
+    : (Object.keys(PATHS) as Slug[]).slice(0, limit);
+  if (!slugs.length || slugs.length > limit || slugs.length > MICROSOFT_AVAILABLE_PILOT_PATHS ||
+      new Set(slugs).size !== slugs.length || slugs.some((slug) => !isMicrosoftPathSlug(slug))) {
+    throw new Error("Invalid bounded Microsoft source paths.");
+  }
+  const results: MicrosoftPathObservation[] = [];
   let requests = 0;
-  const observe = async (slug: Slug): Promise<Observed> => {
+  const observe = async (slug: Slug): Promise<MicrosoftPathObservation> => {
     const blocked = { slug, parsed: null, directAvailable: false, sourceRecordDigest: null };
     const get = async (url: string, method: "HEAD" | "GET") => {
       for (let attempt = 1; attempt <= MICROSOFT_MAX_ATTEMPTS; attempt++) {
@@ -151,22 +190,27 @@ export const fetchMicrosoftLearnPaths = async ({
       throw new Error("Unreachable request state.");
     };
     try {
-      const rawUrl = RAW + "/" + MICROSOFT_REVISION + "/" + sourcePath(slug);
+      const rawUrl = RAW + "/" + revision + "/" + sourcePath(slug);
       const response = await get(rawUrl, "GET");
       if (response.status !== 200 || (response.url && response.url !== rawUrl)) {
         await response.body?.cancel();
         return { ...blocked, reason: "repository_unavailable" };
       }
-      const body = await readBounded(response);
+      const body = await readMicrosoftSourceDocument(response);
       const sourceRecordDigest = sha256(body);
       const parsed = parseMicrosoftLearningPath(body);
-      if (!parsed) return { ...blocked, sourceRecordDigest, reason: "unsupported_source_yaml" };
-      const directUrl = courseUrl(slug);
+      // Only the accepted-ID refresh asks for corroborating HTTP retirement.
+      const retired = !parsed && acceptedSlugs ? parseExplicitRetirement(body) : null;
+      if (!parsed && !retired) return { ...blocked, sourceRecordDigest, reason: "unsupported_source_yaml" };
+      const directUrl = microsoftCanonicalCourseUrl(slug);
       try {
         const canonical = await get(directUrl, "HEAD");
-        const directAvailable = canonical.status === 200 && (!canonical.url || canonical.url === directUrl);
+        const directResponse = !canonical.url || canonical.url === directUrl;
+        const directAvailable = parsed !== null && canonical.status === 200 && directResponse;
         return {
           slug, parsed, directAvailable, sourceRecordDigest,
+          ...(directResponse ? { canonicalStatus: canonical.status } : {}),
+          ...(retired ? { retired } : {}),
           ...(directAvailable ? {} : { reason: "canonical_not_direct" as const })
         };
       } catch {
@@ -180,13 +224,14 @@ export const fetchMicrosoftLearnPaths = async ({
   return {
     response: { count: results.filter((r) => r.parsed && r.directAvailable).length, results },
     attempts: requests,
-    requestUrl: REPO + "/tree/" + MICROSOFT_REVISION + "/learn-pr/paths",
+    requestUrl: REPO + "/tree/" + revision + "/learn-pr/paths",
+    revision,
     mode: "live" as const
   };
 };
 
 export const buildMicrosoftLearnCandidateInput = (
-  resources: Observed[],
+  resources: MicrosoftPathObservation[],
   { asOf, receivedAt, batchId }: { asOf: string; receivedAt: string; batchId: string }
 ) => ({
   batchId,
@@ -194,7 +239,7 @@ export const buildMicrosoftLearnCandidateInput = (
   candidates: resources.map(({ slug, parsed, directAvailable, sourceRecordDigest, reason }) => {
     const uid = parsed?.uid ?? null;
     const valid = parsed !== null && directAvailable;
-    const url = courseUrl(slug);
+    const url = microsoftCanonicalCourseUrl(slug);
     const origin = evidenceUrl(slug);
     const id = uid ? "microsoft-learn-" + sha256(uid).slice(0, 24) : "microsoft-learn-quarantine-" + slug;
     return {

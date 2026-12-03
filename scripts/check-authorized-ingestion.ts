@@ -48,6 +48,11 @@ import {
   parseMicrosoftLearningPath
 } from "./lib/microsoft-learn-source";
 
+import {
+  classifyMicrosoftRefresh,
+  resolveLicensedMicrosoftRevision
+} from "./lib/microsoft-learn-refresh";
+
 const AS_OF = "2026-09-21";
 const DECIDED_AT = `${AS_OF}T12:34:56.000Z`;
 
@@ -212,7 +217,90 @@ const testMicrosoftSource = async () => {
   assert.ok(wrongSourceType.candidates.every((c) => c.machineDecision?.outcome === "quarantine"));
 };
 
+const testMicrosoftAcceptedRefresh = async () => {
+  const accepted = [{
+    courseId: "ms-known", uid: "learn.fixture", slug: "ai-fluency" as const,
+    title: "Test", level: "beginner",
+    url: "https://learn.microsoft.com/en-us/training/paths/ai-fluency/"
+  }];
+  const active = {
+    slug: "ai-fluency" as const, sourceRecordDigest: "a".repeat(64), canonicalStatus: 200,
+    directAvailable: true, parsed: { uid: "learn.fixture", title: "Test", level: "beginner" as const }
+  };
+  const day1 = new Date("2026-12-03T10:00:00Z");
+  const day2 = new Date("2026-12-04T10:00:00Z");
+  const observe = (
+    observation: typeof active | Parameters<typeof classifyMicrosoftRefresh>[0]["observations"][number],
+    now = day1, previous?: unknown, observationStart = now
+  ) => classifyMicrosoftRefresh({
+    accepted, observations: [observation],
+    revision: MICROSOFT_REVISION, now, previous, observationStart
+  });
+  assert.equal(observe(active).readyForCanaryReview, true);
+  const updated = observe({ ...active, parsed: { ...active.parsed, title: "New title" } });
+  assert.equal(updated.records[0].status, "changed");
+  assert.deepEqual(updated.records[0].changes, [{field: "title", previous: "Test", observed: "New title"}]);
+  assert.equal(updated.readyForCanaryReview, false);
+  assert.equal(observe({ ...active, parsed: { ...active.parsed, uid: "learn.unrelated" } }).records[0].status, "unverified");
+  const absence = { ...active, parsed: null, directAvailable: false, canonicalStatus: 404 };
+  const absentDay1 = observe(absence);
+  assert.equal(observe(absence, day2, absentDay1).records[0].status, "unverified");
+
+  const yaml = [
+    "### YamlMime:LearningPath", "uid: learn.fixture", "metadata:", "  gs-retired.data: 2026-12-02",
+    "title: Test", "levels:", "- beginner", "hidden: true"
+  ].join("\n");
+  const probe = async (input: string, code: number) => {
+    const run = await fetchMicrosoftLearnPaths({
+      limit: 25, acceptedSlugs: ["ai-fluency"], revision: MICROSOFT_REVISION,
+      fetchImpl: (async (_url, init) => init?.method === "HEAD"
+        ? new Response(null, { status: code })
+        : new Response(input)) as typeof fetch
+    });
+    return run.response.results[0];
+  };
+  const retired = await probe(yaml, 410);
+  assert.deepEqual(retired.retired, { uid: "learn.fixture", day: "2026-12-02" });
+  assert.equal((await probe(yaml.replace("metadata:", "something-else:"), 410)).retired, undefined);
+  assert.equal((await probe(yaml.replace("2026-12-02", "2026-02-31"), 410)).retired, undefined);
+  assert.equal((await probe(yaml.replace("  gs-retired.data: 2026-12-02", "  gs-retired.data: null"), 410)).retired, undefined);
+  assert.equal(observe(await probe(yaml, 302)).records[0].status, "unverified");
+  assert.equal(observe(await probe(yaml, 200)).records[0].status, "unverified");
+  assert.equal(observe(await probe(yaml, 503)).records[0].status, "unverified");
+  const beforeMidnight = new Date("2026-12-03T23:59:50Z");
+  const afterMidnight = new Date("2026-12-04T00:00:10Z");
+  assert.throws(() => observe(retired, afterMidnight, undefined, beforeMidnight), /crossed a UTC date boundary/);
+  assert.throws(() => observe(retired, day1, undefined, new Date("2026-12-03T10:01:00Z")), /clock reversed/);
+  const restarted = observe(retired, day2, undefined, afterMidnight);
+  assert.equal(restarted.observationStartedAt, afterMidnight.toISOString());
+  assert.equal(restarted.observedAt, day2.toISOString());
+  assert.equal(restarted.records[0].status, "retirement_pending");
+  assert.equal(observe(retired, new Date("2026-12-04T10:05:00Z"), restarted).records[0].status, "retirement_pending");
+
+  const one = observe(retired);
+  assert.throws(() => observe(retired, day2, {
+    ...one, observationStartedAt: "2026-12-02T23:59:50.000Z"
+  }), /Ambiguous previous/);
+  assert.throws(() => observe(retired, day2, { ...one, version: "microsoft-accepted-refresh/1" }));
+  assert.equal(one.records[0].status, "retirement_pending");
+  assert.equal(observe(retired, new Date("2026-12-03T20:00:00Z"), one).records[0].status, "retirement_pending");
+  assert.equal(observe(retired, day2, one).records[0].status, "withdrawal_verified");
+  assert.equal(observe(retired, new Date("2026-12-05T11:00:00Z"), one).records[0].status, "retirement_pending");
+  assert.equal(observe(retired, day2, observe(absence)).records[0].status, "retirement_pending");
+  assert.equal(observe(retired, day2, one).productionWrites, false);
+
+  let asked = 0;
+  await assert.rejects(() => resolveLicensedMicrosoftRevision((async () => {
+    asked++;
+    return asked === 1
+      ? Response.json({ ref: "refs/heads/main", object: {type:"commit", sha: MICROSOFT_REVISION} })
+      : new Response("A different license");
+  }) as typeof fetch), /notices changed/);
+  assert.equal(asked, 2);
+};
+
 const main = async () => {
+  await testMicrosoftAcceptedRefresh();
   await testMicrosoftSource();
   const taskTemp = mkdtempSync(join(tmpdir(), "skillmvp-authorized-ingestion-"));
   try {

@@ -41,3 +41,47 @@ In a new disposable preview from the exact reviewed commit, verify a new skill's
 - **Refresh:** Check the authoritative revision and current availability for all accepted IDs. Rerun against a controlled update to verify that stable IDs receive changed facts without duplicates. Do not equate timeouts, redirects, single 404s or an incomplete snapshot with retirement; keep the run or record safely paused as appropriate.
 - **Canary and rollback:** Review the exact public delta, record the prior accepted data and its digests, and test that it can be restored. Activate a small coherent canary first; monitor canonical provider URLs, unexpected changed/unavailable records and rollback triggers before broadening it.
 - **Coverage and approval:** Verify visible new skill choices, course details, credit and direct URLs, basic Compare, and the unchanged SEO/decision-grade boundaries. After an independent release review and an explicitly activated source machine policy, routine valid records need no per-course approvals. Neither this rendering change nor the fixed-pin pilot activates publication, ongoing schedules, or monetization.
+
+
+## Bounded accepted-ID refresh evidence (read-only)
+
+Use a fresh isolated pilot workspace that already contains accepted catalog
+and source-metadata copies. The refresh checker never mutates its inputs,
+accepted data, production files, or schedules. Save its JSON receipt inside
+the workspace if a later purpose needs corroboration.
+
+```bash
+workspace=data/staging/issue-135-ms-repro
+SKILLMVP_MS_LEARN_GITHUB_REFRESH_AUTHORIZED=1 corepack pnpm exec tsx \
+  scripts/refresh-microsoft-learn.ts --live --workspace "$workspace"
+```
+
+The checker validates <=22 unique already-accepted IDs with exact title
+citation and attribution, resolves one immutable current `MicrosoftDocs/learn`
+main revision, and verifies that the two reviewed license/notice documents
+match their Git blob identifiers. It then fetches only those pinned path
+files and checks their exact canonical provider URLs without following
+redirects. Limits are four parallel slots, the existing adapter's 12-second per-request timeout, <=88 path/HEAD attempts plus three source/notice reads, no secrets.
+
+An active same-UID title or level update is a fact-change report, never a
+direct writer. Missing source files, body formats we cannot interpret, UID
+substitutions, hidden flags, redirects, timeouts, and HTTP failures are not
+withdrawal evidence. For an explicit dated retirement marker in upstream
+path metadata, exact 404/410 provider corroboration on consecutive UTC
+days can produce a `withdrawal_verified` receipt. The previous day's retained
+receipt may be supplied by name relative to the workspace with `--previous`.
+A same-day repeat, an intervening ambiguous observation, or mere absence
+cannot complete that check. The receipt records the start and completion of
+network verification in UTC. If the run spans midnight or the clock reverses,
+it fails closed without a receipt; start a fresh run. Version 1 receipts lack
+this guard and are not accepted as prior evidence. The classifier's withdrawal shape is verified
+with offline controlled inputs, not with a claim of any live retired
+course in this sample. Review the preceding machine receipt's origin before
+using it to inform a real withdrawal.
+
+No records are published or withdrawn by this report. Further reviewed
+release work needs explicit listing-versus-SEO separation, a canary
+snapshot and rollback, and durable accepted state/withdrawal handling for
+any ongoing production automation. A data-only commit would currently
+expand the sitemap and canonical indexable pages, so it is not a suitable
+way to activate a listing-only canary.
