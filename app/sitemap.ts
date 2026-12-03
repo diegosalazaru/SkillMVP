@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "../src/config/siteConfig";
 import { courses } from "../src/lib/catalog-adapter";
+import { isCourseDetailIndexable } from "../src/lib/course-detail-seo";
 import { getSkillSummaries } from "../src/lib/skill-catalog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -15,9 +16,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_URL}/skills/${skill.slug}`,
       priority: 0.8
     })),
-    ...courses.map((course) => ({
-      url: `${SITE_URL}/courses/${course.id}`,
-      priority: 0.7
-    }))
+    ...courses
+      .filter((course) => isCourseDetailIndexable(course.id))
+      .map((course) => ({
+        url: `${SITE_URL}/courses/${course.id}`,
+        priority: 0.7
+      }))
   ];
 }

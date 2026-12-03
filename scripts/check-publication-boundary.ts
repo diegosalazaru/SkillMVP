@@ -9,6 +9,7 @@ import CourseDetailPage from "../app/courses/[courseId]/page";
 import sitemap from "../app/sitemap";
 import { SITE_URL } from "../src/config/siteConfig";
 import { courses, isPublishedCourseId } from "../src/lib/catalog-adapter";
+import { buildCourseDetailIndexability, isCourseDetailIndexable } from "../src/lib/course-detail-seo";
 import { getMicrosoftLearnAttribution } from "../src/lib/microsoft-learn-attribution";
 import { buildSeoPageMetadata } from "../src/lib/metadata";
 import { getAllSeoPages } from "../src/lib/seo/seoPages";
@@ -37,6 +38,14 @@ const rawCourseIds = (normalizedCatalog as Array<{ id: string }>).map(
 );
 const runtimeCourseIds = courses.map((course) => course.id);
 const sitemapUrls = sitemap().map((entry) => entry.url);
+
+for (const course of courses) {
+  assert.equal(
+    sitemapUrls.includes(`${SITE_URL}/courses/${course.id}`),
+    isCourseDetailIndexable(course.id),
+    `${course.id} sitemap admission must follow the independent SEO policy.`
+  );
+}
 
 assert.deepEqual(
   sourceBlockedIds,
@@ -166,6 +175,27 @@ assert.deepEqual(getMicrosoftLearnAttribution(fixtureCourse, attributionFixture)
   creator: "Microsoft and contributors",
   noticesUrl: pinnedBase + "/ThirdPartyNotices"
 });
+const curatedMicrosoftId = "data-analytics-microsoft-learn";
+const curatedMicrosoftMetadata = sourceMetadata.find(({ courseId }) => courseId === curatedMicrosoftId);
+assert.ok(curatedMicrosoftMetadata);
+const fixtureIndexability = buildCourseDetailIndexability([
+  attributionFixture,
+  { ...attributionFixture, courseId: "source-marker-only", machineDecision: undefined },
+  { ...attributionFixture, courseId: "policy-marker-only", ingestion: undefined },
+  {
+    courseId: "other-machine-source",
+    ingestion: { sourceIdentity: { sourceId: "other-source" } },
+    machineDecision: { policyId: "other-source-policy" }
+  },
+  curatedMicrosoftMetadata
+]);
+assert.equal(fixtureIndexability(fixtureCourse.id), false);
+assert.equal(fixtureIndexability("source-marker-only"), false);
+assert.equal(fixtureIndexability("policy-marker-only"), false);
+assert.equal(fixtureIndexability("other-machine-source"), true);
+assert.equal(fixtureIndexability(curatedMicrosoftId), true);
+assert.ok(sitemapUrls.includes(`${SITE_URL}/courses/${curatedMicrosoftId}`));
+
 assert.equal(getMicrosoftLearnAttribution(fixtureCourse, undefined), null);
 assert.equal(getMicrosoftLearnAttribution({ ...fixtureCourse, platform: "Coursera" }, attributionFixture), null);
 for (const invalid of [
