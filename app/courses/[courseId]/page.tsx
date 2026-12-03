@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { courses } from "@/lib/catalog-adapter";
 import { buildPageMetadata } from "@/lib/metadata";
+import { getMicrosoftLearnAttribution } from "@/lib/microsoft-learn-attribution";
+import sourceMetadata from "../../../data/normalized/course-source-metadata.json";
 import CourseDetailClient from "./CourseDetailClient";
 
 type CoursePageProps = {
@@ -34,9 +36,28 @@ export async function generateMetadata({
 }
 
 export default function CourseDetailPage({ params }: CoursePageProps) {
-  if (!courses.some((course) => course.id === params.courseId)) {
-    notFound();
-  }
+  const course = courses.find((item) => item.id === params.courseId);
+  if (!course) notFound();
 
-  return <CourseDetailClient courseId={params.courseId} />;
+  const sources = sourceMetadata.filter((record) => record.courseId === course.id);
+  const attribution = sources.length === 1 ? getMicrosoftLearnAttribution(course, sources[0]) : null;
+
+  return (
+    <>
+      <CourseDetailClient courseId={course.id} />
+      {attribution && (
+        <aside aria-label="Source attribution" className="mt-6 border-t border-slate-200 pt-4 text-sm text-slate-600">
+          <h2 className="font-semibold text-slate-900">Source attribution</h2>
+          <p className="mt-2">
+            Selected learning path facts from{" "}
+            <a className="underline" href={attribution.sourceUrl}>{attribution.creator}</a>
+            , licensed under{" "}
+            <a className="underline" href={attribution.licenseUrl}>{attribution.license}</a>.
+            {" "}{attribution.changes} This credit does not imply endorsement.{" "}
+            <a className="underline" href={attribution.noticesUrl}>Original notices</a>.
+          </p>
+        </aside>
+      )}
+    </>
+  );
 }
