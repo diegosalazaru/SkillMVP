@@ -96,6 +96,7 @@ export type MachinePublicationPolicy = {
   policyVersion: string;
   sourceId: string;
   allowedSourceHosts: readonly string[];
+  allowedSourceType?: "official_provider_api" | "official_provider_repository";
 };
 
 type ValidationOptions = {
@@ -653,7 +654,7 @@ export const applyMachinePublicationPolicy = (
         candidate.sourceIdentity.sourceId === options.policy.sourceId &&
         candidate.sourceIdentity.providerCourseId != null &&
         options.policy.allowedSourceHosts.includes(sourceHost) &&
-        candidate.sourceMetadata.sourceType === "official_provider_api";
+        candidate.sourceMetadata.sourceType === (options.policy.allowedSourceType ?? "official_provider_api");
       const canPublish =
         sourceAllowed && candidate.disposition === "review_ready";
       const reasons = canPublish
@@ -947,6 +948,7 @@ export const promoteCandidates = ({
           machinePolicy.policyVersion &&
         validatedCandidate.sourceIdentity.sourceId === machinePolicy.sourceId &&
         validatedCandidate.sourceIdentity.providerCourseId != null &&
+        validatedCandidate.sourceMetadata.sourceType === (machinePolicy.allowedSourceType ?? "official_provider_api") &&
         machinePolicy.allowedSourceHosts.includes(
           new URL(validatedCandidate.canonicalSourceUrl).hostname.toLowerCase()
         ) &&

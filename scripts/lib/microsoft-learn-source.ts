@@ -1,0 +1,250 @@
+import { createHash } from "node:crypto";
+
+export const MICROSOFT_SOURCE_ID = "microsoft-learn-github";
+export const MICROSOFT_REVISION = "78abb8f2a6376c3d3448acb24722bf3800a77420";
+export const MICROSOFT_PRICING_VERIFIED_AT = "2026-12-03";
+export const MICROSOFT_REQUEST_TIMEOUT_MS = 12_000;
+export const MICROSOFT_MAX_ATTEMPTS = 2;
+export const MICROSOFT_POLICY = {
+  actor: "skillmvp:source-ready-policy",
+  policyId: "microsoft-learn-github-listing",
+  policyVersion: "1.0.0",
+  sourceId: MICROSOFT_SOURCE_ID,
+  allowedSourceType: "official_provider_repository",
+  allowedSourceHosts: ["learn.microsoft.com"]
+} as const;
+
+const REPO = "https://github.com/MicrosoftDocs/learn";
+const RAW = "https://raw.githubusercontent.com/MicrosoftDocs/learn";
+const FAQ = "https://learn.microsoft.com/en-us/training/support/faq";
+const LICENSE = "https://creativecommons.org/licenses/by/4.0/";
+const MAX_DOCUMENT_BYTES = 64 * 1024;
+const WORKERS = 4;
+const PATHS = {
+  "accessibility-fundamental": "accessibility",
+  "ai-center-excellence": "ai",
+  "ai-fluency": "ai",
+  "ai-security-fundamentals": "cybersecurity",
+  "describe-azure-management-governance": "cloud-computing",
+  "describe-basic-concepts-of-cybersecurity": "cybersecurity",
+  "describe-capabilities-of-microsoft-compliance-solutions": "cybersecurity",
+  "describe-capabilities-of-microsoft-identity-access": "cybersecurity",
+  "describe-capabilities-of-microsoft-security-solutions": "cybersecurity",
+  "describe-concepts-of-security-compliance-identity": "cybersecurity",
+  "describe-governmental-cloud-strategy": "cloud-computing",
+  "describe-purpose-use-source-control": "source-control",
+  "get-know-microsoft-azure-cloud-platform-business-professionals": "cloud-computing",
+  "get-started-with-python-design-quality-code-ai": "python",
+  "get-started-with-python-fundamentals": "python",
+  "get-started-with-python-programs": "python",
+  "github-responsible-ai": "ai",
+  "implement-data-science-machine-learning-fabric": "data-science",
+  "intro-generative-ai-for-trainers": "ai",
+  "introduction-cloud-infrastructure-apply-azure-skills-guided-projects": "cloud-computing",
+  "microsoft-azure-fundamentals-describe-cloud-concepts": "cloud-computing",
+  "transform-your-business-with-microsoft-ai": "ai"
+} as const;
+type Slug = keyof typeof PATHS;
+type Level = "beginner" | "intermediate" | "advanced";
+export const MICROSOFT_AVAILABLE_PILOT_PATHS = Object.keys(PATHS).length;
+const sha256 = (value: string) => createHash("sha256").update(value).digest("hex");
+const courseUrl = (slug: Slug) => "https://learn.microsoft.com/en-us/training/paths/" + slug + "/";
+const sourcePath = (slug: Slug) => "learn-pr/paths/" + slug + "/index.yml";
+const evidenceUrl = (slug: Slug) => REPO + "/blob/" + MICROSOFT_REVISION + "/" + sourcePath(slug);
+
+const scalar = (raw: string) => {
+  const value = raw.trim();
+  if (value.startsWith('"')) {
+    try {
+      const parsed: unknown = JSON.parse(value);
+      return typeof parsed === "string" ? parsed : null;
+    } catch { return null; }
+  }
+  if (/^'(?:[^']|'')*'$/.test(value)) return value.slice(1, -1).replace(/''/g, "'");
+  if (/^[!&*#|>{"'\[\]?,%@]/.test(value) || /\s#|:\s/.test(value)) return null;
+  return value;
+};
+
+// A deliberately restricted projection of the pinned provider's LearningPath
+// format. Reject unsupported representations, duplicates and YAML directives.
+export const parseMicrosoftLearningPath = (body: string) => {
+  const lines = body.replace(/^\uFEFF/, "").split(/\r?\n/);
+  if (lines[0] !== "### YamlMime:LearningPath") return null;
+  // Do not accept root quoted/explicit keys, document boundaries or merge keys:
+  // these could otherwise express a hidden flag the projection does not see.
+  if (lines.some((line) => /^(?:["'?%]|:\s|---(?:\s|$)|\.\.\.(?:\s|$))|^\s*<<\s*:/.test(line))) return null;
+  const section = (key: string) => lines.flatMap((line, i) => new RegExp("^" + key + "\\s*:").test(line) ? [i] : []);
+  const uidLines = section("uid");
+  const titleLines = section("title");
+  const levels = section("levels");
+  if (uidLines.length !== 1 || titleLines.length !== 1 || levels.length !== 1) return null;
+  const valueAfterKey = (line: string) => line.slice(line.indexOf(":") + 1);
+  const uid = scalar(valueAfterKey(lines[uidLines[0]]));
+  const title = scalar(valueAfterKey(lines[titleLines[0]]));
+  const levelItems: string[] = [];
+  for (const line of lines.slice(levels[0] + 1)) {
+    if (/^\s*(?:#.*)?$/.test(line)) continue;
+    if (/^[A-Za-z][A-Za-z0-9._-]*\s*:/.test(line)) break;
+    levelItems.push(line);
+  }
+  const level = levelItems.length === 1
+    ? /^(?: {2})?- (beginner|intermediate|advanced)\s*$/.exec(levelItems[0])?.[1] as Level | undefined
+    : undefined;
+  if (!uid || !/^learn(?:-wwl)?(?:\.[a-z0-9][a-z0-9-]*){1,12}$/.test(uid) ||
+      !title || title.length > 200 || /[\x00-\x1f]/.test(title) ||
+      !/^levels:\s*$/.test(lines[levels[0]]) || !level) return null;
+  const hidden = section("hidden");
+  if (hidden.length > 1 || hidden.some((i) => !/^hidden: false\s*$/.test(lines[i]))) return null;
+  const retired = lines.filter((line) => /^\s*(?:gs-retired\.data|'gs-retired\.data'|"gs-retired\.data")\s*:/.test(line));
+  if (retired.length > 1 || retired.some((line) => !/^  gs-retired\.data: null\s*$/.test(line))) return null;
+  return { uid, title, level };
+};
+
+type Observed = {
+  slug: Slug;
+  parsed: ReturnType<typeof parseMicrosoftLearningPath>;
+  directAvailable: boolean;
+  sourceRecordDigest: string | null;
+  reason?: "repository_unavailable" | "unsupported_source_yaml" | "canonical_not_direct" | "request_failed";
+};
+
+const readBounded = async (response: Response) => {
+  const reader = response.body?.getReader();
+  if (!reader) throw new Error("Missing GitHub response body.");
+  const decoder = new TextDecoder("utf-8", { fatal: true });
+  let bytes = 0;
+  let result = "";
+  try {
+    for (;;) {
+      const item = await reader.read();
+      if (item.done) return result + decoder.decode();
+      bytes += item.value.byteLength;
+      if (bytes > MAX_DOCUMENT_BYTES) throw new Error("Learning path YAML exceeds byte budget.");
+      result += decoder.decode(item.value, { stream: true });
+    }
+  } finally { await reader.cancel(); }
+};
+
+export const fetchMicrosoftLearnPaths = async ({
+  limit, fetchImpl = fetch
+}: { limit: number; fetchImpl?: typeof fetch }) => {
+  if (!Number.isInteger(limit) || limit < 20 || limit > 50) throw new Error("Invalid pilot limit.");
+  const slugs = (Object.keys(PATHS) as Slug[]).slice(0, limit);
+  const results: Observed[] = [];
+  let requests = 0;
+  const observe = async (slug: Slug): Promise<Observed> => {
+    const blocked = { slug, parsed: null, directAvailable: false, sourceRecordDigest: null };
+    const get = async (url: string, method: "HEAD" | "GET") => {
+      for (let attempt = 1; attempt <= MICROSOFT_MAX_ATTEMPTS; attempt++) {
+        requests++;
+        try {
+          const reply = await fetchImpl(url, {
+            method, redirect: "manual", signal: AbortSignal.timeout(MICROSOFT_REQUEST_TIMEOUT_MS)
+          });
+          if (attempt === MICROSOFT_MAX_ATTEMPTS || (reply.status !== 429 && reply.status < 500)) return reply;
+          await reply.body?.cancel();
+        } catch (error) {
+          if (attempt === MICROSOFT_MAX_ATTEMPTS) throw error;
+        }
+        await new Promise((resolve) => setTimeout(resolve, 300));
+      }
+      throw new Error("Unreachable request state.");
+    };
+    try {
+      const rawUrl = RAW + "/" + MICROSOFT_REVISION + "/" + sourcePath(slug);
+      const response = await get(rawUrl, "GET");
+      if (response.status !== 200 || (response.url && response.url !== rawUrl)) {
+        await response.body?.cancel();
+        return { ...blocked, reason: "repository_unavailable" };
+      }
+      const body = await readBounded(response);
+      const sourceRecordDigest = sha256(body);
+      const parsed = parseMicrosoftLearningPath(body);
+      if (!parsed) return { ...blocked, sourceRecordDigest, reason: "unsupported_source_yaml" };
+      const directUrl = courseUrl(slug);
+      try {
+        const canonical = await get(directUrl, "HEAD");
+        const directAvailable = canonical.status === 200 && (!canonical.url || canonical.url === directUrl);
+        return {
+          slug, parsed, directAvailable, sourceRecordDigest,
+          ...(directAvailable ? {} : { reason: "canonical_not_direct" as const })
+        };
+      } catch {
+        return { slug, parsed, directAvailable: false, sourceRecordDigest, reason: "request_failed" };
+      }
+    } catch { return { ...blocked, reason: "request_failed" }; }
+  };
+  for (let i = 0; i < slugs.length; i += WORKERS) {
+    results.push(...await Promise.all(slugs.slice(i, i + WORKERS).map(observe)));
+  }
+  return {
+    response: { count: results.filter((r) => r.parsed && r.directAvailable).length, results },
+    attempts: requests,
+    requestUrl: REPO + "/tree/" + MICROSOFT_REVISION + "/learn-pr/paths",
+    mode: "live" as const
+  };
+};
+
+export const buildMicrosoftLearnCandidateInput = (
+  resources: Observed[],
+  { asOf, receivedAt, batchId }: { asOf: string; receivedAt: string; batchId: string }
+) => ({
+  batchId,
+  receivedAt,
+  candidates: resources.map(({ slug, parsed, directAvailable, sourceRecordDigest, reason }) => {
+    const uid = parsed?.uid ?? null;
+    const valid = parsed !== null && directAvailable;
+    const url = courseUrl(slug);
+    const origin = evidenceUrl(slug);
+    const id = uid ? "microsoft-learn-" + sha256(uid).slice(0, 24) : "microsoft-learn-quarantine-" + slug;
+    return {
+      candidateId: MICROSOFT_SOURCE_ID + ":" + slug,
+      proposedCourseId: id,
+      sourceIdentity: { sourceId: MICROSOFT_SOURCE_ID, providerCourseId: uid },
+      platform: "Microsoft Learn",
+      provider: "Microsoft",
+      canonicalSourceUrl: url,
+      observedAt: asOf,
+      discoveredAt: asOf,
+      course: {
+        id, platform: "Microsoft Learn", title: parsed?.title ?? "", url,
+        skillSlug: PATHS[slug], level: parsed?.level ?? "unknown",
+        durationHours: null, language: "unknown", priceModel: valid ? "free" : "unknown",
+        priceAmount: valid ? 0 : null, currency: valid ? "USD" : null, priceInterval: null,
+        rating: null, reviewCount: null, certificate: null, lastUpdatedAt: null,
+        shortDescription: null, syllabusBullets: [], prerequisitesBullets: [], source: "other"
+      },
+      fieldEvidence: [
+        { field: "title", sourceUrl: origin, observedAt: asOf },
+        { field: "level", sourceUrl: origin, observedAt: asOf },
+        { field: "platform", sourceUrl: url, observedAt: asOf },
+        { field: "sourceUrl", sourceUrl: url, observedAt: asOf },
+        { field: "availability", sourceUrl: url, observedAt: asOf },
+        { field: "pricingOptions", sourceUrl: FAQ, observedAt: MICROSOFT_PRICING_VERIFIED_AT }
+      ],
+      pricingEvidence: valid ? [{
+        id: id + "-free-training", model: "free", amount: 0, currency: "USD",
+        normalizedUsdAmount: 0, qualifier: "exact", cadence: "other",
+        scope: "Microsoft Learn self-paced training only",
+        normalizationBasis: "provider_published_usd", actionUrl: url,
+        evidenceUrls: [FAQ, url], observedAt: MICROSOFT_PRICING_VERIFIED_AT, referenceMarket: null,
+        accessContext: "public_provider_page",
+        conditions: "Free self-paced training. This does not include certification exams or separately billed services."
+      }] : [],
+      availability: { status: valid ? "current" as const : "unknown" as const, evidenceUrls: [url, origin], observedAt: asOf },
+      sourceMetadata: {
+        courseId: id, sourceUrl: url, sourceType: "official_provider_repository",
+        verificationStatus: valid ? "partially_verified" : "pending",
+        publicationStatus: "published", lastVerifiedAt: asOf,
+        verifiedFields: { title: valid, platform: valid, sourceUrl: valid, availability: valid,
+          price: valid, pricingOptions: valid, level: valid, certificate: false, duration: false,
+          language: false },
+        sourceCategory: PATHS[slug], sourceRevision: MICROSOFT_REVISION, sourceRecordDigest,
+        ...(reason ? { discoveryIssue: reason } : {}),
+        attribution: { creator: "Microsoft", sourceUrl: origin, license: "CC BY 4.0", licenseUrl: LICENSE,
+          changes: "Selected and normalized factual learning path fields." },
+        notes: "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse."
+      }
+    };
+  })
+});
