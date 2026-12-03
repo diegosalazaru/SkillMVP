@@ -19,11 +19,16 @@ export async function generateMetadata({
     notFound();
   }
 
+  const isMicrosoftDataAnalyticsPath = course.id === "data-analytics-microsoft-learn";
+
   return buildPageMetadata({
-    title: `${course.title} | Skills Compare`,
-    description:
-      course.shortDescription ??
-      `Compare details for ${course.title} on ${course.platform}: level, price, duration, and certificate.`,
+    title: isMicrosoftDataAnalyticsPath
+      ? "Microsoft Data Analytics: Free Power BI Training | Skills Compare"
+      : `${course.title} | Skills Compare`,
+    description: isMicrosoftDataAnalyticsPath
+      ? "Compare this free, four-module Microsoft Learn path for Power BI data analytics and see how it differs from the separate PL-300 certification exam."
+      : course.shortDescription ??
+        `Compare details for ${course.title} on ${course.platform}: level, price, duration, and certificate.`,
     path: `/courses/${course.id}`
   });
 }
