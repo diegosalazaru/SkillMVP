@@ -24,7 +24,7 @@ const DOCUMENTS = {
 };
 const FullCommitSchema = z.string().regex(/^[a-f0-9]{40}$/);
 const DocumentDigestSchema = z.string().regex(/^[a-f0-9]{64}$/);
-export const MICROSOFT_REFRESH_RECEIPT_VERSION = "microsoft-accepted-refresh/1";
+export const MICROSOFT_REFRESH_RECEIPT_VERSION = "microsoft-accepted-refresh/2";
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 type ComparedRecord = {
@@ -45,6 +45,7 @@ const RetirementProofSchema = z.object({
 const PriorReceiptSchema = z.object({
   version: z.literal(MICROSOFT_REFRESH_RECEIPT_VERSION),
   sourceId: z.literal(MICROSOFT_SOURCE_ID),
+  observationStartedAt: z.string().datetime(),
   observedAt: z.string().datetime(),
   observedOn: z.string().date(),
   revision: FullCommitSchema,
@@ -123,20 +124,28 @@ export const resolveLicensedMicrosoftRevision = async (fetchImpl: typeof fetch =
 };
 
 export const classifyMicrosoftRefresh = ({
-  accepted, observations, revision, now, previous
+  accepted, observations, revision, now, observationStart = now, previous
 }: {
   accepted: ComparedRecord[];
   observations: MicrosoftPathObservation[];
   revision: string;
   now: Date;
+  observationStart?: Date;
   previous?: unknown;
 }) => {
   FullCommitSchema.parse(revision);
+  const observationStartedAt = observationStart.toISOString();
   const observedAt = now.toISOString();
   const observedOn = observedAt.slice(0, 10);
+  if (observationStartedAt.slice(0, 10) !== observedOn || observationStart > now) {
+    throw new Error("Microsoft refresh crossed a UTC date boundary or clock reversed; no receipt emitted.");
+  }
   const yesterday = new Date(Date.parse(observedOn) - DAY_MS).toISOString().slice(0, 10);
   const prior = previous === undefined ? undefined : PriorReceiptSchema.parse(previous);
-  if (prior && (prior.observedOn !== prior.observedAt.slice(0, 10) || prior.observedOn > observedOn ||
+  if (prior && (prior.observedOn !== prior.observationStartedAt.slice(0, 10) ||
+      prior.observedOn !== prior.observedAt.slice(0, 10) ||
+      Date.parse(prior.observationStartedAt) > Date.parse(prior.observedAt) ||
+      Date.parse(prior.observedAt) > now.getTime() ||
       new Set(prior.records.map((r) => r.courseId)).size !== prior.records.length)) {
     throw new Error("Ambiguous previous Microsoft refresh receipt.");
   }
@@ -183,21 +192,22 @@ export const classifyMicrosoftRefresh = ({
   return {
     version: MICROSOFT_REFRESH_RECEIPT_VERSION,
     sourceId: MICROSOFT_SOURCE_ID,
-    revision, observedAt, observedOn, records,
+    revision, observationStartedAt, observedAt, observedOn, records,
     readyForCanaryReview: records.length > 0 && records.every((r) => r.status === "unchanged"),
     productionWrites: false
   };
 };
 
 export const refreshAcceptedMicrosoftRecords = async ({
-  rawCatalog, rawMetadata, previous, fetchImpl = fetch, now = new Date()
+  rawCatalog, rawMetadata, previous, fetchImpl = fetch, clock = () => new Date()
 }: {
   rawCatalog: unknown;
   rawMetadata: unknown;
   previous?: unknown;
   fetchImpl?: typeof fetch;
-  now?: Date;
+  clock?: () => Date;
 }) => {
+  const observationStart = clock();
   const accepted = selectAcceptedMicrosoftRecords(rawCatalog, rawMetadata);
   const revision = await resolveLicensedMicrosoftRevision(fetchImpl);
   const fetched = await fetchMicrosoftLearnPaths({
@@ -205,7 +215,10 @@ export const refreshAcceptedMicrosoftRecords = async ({
     acceptedSlugs: accepted.map((row) => row.slug), fetchImpl
   });
   return {
-    ...classifyMicrosoftRefresh({ accepted, observations: fetched.response.results, revision, now, previous }),
+    ...classifyMicrosoftRefresh({
+      accepted, observations: fetched.response.results, revision, observationStart,
+      now: clock(), previous
+    }),
     requestsUsed: fetched.attempts + 3
   };
 };

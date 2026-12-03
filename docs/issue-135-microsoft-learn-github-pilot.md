@@ -71,7 +71,10 @@ path metadata, exact 404/410 provider corroboration on consecutive UTC
 days can produce a `withdrawal_verified` receipt. The previous day's retained
 receipt may be supplied by name relative to the workspace with `--previous`.
 A same-day repeat, an intervening ambiguous observation, or mere absence
-cannot complete that check. The classifier's withdrawal shape is verified
+cannot complete that check. The receipt records the start and completion of
+network verification in UTC. If the run spans midnight or the clock reverses,
+it fails closed without a receipt; start a fresh run. Version 1 receipts lack
+this guard and are not accepted as prior evidence. The classifier's withdrawal shape is verified
 with offline controlled inputs, not with a claim of any live retired
 course in this sample. Review the preceding machine receipt's origin before
 using it to inform a real withdrawal.

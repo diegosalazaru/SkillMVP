@@ -231,10 +231,10 @@ const testMicrosoftAcceptedRefresh = async () => {
   const day2 = new Date("2026-12-04T10:00:00Z");
   const observe = (
     observation: typeof active | Parameters<typeof classifyMicrosoftRefresh>[0]["observations"][number],
-    now = day1, previous?: unknown
+    now = day1, previous?: unknown, observationStart = now
   ) => classifyMicrosoftRefresh({
     accepted, observations: [observation],
-    revision: MICROSOFT_REVISION, now, previous
+    revision: MICROSOFT_REVISION, now, previous, observationStart
   });
   assert.equal(observe(active).readyForCanaryReview, true);
   const updated = observe({ ...active, parsed: { ...active.parsed, title: "New title" } });
@@ -267,7 +267,21 @@ const testMicrosoftAcceptedRefresh = async () => {
   assert.equal(observe(await probe(yaml, 302)).records[0].status, "unverified");
   assert.equal(observe(await probe(yaml, 200)).records[0].status, "unverified");
   assert.equal(observe(await probe(yaml, 503)).records[0].status, "unverified");
+  const beforeMidnight = new Date("2026-12-03T23:59:50Z");
+  const afterMidnight = new Date("2026-12-04T00:00:10Z");
+  assert.throws(() => observe(retired, afterMidnight, undefined, beforeMidnight), /crossed a UTC date boundary/);
+  assert.throws(() => observe(retired, day1, undefined, new Date("2026-12-03T10:01:00Z")), /clock reversed/);
+  const restarted = observe(retired, day2, undefined, afterMidnight);
+  assert.equal(restarted.observationStartedAt, afterMidnight.toISOString());
+  assert.equal(restarted.observedAt, day2.toISOString());
+  assert.equal(restarted.records[0].status, "retirement_pending");
+  assert.equal(observe(retired, new Date("2026-12-04T10:05:00Z"), restarted).records[0].status, "retirement_pending");
+
   const one = observe(retired);
+  assert.throws(() => observe(retired, day2, {
+    ...one, observationStartedAt: "2026-12-02T23:59:50.000Z"
+  }), /Ambiguous previous/);
+  assert.throws(() => observe(retired, day2, { ...one, version: "microsoft-accepted-refresh/1" }));
   assert.equal(one.records[0].status, "retirement_pending");
   assert.equal(observe(retired, new Date("2026-12-03T20:00:00Z"), one).records[0].status, "retirement_pending");
   assert.equal(observe(retired, day2, one).records[0].status, "withdrawal_verified");
