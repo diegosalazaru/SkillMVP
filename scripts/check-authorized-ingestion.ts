@@ -39,6 +39,15 @@ import {
   MIT_OCW_SOURCE_ID
 } from "./lib/mit-learn-ocw";
 
+import {
+  buildMicrosoftLearnCandidateInput,
+  fetchMicrosoftLearnPaths,
+  MICROSOFT_POLICY,
+  MICROSOFT_PRICING_VERIFIED_AT,
+  MICROSOFT_REVISION,
+  parseMicrosoftLearningPath
+} from "./lib/microsoft-learn-source";
+
 const AS_OF = "2026-09-21";
 const DECIDED_AT = `${AS_OF}T12:34:56.000Z`;
 
@@ -139,7 +148,67 @@ const removeDirectoryLink = (path: string) => {
   else unlinkSync(path);
 };
 
+const testMicrosoftSource = async () => {
+  const sample = [
+    "### YamlMime:LearningPath",
+    "uid: learn.sample",
+    "metadata:",
+    "  gs-retired.data: null",
+    "  title: Nested metadata is not the title",
+    "title: 'Official title: Example'",
+    "levels: ",
+    "- beginner",
+    "roles:",
+    "- student"
+  ].join("\n");
+  assert.deepEqual(parseMicrosoftLearningPath(sample), {
+    uid: "learn.sample", title: "Official title: Example", level: "beginner"
+  });
+  assert.equal(parseMicrosoftLearningPath(sample + "\nhidden: true"), null);
+  assert.equal(parseMicrosoftLearningPath(sample + "\nuid: learn.duplicate"), null);
+  assert.equal(parseMicrosoftLearningPath(sample.replace("data: null", "data: 2026")), null);
+  assert.equal(parseMicrosoftLearningPath(sample.replace("- beginner", "- beginner\n- advanced")), null);
+  assert.equal(parseMicrosoftLearningPath(sample.replace("learn.sample", "*alias")), null);
+  const seen: string[] = [];
+  const observed = await fetchMicrosoftLearnPaths({
+    limit: 25,
+    fetchImpl: (async (input, config) => {
+      const url = new URL(String(input));
+      seen.push(String(input));
+      assert.equal(config?.redirect, "manual");
+      if (config?.method === "HEAD") {
+        assert.equal(url.host, "learn.microsoft.com");
+        return new Response(null, { status: url.pathname.includes("/ai-fluency/") ? 301 : 200 });
+      }
+      assert.equal(url.host, "raw.githubusercontent.com");
+      assert.ok(url.pathname.includes("/MicrosoftDocs/learn/" + MICROSOFT_REVISION + "/learn-pr/paths/"));
+      const slug = url.pathname.split("/").at(-2);
+      const body = sample.replace("learn.sample", "learn.mock." + slug);
+      return new Response(url.pathname.includes("/ai-center-excellence/") ? body + "\nhidden: true" : body);
+    }) as typeof fetch
+  });
+  assert.equal(observed.response.results.length, 22);
+  assert.equal(observed.response.count, 20);
+  assert.equal(seen.length, 43);
+  const asOf = MICROSOFT_PRICING_VERIFIED_AT;
+  const decidedAt = asOf + "T12:34:56.000Z";
+  const input = buildMicrosoftLearnCandidateInput(observed.response.results, {
+    asOf, receivedAt: decidedAt, batchId: "microsoft-licensed-source-regression"
+  });
+  const result = applyMachinePublicationPolicy(ingestCandidateInput(input), {
+    asOf, decidedAt, policy: MICROSOFT_POLICY
+  });
+  assert.equal(result.candidates.filter((c) => c.machineDecision?.outcome === "publish").length, 20);
+  assert.equal(result.candidates.filter((c) => c.machineDecision?.outcome === "quarantine").length, 2);
+  assert.ok(result.candidates.every((c) => c.humanReview == null));
+  const wrongSourceType = applyMachinePublicationPolicy(ingestCandidateInput(input), {
+    asOf, decidedAt, policy: { ...MICROSOFT_POLICY, allowedSourceType: "official_provider_api" }
+  });
+  assert.ok(wrongSourceType.candidates.every((c) => c.machineDecision?.outcome === "quarantine"));
+};
+
 const main = async () => {
+  await testMicrosoftSource();
   const taskTemp = mkdtempSync(join(tmpdir(), "skillmvp-authorized-ingestion-"));
   try {
     const atomicRoot = join(taskTemp, "atomic-boundary");

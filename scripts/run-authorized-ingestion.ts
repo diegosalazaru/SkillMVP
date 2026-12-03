@@ -40,6 +40,17 @@ import {
   parseMitOcxListResponse
 } from "./lib/mit-learn-ocw";
 
+import {
+  buildMicrosoftLearnCandidateInput,
+  fetchMicrosoftLearnPaths,
+  MICROSOFT_AVAILABLE_PILOT_PATHS,
+  MICROSOFT_MAX_ATTEMPTS,
+  MICROSOFT_POLICY,
+  MICROSOFT_REQUEST_TIMEOUT_MS,
+  MICROSOFT_REVISION,
+  MICROSOFT_SOURCE_ID
+} from "./lib/microsoft-learn-source";
+
 const productionCatalog = resolve("data/normalized/courses.json");
 const productionMetadata = resolve(
   "data/normalized/course-source-metadata.json"
@@ -206,8 +217,10 @@ const pruneRunHistory = (
   }
 };
 
-const preserveDiscoveryDates = (
-  input: ReturnType<typeof buildMitOcxCandidateInput>,
+const preserveDiscoveryDates = <T extends {
+  candidates: Array<{ sourceIdentity: { sourceId: string; providerCourseId: string | null }; discoveredAt: string }>;
+}>(
+  input: T,
   metadataPath: string
 ) => {
   const metadata = AcceptedSourceMetadataSchema.array().parse(
@@ -243,9 +256,16 @@ const preserveDiscoveryDates = (
 const run = async () => {
   const asOf = getArgument("--as-of", { fallback: currentDate() })!;
   const limit = Number(getArgument("--limit", { fallback: "50" }));
+  const sourceId = getArgument("--source", { fallback: MIT_OCW_SOURCE_ID });
+  if (sourceId !== MIT_OCW_SOURCE_ID && sourceId !== MICROSOFT_SOURCE_ID) {
+    throw new Error("Unrecognized authorized source.");
+  }
+  const microsoft = sourceId === MICROSOFT_SOURCE_ID;
+  const policy = microsoft ? MICROSOFT_POLICY : MIT_OCW_POLICY;
+  const permissionStatus = microsoft ? "cc_by_4_repository_metadata_only" : "pending_external_confirmation";
   const workspace = resolve(
     getArgument("--workspace", {
-      fallback: "data/staging/issue-135-mit-ocw"
+      fallback: microsoft ? "data/staging/issue-135-microsoft-learn" : "data/staging/issue-135-mit-ocw"
     })!
   );
   const snapshotArgument = getArgument("--input-snapshot");
@@ -264,8 +284,14 @@ const run = async () => {
       "Choose exactly one source mode: --input-snapshot for offline evaluation or --live after permission is documented."
     );
   }
+  if (microsoft && asOf !== currentDate()) {
+    throw new Error("A live Microsoft observation must use the current UTC date.");
+  }
+  if (microsoft && (!liveRequested || process.env.SKILLMVP_MS_LEARN_GITHUB_PILOT_AUTHORIZED !== "1")) {
+    throw new Error("Microsoft GitHub pilot requires --live and explicit isolated-run opt-in.");
+  }
   if (
-    liveRequested &&
+    !microsoft && liveRequested &&
     process.env.SKILLMVP_MIT_LEARN_LIVE_ACCESS_AUTHORIZED !== "1"
   ) {
     throw new Error(
@@ -350,6 +376,63 @@ const run = async () => {
   }
 
   const productionBefore = productionDigests();
+  const mitDiscovery = !microsoft ? (snapshotPath
+    ? {
+        response: parseMitOcxListResponse(readJson<unknown>(snapshotPath), limit),
+        attempts: 0,
+        requestUrl: "snapshot:" + relative(process.cwd(), snapshotPath),
+        mode: "snapshot" as const
+      }
+    : await fetchMitOcxCourses({ limit })) : undefined;
+  const microsoftDiscovery = microsoft ? await fetchMicrosoftLearnPaths({ limit }) : undefined;
+  const discovery = microsoftDiscovery ?? mitDiscovery!;
+  const observations = microsoftDiscovery?.response.results.map(({ slug, sourceRecordDigest, directAvailable, reason }) =>
+    ({ slug, sourceRecordDigest, directAvailable, reason: reason ?? null })
+  );
+
+  const lockPath = resolve(workspace, ".run.lock");
+  const allDestinations = [
+    stagingPath,
+    receiptPath,
+    auditPath,
+    reportPath,
+    catalogPath,
+    metadataPath,
+    statePath,
+    latestPath,
+    lockPath,
+    ...(evidenceOutput ? [evidenceOutput] : [])
+  ];
+  for (const destination of allDestinations) boundary.assertWritable(destination);
+  assertDistinctWriteTargets([
+    ...allDestinations,
+    ...(snapshotPath ? [snapshotPath] : [])
+  ]);
+  if (evidenceOutput) {
+    assertExportIsIndependent({
+      exportPath: evidenceOutput,
+      workspace,
+      operationalRoots: [runsDirectory, acceptedDirectory],
+      operationalFiles: [
+        statePath,
+        latestPath,
+        lockPath,
+        ...protectedProductionPaths,
+        ...(snapshotPath ? [snapshotPath] : [])
+      ]
+    });
+    createWriteBoundary({
+      allowedRoot: resolve(workspace, "exports"),
+      protectedPaths: [
+        ...protectedProductionPaths,
+        statePath,
+        latestPath,
+        lockPath
+      ]
+    }).assertWritable(evidenceOutput);
+  }
+
+  const productionBefore = productionDigests();
   const discovery = snapshotPath
     ? {
         response: parseMitOcxListResponse(readJson<unknown>(snapshotPath), limit),
@@ -361,6 +444,12 @@ const run = async () => {
 
   const lock = acquireLock(lockPath, boundary);
   try {
+    const previousState = existsSync(statePath)
+      ? readJson<AuthorizedSourceState>(statePath)
+      : undefined;
+    if (previousState && previousState.sourceId !== sourceId) {
+      throw new Error("The isolated workspace belongs to a different source.");
+    }
     if (existsSync(runDirectory)) {
       throw new Error(`Immutable run directory already exists: ${runDirectory}`);
     }
@@ -377,29 +466,28 @@ const run = async () => {
       copyFileSync(productionMetadata, metadataPath);
     }
 
-    const previousState = existsSync(statePath)
-      ? readJson<AuthorizedSourceState>(statePath)
-      : undefined;
-    const sourcePaused = isSourceWideAnomaly(
+    const belowDiscoveryMinimum = microsoft && discovery.response.count < 20;
+    const sourcePaused = belowDiscoveryMinimum || isSourceWideAnomaly(
       previousState?.totalAvailable,
       discovery.response.count
     );
     if (sourcePaused) {
       const pausedReport = {
         runId,
-        sourceId: MIT_OCW_SOURCE_ID,
+        sourceId,
         executedAt,
         asOf,
         sourceMode: discovery.mode,
         sourcePaused: true,
-        reason: "source_wide_count_anomaly",
+        reason: belowDiscoveryMinimum ? "below_microsoft_pilot_minimum" : "source_wide_count_anomaly",
+        ...(microsoft ? { sourceRevision: MICROSOFT_REVISION, discovered: discovery.response.results.length } : {}),
         previousTotal: previousState?.totalAvailable ?? null,
         observedTotal: discovery.response.count,
         published: 0,
-        permissionStatus: "pending_external_confirmation",
+        permissionStatus,
         productionTargetsChanged: false
       };
-      writeJsonAtomic(auditPath, { runId, decisions: [] }, boundary);
+      writeJsonAtomic(auditPath, { runId, decisions: [], ...(observations ? { observations } : {}) }, boundary);
       writeJsonAtomic(receiptPath, { runId, promoted: 0 }, boundary);
       writeJsonAtomic(reportPath, pausedReport, boundary);
       writeJsonAtomic(
@@ -413,28 +501,28 @@ const run = async () => {
       return pausedReport;
     }
 
-    const batchId = `${MIT_OCW_SOURCE_ID}-${runId}`;
+    const batchId = sourceId + "-" + runId;
+    const batchArgs = { asOf, receivedAt: executedAt, batchId };
     const rawInput = preserveDiscoveryDates(
-      buildMitOcxCandidateInput(discovery.response.results, {
-        asOf,
-        receivedAt: executedAt,
-        batchId
-      }),
+      microsoftDiscovery
+        ? buildMicrosoftLearnCandidateInput(microsoftDiscovery.response.results, batchArgs)
+        : buildMitOcxCandidateInput(mitDiscovery!.response.results, batchArgs),
       metadataPath
     );
     const staged = ingestCandidateInput(rawInput);
     const decided = applyMachinePublicationPolicy(staged, {
       asOf,
       decidedAt: executedAt,
-      policy: MIT_OCW_POLICY
+      policy
     });
     writeJsonAtomic(stagingPath, decided, boundary);
 
     const publishIds = decided.candidates
       .filter((candidate) => candidate.machineDecision?.outcome === "publish")
       .map((candidate) => candidate.candidateId);
+    const microsoftBelowPublishMinimum = microsoft && publishIds.length < 20;
     const receipt =
-      publishIds.length > 0
+      publishIds.length > 0 && !microsoftBelowPublishMinimum
         ? promoteCandidates({
             stagingPath,
             candidateIds: publishIds,
@@ -442,7 +530,7 @@ const run = async () => {
             metadataPath,
             receiptPath,
             asOf,
-            machinePolicy: MIT_OCW_POLICY,
+            machinePolicy: policy,
             writeBoundary: boundary
           })
         : {
@@ -455,7 +543,7 @@ const run = async () => {
             unchanged: 0,
             acceptedSemanticChanges: 0
           };
-    if (publishIds.length === 0) writeJsonAtomic(receiptPath, receipt, boundary);
+    if (publishIds.length === 0 || microsoftBelowPublishMinimum) writeJsonAtomic(receiptPath, receipt, boundary);
     const batchReport = buildBatchReport(decided, { asOf }, receipt);
     const observedProviderIds = decided.candidates.flatMap((candidate) =>
       candidate.sourceIdentity.providerCourseId
@@ -464,34 +552,35 @@ const run = async () => {
     );
     const withdrawal = reconcileWithdrawalState({
       previous: previousState,
-      sourceId: MIT_OCW_SOURCE_ID,
+      sourceId,
       totalAvailable: discovery.response.count,
       observedProviderIds,
       observedAt: asOf,
-      providerHealthy: true,
+      providerHealthy: !microsoftBelowPublishMinimum,
       completeSnapshot: false
     });
     const withdrawalReceipt = withdrawAcceptedBySourceIdentity({
       catalogPath,
       metadataPath,
-      sourceId: MIT_OCW_SOURCE_ID,
+      sourceId,
       providerCourseIds: withdrawal.withdrawn,
       withdrawnAt: asOf,
       writeBoundary: boundary
     });
-    writeJsonAtomic(statePath, withdrawal.state, boundary);
+    if (!microsoftBelowPublishMinimum) writeJsonAtomic(statePath, withdrawal.state, boundary);
 
     const audit = {
       runId,
-      sourceId: MIT_OCW_SOURCE_ID,
+      sourceId,
       batchId,
       requestUrl: discovery.requestUrl,
       sourceMode: discovery.mode,
+      ...(observations ? { observations, sourceRevision: MICROSOFT_REVISION } : {}),
       receivedAt: executedAt,
       decidedAt: executedAt,
-      actor: MIT_OCW_POLICY.actor,
-      policyId: MIT_OCW_POLICY.policyId,
-      policyVersion: MIT_OCW_POLICY.policyVersion,
+      actor: policy.actor,
+      policyId: policy.policyId,
+      policyVersion: policy.policyVersion,
       decisions: decided.candidates.map((candidate) => ({
         candidateId: candidate.candidateId,
         sourceIdentity: candidate.sourceIdentity,
@@ -512,17 +601,19 @@ const run = async () => {
       assertProductionUnchanged(productionBefore);
     const report = {
       runId,
-      sourceId: MIT_OCW_SOURCE_ID,
-      sourceName: "MIT Learn / MIT OpenCourseWare",
+      sourceId,
+      sourceName: microsoft ? "Microsoft Learn licensed source repository" : "MIT Learn / MIT OpenCourseWare",
+      ...(microsoft ? { sourceRevision: MICROSOFT_REVISION } : {}),
       sourceMode: discovery.mode,
       sourceAccess:
         discovery.mode === "snapshot"
           ? "offline snapshot"
-          : "live access explicitly enabled after external authorization",
+          : microsoft ? "public CC BY 4.0 repository metadata, isolated opt-in" : "live access explicitly enabled after external authorization",
       requestUrl: discovery.requestUrl,
       executedAt,
       asOf,
-      sourcePaused: false,
+      sourcePaused: microsoftBelowPublishMinimum,
+      ...(microsoftBelowPublishMinimum ? { reason: "below_microsoft_publish_minimum" } : {}),
       sourceTotalAvailable: discovery.response.count,
       discovered: discovery.response.results.length,
       normalized: batchReport.normalized,
@@ -534,31 +625,32 @@ const run = async () => {
       isolatedRefreshed: receipt.refreshed,
       isolatedUnchanged: receipt.unchanged,
       confirmedWithdrawals: withdrawalReceipt.changed,
-      withdrawalCapability: "incomplete_partial_page_only",
+      withdrawalCapability: microsoft ? "bounded_allowlist_not_complete" : "incomplete_partial_page_only",
       categories: categoryCounts(decided),
       exceptionCounts: batchReport.exceptionCounts,
       policy: {
-        actor: MIT_OCW_POLICY.actor,
-        id: MIT_OCW_POLICY.policyId,
-        version: MIT_OCW_POLICY.policyVersion
+        actor: policy.actor,
+        id: policy.policyId,
+        version: policy.policyVersion
       },
       operatingLimits: {
         records: limit,
-        requests: discovery.mode === "live" ? 1 : 0,
-        maxAttempts: 3,
-        requestTimeoutMs: 10_000,
+        requests: microsoft ? Math.min(limit, MICROSOFT_AVAILABLE_PILOT_PATHS) * 2 * MICROSOFT_MAX_ATTEMPTS : discovery.mode === "live" ? 1 : 0,
+        maxAttempts: microsoft ? MICROSOFT_MAX_ATTEMPTS : 3,
+        requestTimeoutMs: microsoft ? MICROSOFT_REQUEST_TIMEOUT_MS : 10_000,
         withdrawalConfirmationsRequired: 2,
         retainedImmutableRuns: MAX_RETAINED_RUNS
       },
       attemptsUsed: discovery.attempts,
+      ...(microsoft ? { requestsUsed: discovery.attempts } : {}),
       humanReviews: 0,
       productionTargetsChanged: false,
       productionDigests: productionAfterOperationalWrites,
       activation: "isolated_only_live_disabled_by_default",
-      permissionStatus: "pending_external_confirmation",
-      permissionBlocker:
+      permissionStatus,
+      permissionBlocker: microsoft ? "Production activation and attribution rendering require independent review." :
         "MIT Learn API/offering terms have not been reconciled for this exact listing-metadata use. Anonymous HTTP access is not treated as permission.",
-      lifecycleLimitation:
+      lifecycleLimitation: microsoft ? "A fixed allowlist cannot prove retirement. Unavailable or missing records cannot withdraw an accepted course." :
         "The bounded offset=0 page is not a complete snapshot and cannot confirm withdrawals. Per-ID refresh or authorized snapshot coverage remains unimplemented.",
       decisionGradeManifestChanged: false,
       seoOutputsChanged: false
@@ -573,7 +665,8 @@ const run = async () => {
         report: relative(workspace, reportPath),
         audit: relative(workspace, auditPath),
         candidates: relative(workspace, stagingPath),
-        receipt: relative(workspace, receiptPath)
+        receipt: relative(workspace, receiptPath),
+        sourcePaused: microsoftBelowPublishMinimum
       },
       boundary
     );

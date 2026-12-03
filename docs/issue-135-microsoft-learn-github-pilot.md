@@ -1,0 +1,35 @@
+# Microsoft Learn licensed-source pilot (isolated)
+
+The adapter in this draft implements the bounded GitHub source route for #135 and #136. It does not use the Microsoft Learn Catalog API, Entra, third-party credentials, or the MIT connector. No production catalog, SEO, decision-grade manifest, affiliate links, or schedule changes are included.
+
+## Permission and facts
+
+Microsoft publishes the relevant authored files in [MicrosoftDocs/learn](https://github.com/MicrosoftDocs/learn/tree/78abb8f2a6376c3d3448acb24722bf3800a77420) under the pinned [CC BY 4.0 license](https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/LICENSE). The pinned [ThirdPartyNotices](https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/ThirdPartyNotices) distinguishes docs/content from code samples and excludes trademarks.
+
+The adapter keeps a source UID, title, level, canonical outbound link, source commit, license and per-record digest. It does not retain YAML bodies or reuse course prose, assets, branding, code samples or third-party materials. Attribution identifies Microsoft, the pinned source file, license and normalization. No affiliation or endorsement is implied. The [Microsoft FAQ](https://learn.microsoft.com/en-us/training/support/faq) was verified on 2026-12-03 for free self-paced training only. This does not include certification exams or separately billed services. Unknown duration, spoken language, and certificate eligibility stay unknown.
+
+## Run
+
+```bash
+SKILLMVP_MS_LEARN_GITHUB_PILOT_AUTHORIZED=1 corepack pnpm run:authorized-ingestion -- \
+  --source microsoft-learn-github --live --limit 25 \
+  --workspace data/staging/issue-135-ms-repro
+```
+
+This uses the versioned machine policy, existing validator and shared isolated atomic writer. The allowlist has 22 paths at an immutable commit. Requests use four concurrent slots, an 88-attempt total ceiling, up to two attempts per file read or canonical HEAD, and a 12-second timeout per request. No redirects are followed; inaccessible, hidden, explicitly retired, or unsupported records cannot be promoted. The YAML projection recognizes a conservative subset of first-party scalar/level layouts; unsupported layouts are quarantined. Fewer than 20 eligible candidates stop isolated promotion. The offline CI gate uses mock transport.
+
+## Development evidence and review boundary
+
+The development checkout used the exact upstream pin and isolated command above twice. On 2026-12-03 at 22:05:57 UTC, the run discovered 22, validated all 22, and inserted 22 into an isolated copy with 0 quarantine, 0 human reviews, and 48 requests. At 22:06:30 UTC it reported 22 valid, 0 new inserts, 0 factual updates, and 22 evidence refreshes with 44 requests. Buckets were AI (5), cloud (5), cybersecurity (6), Python (3), accessibility (1), data science (1), and source control (1). Single listings do not make useful comparison categories. The disposable development preview returned HTTP 200 on the Python skill, a new detail, and a Compare URL with two new IDs; it was not a production deployment.
+
+During publication the cloud checkout disappeared, so this draft reconstructs the development implementation from command records. The above evidence is development evidence, not proof on this exact commit: an exact-commit replay and independent review remain required. Protected SHA-256 values in both development runs were unchanged:
+
+- Accepted production catalog: `6c55373c37d991f15db84d82cfc7d24b54a0ec9b86584ae3be49280a8c277358`
+- Production source metadata: `c0d5f34ec070fef9bef833540eb9492945ef60b6dfa259ddea5d9e6c1a352382`
+- Decision-grade manifest: `a829b5050bece3e0a522994760fb45307d85e588c8ca9f789491da78230a8247`
+
+## Before publication
+
+No job runs on a timer. The allowlist and revision are fixed for the reproducible pilot. A missing file, single 404, redirect, throttled request, or outage does not confirm withdrawal. Review a bounded accepted-ID refresh, an upstream revision/retirement strategy, public attribution and rollback before ongoing activation.
+
+In a new disposable preview from the exact reviewed commit, verify a new skill's real options, a course detail's facts and attribution, the direct provider link, and selecting two options in Compare. Keep SEO and decision-grade admission distinct; do not generate thin URLs or activate monetization from this pilot.
