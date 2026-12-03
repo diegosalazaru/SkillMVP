@@ -165,6 +165,11 @@ const testMicrosoftSource = async () => {
     uid: "learn.sample", title: "Official title: Example", level: "beginner"
   });
   assert.equal(parseMicrosoftLearningPath(sample + "\nhidden: true"), null);
+  assert.equal(parseMicrosoftLearningPath(sample + '\n"hidden": true'), null);
+  assert.equal(parseMicrosoftLearningPath(sample + "\nhidden : true"), null);
+  assert.equal(parseMicrosoftLearningPath(sample + "\n<<: *hidden"), null);
+  assert.equal(parseMicrosoftLearningPath(sample.replace("  gs-retired.data: null", '  "gs-retired.data": true')), null);
+  assert.equal(parseMicrosoftLearningPath(sample.replace("- beginner", "- beginner\n# between alternatives\n- advanced")), null);
   assert.equal(parseMicrosoftLearningPath(sample + "\nuid: learn.duplicate"), null);
   assert.equal(parseMicrosoftLearningPath(sample.replace("data: null", "data: 2026")), null);
   assert.equal(parseMicrosoftLearningPath(sample.replace("- beginner", "- beginner\n- advanced")), null);

@@ -70,21 +70,32 @@ const scalar = (raw: string) => {
 export const parseMicrosoftLearningPath = (body: string) => {
   const lines = body.replace(/^\uFEFF/, "").split(/\r?\n/);
   if (lines[0] !== "### YamlMime:LearningPath") return null;
-  const section = (key: string) => lines.flatMap((line, i) => line.startsWith(key + ":") ? [i] : []);
+  // Do not accept root quoted/explicit keys, document boundaries or merge keys:
+  // these could otherwise express a hidden flag the projection does not see.
+  if (lines.some((line) => /^(?:["'?%]|:\s|---(?:\s|$)|\.\.\.(?:\s|$))|^\s*<<\s*:/.test(line))) return null;
+  const section = (key: string) => lines.flatMap((line, i) => new RegExp("^" + key + "\\s*:").test(line) ? [i] : []);
   const uidLines = section("uid");
   const titleLines = section("title");
   const levels = section("levels");
   if (uidLines.length !== 1 || titleLines.length !== 1 || levels.length !== 1) return null;
-  const uid = scalar(lines[uidLines[0]].slice(4));
-  const title = scalar(lines[titleLines[0]].slice(6));
-  const level = /^\s*- (beginner|intermediate|advanced)\s*$/.exec(lines[levels[0] + 1] ?? "")?.[1] as Level | undefined;
+  const valueAfterKey = (line: string) => line.slice(line.indexOf(":") + 1);
+  const uid = scalar(valueAfterKey(lines[uidLines[0]]));
+  const title = scalar(valueAfterKey(lines[titleLines[0]]));
+  const levelItems: string[] = [];
+  for (const line of lines.slice(levels[0] + 1)) {
+    if (/^\s*(?:#.*)?$/.test(line)) continue;
+    if (/^[A-Za-z][A-Za-z0-9._-]*\s*:/.test(line)) break;
+    levelItems.push(line);
+  }
+  const level = levelItems.length === 1
+    ? /^(?: {2})?- (beginner|intermediate|advanced)\s*$/.exec(levelItems[0])?.[1] as Level | undefined
+    : undefined;
   if (!uid || !/^learn(?:-wwl)?(?:\.[a-z0-9][a-z0-9-]*){1,12}$/.test(uid) ||
       !title || title.length > 200 || /[\x00-\x1f]/.test(title) ||
-      !/^levels:\s*$/.test(lines[levels[0]]) || !level ||
-      /^\s*-\s/.test(lines[levels[0] + 2] ?? "")) return null;
+      !/^levels:\s*$/.test(lines[levels[0]]) || !level) return null;
   const hidden = section("hidden");
   if (hidden.length > 1 || hidden.some((i) => !/^hidden: false\s*$/.test(lines[i]))) return null;
-  const retired = lines.filter((line) => /^\s*gs-retired\.data\s*:/.test(line));
+  const retired = lines.filter((line) => /^\s*(?:gs-retired\.data|'gs-retired\.data'|"gs-retired\.data")\s*:/.test(line));
   if (retired.length > 1 || retired.some((line) => !/^  gs-retired\.data: null\s*$/.test(line))) return null;
   return { uid, title, level };
 };
