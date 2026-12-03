@@ -390,58 +390,6 @@ const run = async () => {
     ({ slug, sourceRecordDigest, directAvailable, reason: reason ?? null })
   );
 
-  const lockPath = resolve(workspace, ".run.lock");
-  const allDestinations = [
-    stagingPath,
-    receiptPath,
-    auditPath,
-    reportPath,
-    catalogPath,
-    metadataPath,
-    statePath,
-    latestPath,
-    lockPath,
-    ...(evidenceOutput ? [evidenceOutput] : [])
-  ];
-  for (const destination of allDestinations) boundary.assertWritable(destination);
-  assertDistinctWriteTargets([
-    ...allDestinations,
-    ...(snapshotPath ? [snapshotPath] : [])
-  ]);
-  if (evidenceOutput) {
-    assertExportIsIndependent({
-      exportPath: evidenceOutput,
-      workspace,
-      operationalRoots: [runsDirectory, acceptedDirectory],
-      operationalFiles: [
-        statePath,
-        latestPath,
-        lockPath,
-        ...protectedProductionPaths,
-        ...(snapshotPath ? [snapshotPath] : [])
-      ]
-    });
-    createWriteBoundary({
-      allowedRoot: resolve(workspace, "exports"),
-      protectedPaths: [
-        ...protectedProductionPaths,
-        statePath,
-        latestPath,
-        lockPath
-      ]
-    }).assertWritable(evidenceOutput);
-  }
-
-  const productionBefore = productionDigests();
-  const discovery = snapshotPath
-    ? {
-        response: parseMitOcxListResponse(readJson<unknown>(snapshotPath), limit),
-        attempts: 0,
-        requestUrl: `snapshot:${relative(process.cwd(), snapshotPath)}`,
-        mode: "snapshot" as const
-      }
-    : await fetchMitOcxCourses({ limit });
-
   const lock = acquireLock(lockPath, boundary);
   try {
     const previousState = existsSync(statePath)
