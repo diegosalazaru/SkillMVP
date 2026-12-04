@@ -57,6 +57,42 @@ import {
   selectAcceptedMicrosoftRecords
 } from "./lib/microsoft-learn-refresh";
 
+import {
+  ACADEMY_POLICY, buildAcademyCandidates, parseAcademySnapshot
+} from "./lib/data-europa-academy";
+
+const testAcademySource = () => {
+  const asOf = "2026-12-04";
+  const decidedAt = asOf + "T12:00:00.000Z";
+  const d = "a".repeat(64);
+  const records = [
+    ["10702", "improving-open-data-and-metadata-quality", "Improving open data and metadata quality", 6],
+    ["10705", "including-data-your-communication", "Including data in your communication", 10],
+    ["10706", "introducing-data-visualisation", "Introducing data visualisation", 10],
+    ["10707", "inspiring-through-data-visualisation", "Inspiring through data visualisation", 8]
+  ].map(([id, slug, title, lessonCount]) => ({
+    id, title, lessonCount, url: "https://data.europa.eu/en/academy/" + slug, level: "beginner", pageSha256: d
+  }));
+  const snapshot = { version: "data-europa-academy/1", observedOn: asOf, exportRows: 11,
+    exportSha256:d, csvSha256:d, rightsSha256:d, handbookSha256:d, records };
+  assert.throws(() => parseAcademySnapshot(snapshot, "2026-12-05"), /fresh UTC/);
+  assert.throws(() => parseAcademySnapshot({...snapshot, records: records.slice(1)}, asOf));
+  assert.throws(() => parseAcademySnapshot({...snapshot, records: [records[1],...records.slice(1)]}, asOf), /exactly/);
+  assert.throws(() => parseAcademySnapshot({...snapshot, records: [{...records[0],url: records[0].url + "/"},...records.slice(1)]}, asOf), /canonical URL/);
+  assert.throws(() => parseAcademySnapshot({...snapshot, records: [{...records[0],lessonCount: 9},...records.slice(1)]}, asOf), /lesson count/);
+  const batch = ingestCandidateInput(buildAcademyCandidates(parseAcademySnapshot(snapshot, asOf), {
+    asOf, receivedAt: decidedAt, batchId: "academy-test"
+  }));
+  const result = applyMachinePublicationPolicy(batch, {asOf, decidedAt, policy: ACADEMY_POLICY});
+  assert.equal(result.candidates.filter((r) => r.machineDecision?.outcome === "publish").length, 4);
+  const wrongPolicy = applyMachinePublicationPolicy(batch, {
+    asOf, decidedAt, policy: {...ACADEMY_POLICY, allowedSourceType: "official_provider_api"}
+  });
+  assert.ok(wrongPolicy.candidates.every((r) => r.machineDecision?.outcome === "quarantine"));
+  assert.ok(result.candidates.every((r) => r.humanReview == null &&
+    (r.course as {certificate: unknown}).certificate == null));
+};
+
 const AS_OF = "2026-09-21";
 const DECIDED_AT = `${AS_OF}T12:34:56.000Z`;
 
@@ -387,6 +423,7 @@ const testMicrosoftAcceptedRefresh = async () => {
 };
 
 const main = async () => {
+  testAcademySource();
   await testMicrosoftAcceptedRefresh();
   await testMicrosoftBatchSelection();
   await testMicrosoftSource();

@@ -1,0 +1,53 @@
+"""Offline regression for the official Academy export and page projection."""
+import io
+import runpy
+import warnings
+import zipfile
+
+c = runpy.run_path("scripts/collect-data-europa-academy.py")
+
+def archive(rows, duplicate=False):
+    data = io.BytesIO()
+    with zipfile.ZipFile(data, "w", compression=zipfile.ZIP_DEFLATED) as z:
+        z.writestr(c["MEMBER"], rows)
+        z.writestr("../never-extracted.zip", b"do not read")
+        if duplicate:
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore", UserWarning)
+                z.writestr(c["MEMBER"], rows)
+    return data.getvalue()
+
+def rejects(fn):
+    try:
+        fn()
+    except ValueError:
+        return
+    raise AssertionError("Expected bounded projection to fail closed")
+
+header = ",".join(c["COLUMNS"]) + "\n"
+rows = "".join(f"{key},{slug},1,ignored,1\n" for key, slug in c["TARGETS"].items())
+assert len(c["read_export"](archive(header + rows))[0]) == 4
+rejects(lambda: c["read_export"](archive(header + rows, duplicate=True)))
+rejects(lambda: c["read_export"](archive(header + rows + rows)))
+rejects(lambda: c["read_export"](archive(header + ("A" * c["CSV_LIMIT"]))))
+rejects(lambda: c["read_export"](archive(header + rows.split("\n", 1)[1])))
+
+url = "https://data.europa.eu/en/academy/introducing-data-visualisation"
+page = f"""
+<link rel="canonical" href="{url}">
+<article data-history-node-id="10706" about="/en/academy/introducing-data-visualisation" class="node--type-course node--view-mode-full">
+<h2 class="ecl-course-title"><span>Test</span></h2>
+<div class="course__description"><dl>
+<dt class="ecl-description-list__term">Level:</dt><dd class="ecl-description-list__definition">Beginner</dd>
+<dt class="ecl-description-list__term">Content:</dt><dd class="ecl-description-list__definition">2 lessons</dd>
+</dl></div>
+<article class="academy-lesson-teaser node--type-lesson" data-history-node-id="2"></article>
+<article class="academy-lesson-teaser node--type-lesson" data-history-node-id="1"></article>
+</article>
+"""
+parse = lambda value: c["read_course"](value.encode(), "10706", url, "Test", ["1","2"])
+assert parse(page)["lessonCount"] == 2
+for old, new in [(url, url + "/"), ("10706", "10705"), ("Test", "Changed"), ("2 lessons", "1 lesson"), ('node-id="2"', 'node-id="3"')]:
+    rejects(lambda: parse(page.replace(old, new)))
+
+print("Academy collector offline checks passed: bounded root CSV and exact parent/canonical/lesson matches.")

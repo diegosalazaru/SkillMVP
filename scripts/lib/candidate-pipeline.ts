@@ -96,7 +96,7 @@ export type MachinePublicationPolicy = {
   policyVersion: string;
   sourceId: string;
   allowedSourceHosts: readonly string[];
-  allowedSourceType?: "official_provider_api" | "official_provider_repository";
+  allowedSourceType?: "official_provider_api" | "official_provider_repository" | "official_provider_export";
 };
 
 type ValidationOptions = {
