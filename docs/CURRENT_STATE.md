@@ -1,6 +1,6 @@
 # Current State
 
-Last updated after resolving the independent-review defects R1–R6 in issue #135 while keeping its external permission and withdrawal-coverage blockers explicit.
+Last updated after the independently reviewed Microsoft Learn listing canary (PR #151) went live. Issue #135 remains open.
 
 ## Product State
 
@@ -12,9 +12,19 @@ Recent product review exposed an important distinction: source-trusted catalog d
 
 ## Latest Completed Initiatives
 
-### Isolated source-cycle mechanics — Issue #135 / PR #137
+### Microsoft Learn listing-only release — Issue #135 / PR #151
 
-Corrected implementation, not accepted or activated in production:
+- The public catalog now shows 43 of 45 audited records. The fixed, reviewed snapshot adds 22 official Microsoft Learn learning paths from the Microsoft-owned [`MicrosoftDocs/learn` repository](https://github.com/MicrosoftDocs/learn) under CC BY 4.0. Course details show source attribution, original notices, the license, and what was normalized, without implying endorsement.
+- The listings support ordinary factual Compare only. The 15 decision-grade courses across ten pairs are unchanged. New details and new-only skill hubs are `noindex, follow`; the sitemap remains exactly 30 URLs, with no change to the 20 gated generated templates.
+- The public snapshot is distinct from the bounded, read-only refresh for these 22 accepted IDs. Refresh provides evidence for operator review; it does not apply changes or removals. A missing record or failed request alone does not establish withdrawal. No unattended activation, scheduled production writer, or monetization change was introduced.
+
+See the [independently merged release](https://github.com/diegosalazaru/SkillMVP/pull/151), [snapshot evidence and rollback](issue-135-microsoft-learn-listing-canary.md), and [accepted-ID refresh runbook](issue-135-microsoft-learn-github-pilot.md).
+
+The remaining [partner catalog access work (#138)](https://github.com/diegosalazaru/SkillMVP/issues/138) is separate: Coursera/Impact needs account-specific catalog entitlement and permitted use and edX needs confirmation of the authorized feed route and scope. No access or affiliate behavior for either route is established by this release.
+
+### Historical isolated MIT Learn/OCW source-cycle mechanics — Issue #135 / PR #137
+
+The offline implementation was accepted; the MIT source was not authorized or activated:
 
 - MIT Learn anonymous HTTP reachability was observed historically, but its Terms restrict bulk download/redistribution absent an applicable exception. The exact API/listing-metadata permission has not been established. Live access is disabled by default and MIT Learn is not classified as an authorized source.
 - The Phase 1C.1 path now quarantines absent/malformed provider IDs without inventing them, parses untrusted results independently, requires explicit published-run evidence for current availability, and enforces unique source/provider tuples in staging and accepted reconciliation.
@@ -23,10 +33,12 @@ Corrected implementation, not accepted or activated in production:
 - The mandatory offline regression executes the CLI against disposable production fixtures, proves byte-identical rejection, covers mixed malformed/valid records and missing IDs, verifies two changed same-day runs remain auditable, and keeps real provider access out of CI.
 - Historical 50-course aggregate reports remain as technical execution summaries only. They do not establish permission or portable per-record audit evidence, and no new MIT request was made for this correction.
 - The bounded `offset=0` connector always has incomplete coverage. It cannot confirm a real withdrawal; a per-ID refresh or authorized complete-snapshot strategy is still required. Adding a schedule would not complete the lifecycle.
-- Production remains exactly 23 audit records / 21 runtime records. Production catalog and source metadata hashes, the decision-grade manifest, and SEO outputs did not change. No schedule, deployment, affiliate behavior, or production connector is active.
+- This historical MIT pilot left the then-current 23 audited / 21 public catalog, source metadata, decision-grade manifest, and SEO outputs unchanged. It did not publish any MIT records.
 - Listing permission, OCW content/media reuse, and monetization compatibility remain separate unresolved questions. No content or image reuse is claimed.
 
 Evidence: `docs/authorized-source-cycle-issue-135.md`, `docs/issue-135-mit-ocw-pilot-first.json`, `docs/issue-135-mit-ocw-pilot-refresh.json`, and `docs/candidate-ingestion-foundation.md`.
+
+The milestones below report conditions at the time of each initiative, not the current catalog totals or permissions.
 
 ### Phase 3C — Privacy-friendly Vercel Pageview Analytics — Issue #129
 
@@ -193,7 +205,7 @@ Earlier completed initiatives, including Phase 1 Source Verification Batches A/B
 - **Phase 0 — MVP:** complete for the current MVP scope.
 - **Phase 1A — Source Trust:** complete for the original 19-course curated MVP catalog; the one Phase 1B.8 addition has a current official-source record.
 - **Phase 1B — Decision-Grade Data:** Phase 1B.1 through Phase 1B.9 are implemented; 15 courses across ten approved pairs are decision-grade. Source-ready autonomous publication does not alter this set.
-- **Phase 1C — Safe ingestion operations:** Phase 1C.1 is the shared candidate foundation. Phase 1C.2 now has corrected offline mechanics, but source permission and operational withdrawal coverage remain incomplete; it is not ready for activation.
+- **Phase 1C — Safe ingestion operations:** Phase 1C.1 is the shared candidate foundation. Phase 1C.2 includes the reviewed live Microsoft Learn snapshot and bounded read-only refresh. Continuous discovery, unattended production writes, and the long-lived withdrawal workflow remain open under #135.
 - **Phase 2 — Monetization:** gated / not started. It activates only when a real auditable affiliate/referral program exists and does not block Phase 3.
 - **Phase 3 — Discovery and SEO:** active. The indexable-surface foundation, selective Phase 3B decision guides on five canonical skills, and the Phase 3C Vercel pageview baseline are implemented; generated SEO templates and persistent custom events remain gated pending stronger product/search evidence.
 - **Phase 4 — Recommendation:** later, gated behind explicit criteria and trustworthy signals.
@@ -201,11 +213,10 @@ Earlier completed initiatives, including Phase 1 Source Verification Batches A/B
 
 ## Catalog and Trust State
 
-- The normalized catalog contains 23 curated audit records; 21 are published to runtime surfaces.
-- 21 courses are currently `partially_verified`.
+- The normalized catalog contains 45 audited records; 43 are visible at runtime (21 original curated listings and 22 Microsoft Learn source-ready listings).
 - 2 courses remain `pending` and explicitly `source_blocked` rather than being surfaced as available offerings.
 - Source URL mismatches: 0 after the completed verification batches.
-- Pricing remains unknown or unverified for the 8 non-migrated courses; the 15 approved decision-grade records have actionable source-backed exact, qualified starting-at, or genuinely free USD pricing paths. Most ratings and review counts remain unknown by design.
+- Pricing remains unknown or unverified for the 8 original non-migrated records; the 22 new Microsoft Learn listings show genuinely free training, distinct from certification exams and Azure resource costs. The 15 approved decision-grade records have actionable source-backed exact, qualified starting-at, or genuinely free USD pricing paths. Most ratings and review counts remain unknown by design.
 - The 15 approved decision-grade records preserve provider-described workloads, including exact video-course/path durations and longer schedules, without inferring completion totals.
 - The current normalized `language` field represents the primary taught language when clearly supported by an official source. Additional dubbing/subtitle/language availability remains provenance context unless a later explicit schema initiative changes that model.
 - `report:data-quality` remains part of normal validation.
@@ -221,7 +232,7 @@ Not implemented:
 - Ranking or recommendation engine.
 - User accounts.
 - Database-backed catalog.
-- Production-activated provider connectors or schedules (the MIT Learn/OCW connector exists only for isolated execution).
+- Unattended production connector activation or scheduled catalog writes. The Microsoft Learn release is a reviewed fixed snapshot with a read-only refresh; MIT live access remains disabled.
 - External analytics vendor for outbound tracking.
 
 These are intentional roadmap constraints, not missing requirements to fill opportunistically.
@@ -264,7 +275,7 @@ Phase 1B.7 completed the required cumulative review. All five incumbent comparis
 
 ## Parallel Ongoing Work
 
-Phase 1A source quality remains an ongoing maintenance concern, but verification should be driven by concrete decision value rather than by maximizing verified-field counts. The approved #136 strategy authorizes horizontal catalog and connector development without waiting for traffic, but it does not waive source permission or lifecycle completeness. Phase 3B remains bounded to existing canonical skill hubs; source-ready listings do not create decision-grade pairs or indexable volume. The next ingestion increment is to resolve listing permission or select another authorized source and implement bounded withdrawal coverage—not to schedule the current connector. Monetization remains gated behind a real program, compatible source rights, and disclosure design; recommendation remains gated behind trustworthy signals and explicit criteria.
+Phase 1A source quality remains an ongoing maintenance concern, but verification should be driven by concrete decision value rather than by maximizing verified-field counts. The approved #136 strategy authorizes horizontal catalog and connector development without waiting for traffic, but it does not waive source permission or lifecycle completeness. Phase 3B remains bounded to existing canonical skill hubs; source-ready listings do not create decision-grade pairs or indexable volume. Remaining ingestion work includes operating the reviewed Microsoft snapshot with read-only freshness and withdrawal evidence, resolving partner listing permission (#138), and independently evaluating any broader lifecycle or unattended operation. Monetization remains gated behind a real program, compatible source rights, and disclosure design; recommendation remains gated behind trustworthy signals and explicit criteria.
 
 ## Operational Note
 
