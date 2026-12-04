@@ -1,25 +1,39 @@
+import normalizedCatalog from "../../data/normalized/courses.json";
 import sourceMetadata from "../../data/normalized/course-source-metadata.json";
+
+import { ACADEMY_ID_PREFIX, hasAcademyOriginMetadata, isAcademyCourseOrigin } from "./data-europa-academy-source";
 
 type CourseSeoSource = {
   courseId: string;
+  sourceUrl?: string;
   ingestion?: { sourceIdentity?: { sourceId: string } };
   machineDecision?: { policyId: string };
 };
 
-export const buildCourseDetailIndexability = (records: readonly CourseSeoSource[]) => {
-  // Either repository-origin marker keeps a listing out of search-engine admission.
+export const buildCourseDetailIndexability = (
+  records: readonly CourseSeoSource[],
+  catalog: readonly {id: string; platform: string; url: string}[] = []
+) => {
+  // Either scoped source marker keeps a listing out of search-engine admission.
   // A missing attribution or decision field must not relax this independent boundary.
   const excludedIds = new Set(
     records
       .filter(
         (record) =>
           record.ingestion?.sourceIdentity?.sourceId === "microsoft-learn-github" ||
-          record.machineDecision?.policyId === "microsoft-learn-github-listing"
+          record.machineDecision?.policyId === "microsoft-learn-github-listing" ||
+          hasAcademyOriginMetadata(record)
       )
       .map((record) => record.courseId)
   );
 
-  return (courseId: string) => !excludedIds.has(courseId);
+  for (const course of catalog) {
+    if (isAcademyCourseOrigin({id: course.id, platform: course.platform, externalUrl: course.url})) {
+      excludedIds.add(course.id);
+    }
+  }
+
+  return (courseId: string) => !courseId.startsWith(ACADEMY_ID_PREFIX) && !excludedIds.has(courseId);
 };
 
-export const isCourseDetailIndexable = buildCourseDetailIndexability(sourceMetadata);
+export const isCourseDetailIndexable = buildCourseDetailIndexability(sourceMetadata, normalizedCatalog);

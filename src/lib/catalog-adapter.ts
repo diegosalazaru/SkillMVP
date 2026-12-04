@@ -3,6 +3,8 @@ import sourceMetadata from "../../data/normalized/course-source-metadata.json";
 import { courses as fallbackCourses } from "@/data/courses";
 import { CourseSchema, type Course as NormalizedCourse } from "@/lib/schema/course";
 import { formatPricingOption } from "@/lib/decision-support";
+import { canExposeAcademyOrigin } from "./data-europa-academy-attribution";
+import { ACADEMY_PLATFORM } from "./data-europa-academy-source";
 import type { Course } from "@/types/course";
 
 const mapPlatform = (platform: string): Course["platform"] | null => {
@@ -17,6 +19,7 @@ const mapPlatform = (platform: string): Course["platform"] | null => {
   if (normalized === "edx") {
     return "edX";
   }
+  if (normalized === ACADEMY_PLATFORM) return ACADEMY_PLATFORM;
   if (normalized === "pluralsight") {
     return "Pluralsight";
   }
@@ -63,6 +66,12 @@ type SourceMetadata = {
 const sourceMetadataByCourseId = new Map(
   (sourceMetadata as SourceMetadata[]).map((metadata) => [metadata.courseId, metadata])
 );
+const sourceRowsByCourseId = new Map<string, Array<(typeof sourceMetadata)[number]>>();
+for (const record of sourceMetadata) {
+  const prior = sourceRowsByCourseId.get(record.courseId);
+  if (prior) prior.push(record);
+  else sourceRowsByCourseId.set(record.courseId, [record]);
+}
 
 const formatDurationText = (
   durationHours: number | null,
@@ -116,6 +125,11 @@ const mapCourse = (course: NormalizedCourse): Course | null => {
   if (!platform) {
     return null;
   }
+
+  const matches = sourceRowsByCourseId.get(course.id) ?? [];
+  if (!canExposeAcademyOrigin({
+    id: course.id, platform, externalUrl: course.url, title: course.title, level: course.level
+  }, matches)) return null;
 
   return {
     id: course.id,
