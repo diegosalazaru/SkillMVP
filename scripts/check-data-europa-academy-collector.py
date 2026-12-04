@@ -4,6 +4,7 @@ import runpy
 import warnings
 import subprocess
 import sys
+from datetime import datetime, timedelta, timezone
 import zipfile
 
 c = runpy.run_path("scripts/collect-data-europa-academy.py")
@@ -17,7 +18,7 @@ def no_network(*args, **kwargs):
 urllib.request.build_opener = no_network
 runpy.run_path('scripts/collect-data-europa-academy.py', run_name='__main__')
 """
-for args in ([], ["--help"], ["--live", "--typo"]):
+for args in ([], ["--help"], ["--refresh-evidence"], ["--live", "--typo"]):
     cli = subprocess.run([sys.executable, "-c", command_probe, *args], capture_output=True, text=True, timeout=3)
     assert cli.returncode == 2 and "--live opt-in" in cli.stderr and not cli.stdout
     assert "CLI attempted network" not in cli.stderr
@@ -66,4 +67,19 @@ assert parse(page)["lessonCount"] == 2
 for old, new in [(url, url + "/"), ("10706", "10705"), ("Test", "Changed"), ("Beginner", "Advanced"), ("2 lessons", "1 lesson"), ('node-id="2"', 'node-id="3"')]:
     rejects(lambda: parse(page.replace(old, new)))
 
+later_level = page.replace("Beginner", "Advanced")
+assert c["read_course"](later_level.encode(), "10706", url, "Test", ["1","2"], require_reviewed_level=False)["level"] == "advanced"
+rejects(lambda: parse(later_level))
+
+start = datetime(2026, 12, 4, 10, 0, tzinfo=timezone.utc)
+def pretend_capture(*, require_reviewed_level):
+    assert not require_reviewed_level
+    return {"observedOn":"2026-12-04"}
+def timed(started, finished):
+    times = iter((started, finished))
+    return c["collect_refresh_evidence"](pretend_capture, lambda: next(times))
+assert timed(start, start + timedelta(seconds=40))["completedAt"] == "2026-12-04T10:00:40.000Z"
+rejects(lambda: timed(start, start - timedelta(seconds=1)))
+rejects(lambda: timed(start, start + timedelta(seconds=91)))
+rejects(lambda: timed(start.replace(hour=23, minute=59, second=59), start + timedelta(hours=14)))
 print("Academy collector offline checks passed: bounded root CSV and exact parent/canonical/lesson matches.")
