@@ -185,7 +185,7 @@ export const blogPosts: BlogPost[] = [
     internalLinks: [
       { href: "/skills/cybersecurity", label: "Browse Cybersecurity options" },
       { href: "/skills/ai", label: "Browse AI courses" },
-      { href: "/compare", label: "Use comparison view" },
+      { href: "/skills/data-analysis", label: "Browse free and paid Data Analysis courses" },
       { href: "/", label: "Review all skill categories" }
     ],
     checklist: [
