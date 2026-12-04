@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { createElement, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { CourseCard } from "@/components/CourseCard";
 import { SkillDecisionGuide } from "@/components/SkillDecisionGuide";
 import { Filters } from "@/components/Filters";
 import { AdPlaceholder } from "@/components/AdPlaceholder";
 import { courses } from "@/lib/catalog-adapter";
-import { getSkillAlternatives, getSkillIntro } from "@/lib/skill-catalog";
+import { getCoursesForSkill, getSkillAlternatives, getSkillIntro } from "@/lib/skill-catalog";
+import { defaultSkillFilters, filterSkillCourses, getSkillFilterOptions } from "@/lib/skill-filters";
 import type { DecisionReadyPair } from "@/lib/decision-ready-comparisons";
 import { slugify, titleFromSlug } from "@/utils/slugify";
 import { useCompareSelection } from "@/contexts/CompareSelectionContext";
@@ -33,78 +34,29 @@ const normalizeSkillSlug = (value: string) => {
   return aliases[withoutPrefix] ?? withoutPrefix;
 };
 
-type FiltersState = {
-  platform: string;
-  level: string;
-  priceModel: string;
-  language: string;
-};
-
 type SkillClientProps = {
   skillSlug: string;
   decisionReadyPairs: DecisionReadyPair[];
   decisionIntro?: string;
 };
 
-export default function SkillClient({
-  skillSlug: rawSkillSlug,
+export default function SkillClient({ skillSlug: rawSkillSlug, ...props }: SkillClientProps) {
+  const skillSlug = rawSkillSlug ? normalizeSkillSlug(rawSkillSlug) : "";
+  // A skill change resets local filters without remounting the Compare provider.
+  return createElement(SkillContent, { ...props, skillSlug, key: skillSlug });
+}
+
+function SkillContent({
+  skillSlug,
   decisionReadyPairs,
   decisionIntro
 }: SkillClientProps) {
-  const skillSlug = rawSkillSlug ? normalizeSkillSlug(rawSkillSlug) : undefined;
   const { selectedIds, clear } = useCompareSelection();
-
-  const [filters, setFilters] = useState<FiltersState>({
-    platform: "All",
-    level: "All",
-    priceModel: "All",
-    language: "All"
-  });
-
-  const availableSkillSlugs = useMemo(() => {
-    const slugs = new Set<string>();
-    courses.forEach((course) => {
-      course.skillTags.forEach((tag) => slugs.add(slugify(tag)));
-    });
-    return slugs;
-  }, []);
-
-  const skillExists = skillSlug ? availableSkillSlugs.has(skillSlug) : false;
+  const [filters, setFilters] = useState(defaultSkillFilters);
+  const skillCourses = useMemo(() => getCoursesForSkill(skillSlug), [skillSlug]);
+  const skillExists = skillCourses.length > 0;
   const alternatives = useMemo(() => getSkillAlternatives(), []);
-
-  const platformOptions = useMemo(() => {
-    const platforms = Array.from(
-      new Set(courses.map((course) => course.platform))
-    ).sort();
-    return ["All", ...platforms];
-  }, []);
-
-  const levelOptions = useMemo(() => {
-    const levels = Array.from(new Set(courses.map((course) => course.level))).sort();
-    return ["All", ...levels];
-  }, []);
-
-  const priceOptions = useMemo(() => {
-    const models = new Set(courses.map((course) => course.priceModel));
-    const options = [{ value: "All", label: "All" }];
-    if (models.has("free")) {
-      options.push({ value: "free", label: "Free" });
-    }
-    if (models.has("paid_once")) {
-      options.push({ value: "paid_once", label: "One-time payment" });
-    }
-    if (models.has("subscription")) {
-      options.push({ value: "subscription", label: "Subscription" });
-    }
-    if (models.has("unknown")) {
-      options.push({ value: "unknown", label: "Unknown" });
-    }
-    return options;
-  }, []);
-  const languageOptions = useMemo(() => {
-    const languages = Array.from(new Set(courses.map((course) => course.language))).sort();
-    return ["All", ...languages];
-  }, []);
+  const filterOptions = useMemo(() => getSkillFilterOptions(skillCourses), [skillCourses]);
 
   useEffect(() => {
     if (typeof window !== "undefined" && skillSlug) {
@@ -112,15 +64,7 @@ export default function SkillClient({
     }
   }, [skillSlug]);
 
-  const skillTitle = titleFromSlug(skillSlug ?? "");
-  const skillCourses = useMemo(() => {
-    if (!skillSlug || !skillExists) {
-      return [];
-    }
-    return courses.filter((course) =>
-      course.skillTags.some((tag) => slugify(tag) === skillSlug)
-    );
-  }, [skillExists, skillSlug]);
+  const skillTitle = titleFromSlug(skillSlug);
   const selectedCourses = selectedIds
     .map((id) => courses.find((course) => course.id === id))
     .filter((course): course is Course => course != null);
@@ -134,7 +78,7 @@ export default function SkillClient({
     ? decisionReadyPairs.length > 0 && decisionIntro
       ? decisionIntro
       : getSkillIntro({
-          slug: skillSlug ?? "",
+          slug: skillSlug,
           title: skillTitle,
           courseCount: skillCourses.length
         })
@@ -146,36 +90,9 @@ export default function SkillClient({
     new Set(skillCourses.map((course) => course.level))
   ).join(", ");
 
-  const filteredCourses = useMemo(() => {
-    if (!skillSlug || !skillExists) {
-      return [];
-    }
-    return courses
-      .filter((course) =>
-        course.skillTags.some((tag) => slugify(tag) === skillSlug)
-      )
-      .filter((course) =>
-        filters.platform === "All"
-          ? true
-          : course.platform.toLowerCase() === filters.platform.toLowerCase()
-      )
-      .filter((course) =>
-        filters.level === "All"
-          ? true
-          : course.level.toLowerCase() === filters.level.toLowerCase()
-      )
-      .filter((course) => {
-        if (filters.priceModel === "All") {
-          return true;
-        }
-        return course.priceModel === filters.priceModel;
-      })
-      .filter((course) =>
-        filters.language === "All"
-          ? true
-          : course.language.toLowerCase() === filters.language.toLowerCase()
-      );
-  }, [filters.language, filters.level, filters.platform, filters.priceModel, skillSlug]);
+  const filteredCourses = useMemo(
+    () => filterSkillCourses(skillCourses, filters), [skillCourses, filters]
+  );
 
   const filteredCertificateCount = filteredCourses.filter(
     (course) => course.certificate
@@ -195,7 +112,7 @@ export default function SkillClient({
           {skillIntro ??
             "We do not have validated courses for this skill yet. Review available alternatives in the catalog."}
         </p>
-        
+
       </div>
 
       {hasOtherSkillSelection ? (
@@ -223,12 +140,7 @@ export default function SkillClient({
       <Filters
         value={filters}
         onChange={setFilters}
-        options={{
-          platforms: platformOptions,
-          levels: levelOptions,
-          prices: priceOptions,
-          languages: languageOptions
-        }}
+        options={filterOptions}
       />
 
       {skillExists ? (
