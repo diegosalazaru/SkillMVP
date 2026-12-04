@@ -5567,5 +5567,529 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "changes": "Selected and normalized factual learning path fields."
     }
+  },
+  {
+    "courseId": "data-europa-academy-10702",
+    "sourceUrl": "https://data.europa.eu/en/academy/improving-open-data-and-metadata-quality",
+    "sourceType": "official_provider_export",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-04",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "level": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "duration": false,
+      "certificate": false,
+      "language": false
+    },
+    "notes": "Isolated listing-only pilot. No instructional prose, third-party material, assets or endorsement.",
+    "ingestionCandidateId": "data-europa-academy-export:10702",
+    "pricingEvidence": [
+      {
+        "id": "data-europa-academy-10702-free",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Public Academy course materials",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://data.europa.eu/en/academy/improving-open-data-and-metadata-quality",
+        "evidenceUrls": [
+          "https://dataeuropa.gitlab.io/data-provider-manual/academy/",
+          "https://data.europa.eu/en/academy/improving-open-data-and-metadata-quality"
+        ],
+        "observedAt": "2026-12-04",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free public learning materials. No credential is implied."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://data.europa.eu/en/academy/improving-open-data-and-metadata-quality",
+        "observedAt": "2026-12-04"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://data.europa.eu/en/academy/improving-open-data-and-metadata-quality",
+        "observedAt": "2026-12-04"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://data.europa.eu/en/academy/improving-open-data-and-metadata-quality",
+        "observedAt": "2026-12-04"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://data.europa.eu/en/academy/improving-open-data-and-metadata-quality",
+        "observedAt": "2026-12-04"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://data.europa.eu/en/academy/improving-open-data-and-metadata-quality",
+        "observedAt": "2026-12-04"
+      },
+      {
+        "field": "lessonCount",
+        "sourceUrl": "https://data.europa.eu/en/academy/improving-open-data-and-metadata-quality",
+        "observedAt": "2026-12-04"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://dataeuropa.gitlab.io/data-provider-manual/academy/",
+        "observedAt": "2026-12-04"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "data-europa-academy-export-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-04T03:05:03.705Z",
+      "candidateDigest": "02b435de447f9856b9415d994b49e1f1dcfce5ae4bb763f33ebcbf019c22a158",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "data-europa-academy-export-2026-12-04T03-05-03-705Z-fe039389-4b40-4b4f-b9a7-df10a618972c",
+      "platform": "data.europa academy",
+      "provider": "European Union",
+      "sourceIdentity": {
+        "sourceId": "data-europa-academy-export",
+        "providerCourseId": "10702"
+      },
+      "discoveredAt": "2026-12-04",
+      "observedAt": "2026-12-04",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://data.europa.eu/en/academy/improving-open-data-and-metadata-quality",
+          "https://data.europa.eu/sites/default/files/csv-export/zip/academy-courses.zip"
+        ],
+        "observedAt": "2026-12-04"
+      }
+    },
+    "sourceCategory": "data-analysis",
+    "sourceRecordDigest": "9f5f565a5792efb4f47fdaf2ed74d5e952153017fba6428f3db6db8821e1bba8",
+    "lessonCount": 6,
+    "exportEvidence": {
+      "url": "https://data.europa.eu/sites/default/files/csv-export/zip/academy-courses.zip",
+      "csvSha256": "51bc6484c34003791d07c00ab15856de0f77cf537ce968c1ced300aa81c1195b",
+      "zipSha256": "a341825bee426274a1fcbbb10747fdb4ef81d33203d0ff89e0d8a84ecffd00d1",
+      "rightsSha256": "c4b4efd9b4bd154030389c038bc12209be97dc9767c0c239b8a0114ebc3b58d6",
+      "handbookSha256": "31110656168d61eff6ff545e43e16838891e4a3bd3449377f97b019c3286d22a"
+    },
+    "attribution": {
+      "creator": "European Union",
+      "sourceUrl": "https://data.europa.eu/en/academy/improving-open-data-and-metadata-quality",
+      "rightsUrl": "https://data.europa.eu/en/copyright-notice",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized first-party course listing facts."
+    }
+  },
+  {
+    "courseId": "data-europa-academy-10705",
+    "sourceUrl": "https://data.europa.eu/en/academy/including-data-your-communication",
+    "sourceType": "official_provider_export",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-04",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "level": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "duration": false,
+      "certificate": false,
+      "language": false
+    },
+    "notes": "Isolated listing-only pilot. No instructional prose, third-party material, assets or endorsement.",
+    "ingestionCandidateId": "data-europa-academy-export:10705",
+    "pricingEvidence": [
+      {
+        "id": "data-europa-academy-10705-free",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Public Academy course materials",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://data.europa.eu/en/academy/including-data-your-communication",
+        "evidenceUrls": [
+          "https://dataeuropa.gitlab.io/data-provider-manual/academy/",
+          "https://data.europa.eu/en/academy/including-data-your-communication"
+        ],
+        "observedAt": "2026-12-04",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free public learning materials. No credential is implied."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://data.europa.eu/en/academy/including-data-your-communication",
+        "observedAt": "2026-12-04"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://data.europa.eu/en/academy/including-data-your-communication",
+        "observedAt": "2026-12-04"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://data.europa.eu/en/academy/including-data-your-communication",
+        "observedAt": "2026-12-04"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://data.europa.eu/en/academy/including-data-your-communication",
+        "observedAt": "2026-12-04"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://data.europa.eu/en/academy/including-data-your-communication",
+        "observedAt": "2026-12-04"
+      },
+      {
+        "field": "lessonCount",
+        "sourceUrl": "https://data.europa.eu/en/academy/including-data-your-communication",
+        "observedAt": "2026-12-04"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://dataeuropa.gitlab.io/data-provider-manual/academy/",
+        "observedAt": "2026-12-04"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "data-europa-academy-export-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-04T03:05:03.705Z",
+      "candidateDigest": "4a90c058aa306614d61513dbcf37ca1278546d5094a58be1af190b1d4fcdf499",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "data-europa-academy-export-2026-12-04T03-05-03-705Z-fe039389-4b40-4b4f-b9a7-df10a618972c",
+      "platform": "data.europa academy",
+      "provider": "European Union",
+      "sourceIdentity": {
+        "sourceId": "data-europa-academy-export",
+        "providerCourseId": "10705"
+      },
+      "discoveredAt": "2026-12-04",
+      "observedAt": "2026-12-04",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://data.europa.eu/en/academy/including-data-your-communication",
+          "https://data.europa.eu/sites/default/files/csv-export/zip/academy-courses.zip"
+        ],
+        "observedAt": "2026-12-04"
+      }
+    },
+    "sourceCategory": "data-analysis",
+    "sourceRecordDigest": "ab1db24e6a7031d1d30efd54c959fb3c02105501a903b007bd21ee8d184bd914",
+    "lessonCount": 10,
+    "exportEvidence": {
+      "url": "https://data.europa.eu/sites/default/files/csv-export/zip/academy-courses.zip",
+      "csvSha256": "51bc6484c34003791d07c00ab15856de0f77cf537ce968c1ced300aa81c1195b",
+      "zipSha256": "a341825bee426274a1fcbbb10747fdb4ef81d33203d0ff89e0d8a84ecffd00d1",
+      "rightsSha256": "c4b4efd9b4bd154030389c038bc12209be97dc9767c0c239b8a0114ebc3b58d6",
+      "handbookSha256": "31110656168d61eff6ff545e43e16838891e4a3bd3449377f97b019c3286d22a"
+    },
+    "attribution": {
+      "creator": "European Union",
+      "sourceUrl": "https://data.europa.eu/en/academy/including-data-your-communication",
+      "rightsUrl": "https://data.europa.eu/en/copyright-notice",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized first-party course listing facts."
+    }
+  },
+  {
+    "courseId": "data-europa-academy-10706",
+    "sourceUrl": "https://data.europa.eu/en/academy/introducing-data-visualisation",
+    "sourceType": "official_provider_export",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-04",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "level": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "duration": false,
+      "certificate": false,
+      "language": false
+    },
+    "notes": "Isolated listing-only pilot. No instructional prose, third-party material, assets or endorsement.",
+    "ingestionCandidateId": "data-europa-academy-export:10706",
+    "pricingEvidence": [
+      {
+        "id": "data-europa-academy-10706-free",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Public Academy course materials",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://data.europa.eu/en/academy/introducing-data-visualisation",
+        "evidenceUrls": [
+          "https://dataeuropa.gitlab.io/data-provider-manual/academy/",
+          "https://data.europa.eu/en/academy/introducing-data-visualisation"
+        ],
+        "observedAt": "2026-12-04",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free public learning materials. No credential is implied."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://data.europa.eu/en/academy/introducing-data-visualisation",
+        "observedAt": "2026-12-04"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://data.europa.eu/en/academy/introducing-data-visualisation",
+        "observedAt": "2026-12-04"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://data.europa.eu/en/academy/introducing-data-visualisation",
+        "observedAt": "2026-12-04"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://data.europa.eu/en/academy/introducing-data-visualisation",
+        "observedAt": "2026-12-04"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://data.europa.eu/en/academy/introducing-data-visualisation",
+        "observedAt": "2026-12-04"
+      },
+      {
+        "field": "lessonCount",
+        "sourceUrl": "https://data.europa.eu/en/academy/introducing-data-visualisation",
+        "observedAt": "2026-12-04"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://dataeuropa.gitlab.io/data-provider-manual/academy/",
+        "observedAt": "2026-12-04"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "data-europa-academy-export-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-04T03:05:03.705Z",
+      "candidateDigest": "06d0b1f6865fd1b0fd0b7a49a5d7c6c3dd38fbe430ff2b1e827a4c1c68a60eaa",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "data-europa-academy-export-2026-12-04T03-05-03-705Z-fe039389-4b40-4b4f-b9a7-df10a618972c",
+      "platform": "data.europa academy",
+      "provider": "European Union",
+      "sourceIdentity": {
+        "sourceId": "data-europa-academy-export",
+        "providerCourseId": "10706"
+      },
+      "discoveredAt": "2026-12-04",
+      "observedAt": "2026-12-04",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://data.europa.eu/en/academy/introducing-data-visualisation",
+          "https://data.europa.eu/sites/default/files/csv-export/zip/academy-courses.zip"
+        ],
+        "observedAt": "2026-12-04"
+      }
+    },
+    "sourceCategory": "data-analysis",
+    "sourceRecordDigest": "9e6cfff56f9bfdec67c343d8ee39f67aaf4e9fec372e84fb27621b6bcb637f01",
+    "lessonCount": 10,
+    "exportEvidence": {
+      "url": "https://data.europa.eu/sites/default/files/csv-export/zip/academy-courses.zip",
+      "csvSha256": "51bc6484c34003791d07c00ab15856de0f77cf537ce968c1ced300aa81c1195b",
+      "zipSha256": "a341825bee426274a1fcbbb10747fdb4ef81d33203d0ff89e0d8a84ecffd00d1",
+      "rightsSha256": "c4b4efd9b4bd154030389c038bc12209be97dc9767c0c239b8a0114ebc3b58d6",
+      "handbookSha256": "31110656168d61eff6ff545e43e16838891e4a3bd3449377f97b019c3286d22a"
+    },
+    "attribution": {
+      "creator": "European Union",
+      "sourceUrl": "https://data.europa.eu/en/academy/introducing-data-visualisation",
+      "rightsUrl": "https://data.europa.eu/en/copyright-notice",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized first-party course listing facts."
+    }
+  },
+  {
+    "courseId": "data-europa-academy-10707",
+    "sourceUrl": "https://data.europa.eu/en/academy/inspiring-through-data-visualisation",
+    "sourceType": "official_provider_export",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-04",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "level": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "duration": false,
+      "certificate": false,
+      "language": false
+    },
+    "notes": "Isolated listing-only pilot. No instructional prose, third-party material, assets or endorsement.",
+    "ingestionCandidateId": "data-europa-academy-export:10707",
+    "pricingEvidence": [
+      {
+        "id": "data-europa-academy-10707-free",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Public Academy course materials",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://data.europa.eu/en/academy/inspiring-through-data-visualisation",
+        "evidenceUrls": [
+          "https://dataeuropa.gitlab.io/data-provider-manual/academy/",
+          "https://data.europa.eu/en/academy/inspiring-through-data-visualisation"
+        ],
+        "observedAt": "2026-12-04",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free public learning materials. No credential is implied."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://data.europa.eu/en/academy/inspiring-through-data-visualisation",
+        "observedAt": "2026-12-04"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://data.europa.eu/en/academy/inspiring-through-data-visualisation",
+        "observedAt": "2026-12-04"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://data.europa.eu/en/academy/inspiring-through-data-visualisation",
+        "observedAt": "2026-12-04"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://data.europa.eu/en/academy/inspiring-through-data-visualisation",
+        "observedAt": "2026-12-04"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://data.europa.eu/en/academy/inspiring-through-data-visualisation",
+        "observedAt": "2026-12-04"
+      },
+      {
+        "field": "lessonCount",
+        "sourceUrl": "https://data.europa.eu/en/academy/inspiring-through-data-visualisation",
+        "observedAt": "2026-12-04"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://dataeuropa.gitlab.io/data-provider-manual/academy/",
+        "observedAt": "2026-12-04"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "data-europa-academy-export-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-04T03:05:03.705Z",
+      "candidateDigest": "8aa8ea9b84554be613fff5363ec643c05a0e96505b08cdaf030c7bb64d54a917",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "data-europa-academy-export-2026-12-04T03-05-03-705Z-fe039389-4b40-4b4f-b9a7-df10a618972c",
+      "platform": "data.europa academy",
+      "provider": "European Union",
+      "sourceIdentity": {
+        "sourceId": "data-europa-academy-export",
+        "providerCourseId": "10707"
+      },
+      "discoveredAt": "2026-12-04",
+      "observedAt": "2026-12-04",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://data.europa.eu/en/academy/inspiring-through-data-visualisation",
+          "https://data.europa.eu/sites/default/files/csv-export/zip/academy-courses.zip"
+        ],
+        "observedAt": "2026-12-04"
+      }
+    },
+    "sourceCategory": "data-analysis",
+    "sourceRecordDigest": "bd3722aae9daaee06f404e9009b150b7c0f53f897cbf5bf0b4b012d9e09c9d7b",
+    "lessonCount": 8,
+    "exportEvidence": {
+      "url": "https://data.europa.eu/sites/default/files/csv-export/zip/academy-courses.zip",
+      "csvSha256": "51bc6484c34003791d07c00ab15856de0f77cf537ce968c1ced300aa81c1195b",
+      "zipSha256": "a341825bee426274a1fcbbb10747fdb4ef81d33203d0ff89e0d8a84ecffd00d1",
+      "rightsSha256": "c4b4efd9b4bd154030389c038bc12209be97dc9767c0c239b8a0114ebc3b58d6",
+      "handbookSha256": "31110656168d61eff6ff545e43e16838891e4a3bd3449377f97b019c3286d22a"
+    },
+    "attribution": {
+      "creator": "European Union",
+      "sourceUrl": "https://data.europa.eu/en/academy/inspiring-through-data-visualisation",
+      "rightsUrl": "https://data.europa.eu/en/copyright-notice",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized first-party course listing facts."
+    }
   }
 ]
