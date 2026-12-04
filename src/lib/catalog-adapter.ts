@@ -3,6 +3,8 @@ import sourceMetadata from "../../data/normalized/course-source-metadata.json";
 import { courses as fallbackCourses } from "@/data/courses";
 import { CourseSchema, type Course as NormalizedCourse } from "@/lib/schema/course";
 import { formatPricingOption } from "@/lib/decision-support";
+import { getAcademyAttribution } from "./data-europa-academy-attribution";
+import { ACADEMY_ID_PREFIX, ACADEMY_PLATFORM } from "./data-europa-academy-source";
 import type { Course } from "@/types/course";
 
 const mapPlatform = (platform: string): Course["platform"] | null => {
@@ -17,6 +19,7 @@ const mapPlatform = (platform: string): Course["platform"] | null => {
   if (normalized === "edx") {
     return "edX";
   }
+  if (normalized === ACADEMY_PLATFORM) return ACADEMY_PLATFORM;
   if (normalized === "pluralsight") {
     return "Pluralsight";
   }
@@ -115,6 +118,14 @@ const mapCourse = (course: NormalizedCourse): Course | null => {
 
   if (!platform) {
     return null;
+  }
+
+  if (platform === ACADEMY_PLATFORM || course.id.startsWith(ACADEMY_ID_PREFIX)) {
+    const matches = sourceMetadata.filter((record) => record.courseId === course.id);
+    // Do not surface the new provider at all when its required credit is absent.
+    if (matches.length !== 1 || !getAcademyAttribution({
+      id: course.id, platform, externalUrl: course.url, title: course.title, level: course.level
+    }, matches[0])) return null;
   }
 
   return {

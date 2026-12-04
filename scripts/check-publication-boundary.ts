@@ -12,6 +12,11 @@ import { SITE_URL } from "../src/config/siteConfig";
 import { courses, isPublishedCourseId } from "../src/lib/catalog-adapter";
 import { buildCourseDetailIndexability, isCourseDetailIndexable } from "../src/lib/course-detail-seo";
 import { getMicrosoftLearnAttribution } from "../src/lib/microsoft-learn-attribution";
+import { getAcademyAttribution } from "../src/lib/data-europa-academy-attribution";
+import {
+  ACADEMY_CHANGES, ACADEMY_EXPORT, ACADEMY_LICENSE, ACADEMY_PLATFORM, ACADEMY_POLICY,
+  ACADEMY_PROVIDER, ACADEMY_RIGHTS, ACADEMY_SOURCE_ID, academyCourseUrl
+} from "../src/lib/data-europa-academy-source";
 import { buildSeoPageMetadata } from "../src/lib/metadata";
 import { getAllSeoPages } from "../src/lib/seo/seoPages";
 import { getCoursesForSkill, getSkillSummaries } from "../src/lib/skill-catalog";
@@ -236,6 +241,67 @@ for (const invalid of [
   { attribution: { ...attributionFixture.attribution, changes: "" } }
 ]) {
   assert.equal(getMicrosoftLearnAttribution(fixtureCourse, { ...attributionFixture, ...invalid }), null);
+}
+
+const academyCourse = {
+  id: "data-europa-academy-10706", platform: ACADEMY_PLATFORM, externalUrl: academyCourseUrl("10706"),
+  title: "Introducing data visualisation", level: "Beginner"
+};
+const academyHash = "a".repeat(64);
+const academyCredit = {
+  creator: ACADEMY_PROVIDER, sourceUrl: academyCourse.externalUrl, rightsUrl: ACADEMY_RIGHTS,
+  license: "CC BY 4.0", licenseUrl: ACADEMY_LICENSE, changes: ACADEMY_CHANGES
+};
+const academyMetadata = {
+  ...attributionFixture, courseId: academyCourse.id, sourceUrl: academyCourse.externalUrl,
+  sourceType: ACADEMY_POLICY.allowedSourceType, sourceRecordDigest: academyHash,
+  lessonCount: 10,
+  verifiedFields: {title:true, platform:true, sourceUrl:true, level:true, availability:true},
+  attribution: academyCredit,
+  exportEvidence: {url: ACADEMY_EXPORT, csvSha256: academyHash, zipSha256: academyHash,
+    rightsSha256: academyHash, handbookSha256: academyHash},
+  machineDecision: { ...attributionFixture.machineDecision, actor: ACADEMY_POLICY.actor,
+    policyId: ACADEMY_POLICY.policyId, policyVersion: ACADEMY_POLICY.policyVersion },
+  ingestion: { ...attributionFixture.ingestion, platform: ACADEMY_PLATFORM, provider: ACADEMY_PROVIDER,
+    sourceIdentity: { sourceId: ACADEMY_SOURCE_ID, providerCourseId: "10706" },
+    availability: {status: "current", evidenceUrls:[academyCourse.externalUrl, ACADEMY_EXPORT], observedAt: fixtureDate} },
+  fieldEvidence: [{field: "title", sourceUrl: academyCourse.externalUrl, observedAt: fixtureDate}]
+};
+assert.deepEqual(getAcademyAttribution(academyCourse, academyMetadata), {
+  ...academyCredit, creator: "European Union · Publications Office", noticesUrl: ACADEMY_RIGHTS
+});
+for (const missing of [
+  { courseId: "data-europa-academy-10702" }, { publicationStatus: "source_blocked" },
+  { verificationStatus: "pending" }, { sourceType: "official_provider_repository" },
+  { sourceUrl: academyCourse.externalUrl + "/" }, { sourceRecordDigest: "invalid" },
+  { fieldEvidence: [] }, { lessonCount: 8 }, { exportEvidence: undefined },
+  { verifiedFields: {...academyMetadata.verifiedFields, title:false} },
+  { machineDecision: { ...academyMetadata.machineDecision, outcome: "quarantine" } },
+  { ingestion: { ...academyMetadata.ingestion, sourceIdentity: {sourceId: ACADEMY_SOURCE_ID, providerCourseId: "10702"} } },
+  { attribution: { ...academyCredit, sourceUrl: academyCourseUrl("10702") } },
+  { attribution: { ...academyCredit, licenseUrl: "https://example.org/" } },
+  { attribution: { ...academyCredit, rightsUrl: "https://example.org/" } },
+  { attribution: { ...academyCredit, changes: "" } }
+]) assert.equal(getAcademyAttribution(academyCourse, {...academyMetadata, ...missing}), null);
+assert.equal(getAcademyAttribution({...academyCourse, platform:"Microsoft Learn"}, academyMetadata), null);
+assert.equal(getAcademyAttribution({...academyCourse, level:"Advanced"}, academyMetadata), null);
+assert.equal(getAcademyAttribution({...academyCourse, title:"Unverified title"}, academyMetadata), null);
+assert.equal(getAcademyAttribution(academyCourse, null), null);
+const academyIndexability = buildCourseDetailIndexability([
+  academyMetadata,
+  {...academyMetadata, courseId:"only-academy-source", machineDecision:undefined},
+  {...academyMetadata, courseId:"only-academy-policy", ingestion:undefined},
+  curatedMicrosoftMetadata,
+  attributionFixture
+]);
+for (const id of [academyCourse.id, "only-academy-source", "only-academy-policy", "data-europa-academy-absent", fixtureCourse.id]) {
+  assert.equal(academyIndexability(id), false);
+}
+assert.equal(academyIndexability(curatedMicrosoftId), true);
+for (const item of courses.filter(({platform}) => platform === ACADEMY_PLATFORM)) {
+  assert.equal(isCourseDetailIndexable(item.id), false);
+  assert.ok(!decisionGradeManifest.approvedCourseIds.some((id) => id === item.id));
+  assert.ok(!decisionGradeManifest.readinessPairs.some((pair) => pair.some((id) => id === item.id)));
 }
 
 console.log(

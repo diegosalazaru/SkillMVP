@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { courses } from "@/lib/catalog-adapter";
 import { isCourseDetailIndexable } from "@/lib/course-detail-seo";
 import { buildPageMetadata } from "@/lib/metadata";
+import { getAcademyAttribution } from "@/lib/data-europa-academy-attribution";
 import { getMicrosoftLearnAttribution } from "@/lib/microsoft-learn-attribution";
 import sourceMetadata from "../../../data/normalized/course-source-metadata.json";
 import CourseDetailClient from "./CourseDetailClient";
@@ -45,7 +46,9 @@ export default function CourseDetailPage({ params }: CoursePageProps) {
   if (!course) notFound();
 
   const sources = sourceMetadata.filter((record) => record.courseId === course.id);
-  const attribution = sources.length === 1 ? getMicrosoftLearnAttribution(course, sources[0]) : null;
+  const academyCredit = sources.length === 1 ? getAcademyAttribution(course, sources[0]) : null;
+  const attribution = academyCredit ??
+    (sources.length === 1 ? getMicrosoftLearnAttribution(course, sources[0]) : null);
 
   return (
     <>
@@ -54,12 +57,12 @@ export default function CourseDetailPage({ params }: CoursePageProps) {
         <aside aria-label="Source attribution" className="mt-6 border-t border-slate-200 pt-4 text-sm text-slate-600">
           <h2 className="font-semibold text-slate-900">Source attribution</h2>
           <p className="mt-2">
-            Selected learning path facts from{" "}
+            {academyCredit ? "Selected course listing facts from" : "Selected learning path facts from"}{" "}
             <a className="underline" href={attribution.sourceUrl}>{attribution.creator}</a>
             , licensed under{" "}
             <a className="underline" href={attribution.licenseUrl}>{attribution.license}</a>.
             {" "}{attribution.changes} This credit does not imply endorsement.{" "}
-            <a className="underline" href={attribution.noticesUrl}>Original notices</a>.
+            <a className="underline" href={attribution.noticesUrl}>{academyCredit ? "European Union reuse notice" : "Original notices"}</a>.
           </p>
         </aside>
       )}

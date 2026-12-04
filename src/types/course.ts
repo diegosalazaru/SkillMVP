@@ -7,7 +7,8 @@ export type Course = {
     | "Microsoft Learn"
     | "LinkedIn Learning"
     | "edX"
-    | "Pluralsight";
+    | "Pluralsight"
+    | "data.europa academy";
   skillTags: string[];
   level: "Beginner" | "Intermediate" | "Advanced" | "Mixed" | "Unknown";
   priceModel: "free" | "paid_once" | "subscription" | "unknown";
