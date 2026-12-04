@@ -71,7 +71,8 @@ const testAcademySource = () => {
     ["10706", "introducing-data-visualisation", "Introducing data visualisation", 10],
     ["10707", "inspiring-through-data-visualisation", "Inspiring through data visualisation", 8]
   ].map(([id, slug, title, lessonCount]) => ({
-    id, title, lessonCount, url: "https://data.europa.eu/en/academy/" + slug, level: "beginner", pageSha256: d
+    id, title, lessonCount, url: "https://data.europa.eu/en/academy/" + slug,
+    level: id === "10702" ? "advanced" : "beginner", pageSha256: d
   }));
   const snapshot = { version: "data-europa-academy/1", observedOn: asOf, exportRows: 11,
     exportSha256:d, csvSha256:d, rightsSha256:d, handbookSha256:d, records };
@@ -80,6 +81,10 @@ const testAcademySource = () => {
   assert.throws(() => parseAcademySnapshot({...snapshot, records: [records[1],...records.slice(1)]}, asOf), /exactly/);
   assert.throws(() => parseAcademySnapshot({...snapshot, records: [{...records[0],url: records[0].url + "/"},...records.slice(1)]}, asOf), /canonical URL/);
   assert.throws(() => parseAcademySnapshot({...snapshot, records: [{...records[0],lessonCount: 9},...records.slice(1)]}, asOf), /lesson count/);
+  assert.throws(() => parseAcademySnapshot({...snapshot, records: [{...records[0],level: "beginner"},...records.slice(1)]}, asOf),
+    /level differs from the reviewed scope/);
+  assert.throws(() => parseAcademySnapshot({...snapshot, records: [...records.slice(0,3),{...records[3],level: "intermediate"}]}, asOf),
+    /level differs from the reviewed scope/);
   const batch = ingestCandidateInput(buildAcademyCandidates(parseAcademySnapshot(snapshot, asOf), {
     asOf, receivedAt: decidedAt, batchId: "academy-test"
   }));

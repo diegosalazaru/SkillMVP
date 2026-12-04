@@ -2,9 +2,25 @@
 import io
 import runpy
 import warnings
+import subprocess
+import sys
 import zipfile
 
 c = runpy.run_path("scripts/collect-data-europa-academy.py")
+# Execute the actual CLI entry point without the flag. Any attempt to construct
+# its network opener raises independently of connectivity.
+command_probe = """
+import runpy
+import urllib.request
+def no_network(*args, **kwargs):
+    raise AssertionError('CLI attempted network before opt-in')
+urllib.request.build_opener = no_network
+runpy.run_path('scripts/collect-data-europa-academy.py', run_name='__main__')
+"""
+for args in ([], ["--help"], ["--live", "--typo"]):
+    cli = subprocess.run([sys.executable, "-c", command_probe, *args], capture_output=True, text=True, timeout=3)
+    assert cli.returncode == 2 and "--live opt-in" in cli.stderr and not cli.stdout
+    assert "CLI attempted network" not in cli.stderr
 
 def archive(rows, duplicate=False):
     data = io.BytesIO()
@@ -47,7 +63,7 @@ page = f"""
 """
 parse = lambda value: c["read_course"](value.encode(), "10706", url, "Test", ["1","2"])
 assert parse(page)["lessonCount"] == 2
-for old, new in [(url, url + "/"), ("10706", "10705"), ("Test", "Changed"), ("2 lessons", "1 lesson"), ('node-id="2"', 'node-id="3"')]:
+for old, new in [(url, url + "/"), ("10706", "10705"), ("Test", "Changed"), ("Beginner", "Advanced"), ("2 lessons", "1 lesson"), ('node-id="2"', 'node-id="3"')]:
     rejects(lambda: parse(page.replace(old, new)))
 
 print("Academy collector offline checks passed: bounded root CSV and exact parent/canonical/lesson matches.")

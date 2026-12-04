@@ -18,10 +18,10 @@ export const ACADEMY_POLICY = {
 } as const;
 
 const scope = {
-  "10702": ["improving-open-data-and-metadata-quality", "Improving open data and metadata quality", 6],
-  "10705": ["including-data-your-communication", "Including data in your communication", 10],
-  "10706": ["introducing-data-visualisation", "Introducing data visualisation", 10],
-  "10707": ["inspiring-through-data-visualisation", "Inspiring through data visualisation", 8]
+  "10702": ["improving-open-data-and-metadata-quality", "Improving open data and metadata quality", 6, "advanced"],
+  "10705": ["including-data-your-communication", "Including data in your communication", 10, "beginner"],
+  "10706": ["introducing-data-visualisation", "Introducing data visualisation", 10, "beginner"],
+  "10707": ["inspiring-through-data-visualisation", "Inspiring through data visualisation", 8, "beginner"]
 } as const;
 export const ACADEMY_COUNT = Object.keys(scope).length;
 const hash = z.string().regex(/^[a-f0-9]{64}$/);
@@ -45,7 +45,8 @@ export const parseAcademySnapshot = (input: unknown, asOf: string) => {
     throw new Error("Academy snapshot must contain exactly the approved identities.");
   }
   for (const record of snapshot.records) {
-    const [slug, title, count] = scope[record.id];
+    const [slug, title, count, level] = scope[record.id];
+    if (record.level !== level) throw new Error("Academy first-party level differs from the reviewed scope.");
     if (record.url !== BASE + "/en/academy/" + slug || record.title !== title || record.lessonCount !== count) {
       throw new Error("Academy canonical URL, parent title or reviewed lesson count disagrees with scope.");
     }

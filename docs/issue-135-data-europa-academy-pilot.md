@@ -31,20 +31,21 @@ metadata, not a duration, certificate, or public comparison claim.
 
 ## Reproduce the isolated cycle
 
-Python 3 standard library only. The collector reads the exact
+Python 3 standard library only. The collector requires explicit `--live` opt-in
+before any provider network access. It then reads the exact
 [official catalog ZIP](https://data.europa.eu/sites/default/files/csv-export/zip/academy-courses.zip),
 rights and free-access documents, and the four fixed direct canonical pages:
 seven requests, no redirects, 12-second socket timeout, 128 KiB archive,
 32 KiB decoded root CSV, 1 MiB per HTML document, no extraction to disk and no
 read of nested members. It checks the fixed parent ID, exact canonical URL,
-page/CSV title and lesson identity set/count. The Node runner checks the exact
+page/CSV title, reviewed exact level and lesson identity set/count. The Node runner checks the exact
 reviewed cohort again and reuses the established isolated candidate policy
 and atomic writer. Direct Node live mode is disabled.
 
 ```bash
 mkdir -p data/staging
 workspace=$(mktemp -d data/staging/data-europa-academy.XXXXXX)
-python3 scripts/collect-data-europa-academy.py > "$workspace/snapshot.json"
+python3 scripts/collect-data-europa-academy.py --live > "$workspace/snapshot.json"
 node --import tsx scripts/run-authorized-ingestion.ts \
   --source data-europa-academy-export --workspace "$workspace" \
   --input-snapshot "$workspace/snapshot.json"
@@ -57,7 +58,12 @@ aborts capture; the pilot does not infer withdrawals from omission or
 produce a complete inventory. Do not retry by weakening gates. Preserve
 dated audit digests; rerun the collector after a source change.
 
-## Observed isolated evidence, 2026-12-04 UTC
+## Observed isolated evidence, 2026-12-04 UTC (initial implementation)
+
+The first opted-in fresh capture after the review hardening timed out, failed
+closed and emitted no snapshot. The initial completed capture remains historical
+proof; do not treat it as a new verified refresh. A fresh complete capture on the
+hardened command remains a prerequisite to public release.
 
 - 11 official parent export rows; all four selected course pages direct HTTP
   200 with matching parent identity/URL/title and lesson sets/counts.

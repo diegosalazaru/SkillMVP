@@ -24,6 +24,7 @@ TARGETS = {
     "10706": "introducing-data-visualisation",
     "10707": "inspiring-through-data-visualisation",
 }
+LEVELS = {"10702": "advanced", "10705": "beginner", "10706": "beginner", "10707": "beginner"}
 ZIP_LIMIT = 128 * 1024
 CSV_LIMIT = 32 * 1024
 PAGE_LIMIT = 1024 * 1024
@@ -143,8 +144,8 @@ def read_course(page, key, url, title, child_ids):
     if result.details.count("Level:") != 1 or result.details.count("Content:") != 1:
         raise ValueError("Ambiguous course level or count")
     level = result.details[result.details.index("Level:") + 1].lower()
-    if level not in ("beginner", "intermediate", "advanced"):
-        raise ValueError("Unrecognized first-party level")
+    if level != LEVELS.get(key):
+        raise ValueError("First-party level differs from the reviewed scope")
     if result.details[result.details.index("Content:") + 1] != str(len(child_ids)) + " lessons":
         raise ValueError("Official lesson count disagrees with export")
     return {"id": key, "title": title, "url": url, "level": level,
@@ -175,6 +176,9 @@ def collect():
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] != ["--live"]:
+        print("Academy public capture requires explicit --live opt-in.", file=sys.stderr)
+        sys.exit(2)
     try:
         # Machine handoff contains only factual fields; no raw page/ZIP/media is persisted.
         print(json.dumps(collect(), ensure_ascii=False))
