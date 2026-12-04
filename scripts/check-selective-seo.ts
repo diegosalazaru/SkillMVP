@@ -21,7 +21,9 @@ import {
 } from "../src/lib/decision-ready-comparisons";
 import { buildSeoPageMetadata } from "../src/lib/metadata";
 import { getAllSeoPages } from "../src/lib/seo/seoPages";
-import { getSkillSummaries } from "../src/lib/skill-catalog";
+import { getCoursesForSkill, getSkillSummaries } from "../src/lib/skill-catalog";
+import { defaultSkillFilters, filterSkillCourses, getSkillFilterOptions } from "../src/lib/skill-filters";
+import SkillClient from "../app/skills/[skillSlug]/SkillClient";
 
 const targetSkillSlugs = [
   "ai",
@@ -300,6 +302,34 @@ assert.match(
   /aria-label={`Open comparison:/,
   "Repeated visible CTA labels must retain pair-specific accessible names."
 );
+
+// The skill route must never offer values from unrelated offerings, and
+// individual choices stay selectable even when their combination is empty.
+const dataAnalysisCourses = getCoursesForSkill("data-analysis");
+const pythonCourses = getCoursesForSkill("python");
+const analysisFilters = getSkillFilterOptions(dataAnalysisCourses);
+const pythonFilters = getSkillFilterOptions(pythonCourses);
+assert.deepEqual(analysisFilters.platforms,
+  ["All", "Coursera", "LinkedIn Learning", "Microsoft Learn", "data.europa academy"]);
+assert.deepEqual(pythonFilters.platforms, ["All", "Microsoft Learn"]);
+assert.deepEqual(pythonFilters.prices, [{value: "All", label: "All"}, {value:"free", label:"Free"}]);
+for (const [options, available] of [[analysisFilters, dataAnalysisCourses], [pythonFilters, pythonCourses]] as const) {
+  assert.deepEqual(options.levels, ["All", ...[...new Set(available.map(({level}) => level))].sort()]);
+  assert.deepEqual(options.languages, ["All", ...[...new Set(available.map(({language}) => language))].sort()]);
+}
+assert.ok(analysisFilters.prices.some(({value}) => value === "subscription"));
+assert.equal(filterSkillCourses(dataAnalysisCourses, {
+  ...defaultSkillFilters, platform: "data.europa academy", priceModel: "subscription"
+}).length, 0);
+assert.ok(filterSkillCourses(dataAnalysisCourses, {
+  ...defaultSkillFilters, platform: "data.europa academy", priceModel: "free"
+}).length > 0);
+assert.deepEqual(getSkillFilterOptions(dataAnalysisCourses), analysisFilters);
+assert.deepEqual(filterSkillCourses(pythonCourses, defaultSkillFilters), pythonCourses);
+const skillRoute = (slug: string) => SkillClient({skillSlug:slug,decisionReadyPairs:[]});
+assert.equal(skillRoute("data-analysis").key, skillRoute("data-analytics").key);
+assert.notEqual(skillRoute("data-analysis").key, skillRoute("python").key,
+  "Different skills must not reuse the filter state; Compare belongs to the outer provider.");
 
 const sitemapEntries = sitemap();
 const sitemapUrls = sitemapEntries.map((entry) => entry.url).sort();
