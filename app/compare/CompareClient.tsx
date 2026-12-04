@@ -11,6 +11,7 @@ import {
   getActionablePricingOptions,
   getCourseSnapshot,
   getDecisionSummary,
+  getListedFreeTrainingNote,
   getPendingDataRisks,
   isDurationPending
 } from "@/lib/decision-support";
@@ -47,6 +48,8 @@ const pricingModelLabels = {
 
 const PricingCommitmentCard = ({ course }: { course: Course }) => {
   const pricingOptions = getActionablePricingOptions(course);
+  const freeTrainingNote =
+    pricingOptions.length === 0 ? getListedFreeTrainingNote(course) : null;
 
   return (
     <article className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
@@ -126,6 +129,10 @@ const PricingCommitmentCard = ({ course }: { course: Course }) => {
             </div>
           ))}
         </div>
+      ) : freeTrainingNote ? (
+        <p className="mt-4 rounded-xl border border-blue-100 bg-blue-50/60 p-4 text-sm text-slate-800">
+          {freeTrainingNote}
+        </p>
       ) : (
         <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
           Actionable source-backed pricing is not yet available for this course.

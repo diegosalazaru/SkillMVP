@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 
-import { formatPriceText } from "../src/lib/catalog-adapter";
+import { courses, formatPriceText } from "../src/lib/catalog-adapter";
 import {
   buildComparisonRows,
   formatPricingOption,
@@ -8,6 +8,9 @@ import {
   getActionablePricingOptions,
   getCourseDecisionSummary,
   getCourseSnapshot,
+  getDecisionSummary,
+  getListedFreeTrainingNote,
+  getPendingDataRisks,
   type PricingOption
 } from "../src/lib/decision-support";
 import { isActionablePricingOption } from "../src/lib/pricing-contract";
@@ -190,6 +193,45 @@ assert.equal(formatPriceText(free.course), "Free — Microsoft Learn training");
 const freeCourse = makeRuntimeCourse(free.course, free.option, "free-course");
 assert.equal(getActionablePricingOptions(freeCourse).length, 1);
 assert.equal(isActionablePricingOption(free.option), true);
+
+const academy = courses.find((course) => course.id === "data-europa-academy-10706");
+const google = courses.find((course) => course.id === "google-data-analytics-google");
+assert.ok(academy && google, "mixed production comparison fixtures must be present");
+assert.equal(getActionablePricingOptions(academy).length, 0, "listing must not gain an actionable offer");
+assert.match(getCourseSnapshot(academy).pricing[0], /Free access to training materials/);
+assert.match(getListedFreeTrainingNote(academy) ?? "", /Certificate, exam, and any paid extras are not verified/);
+assert.equal(getListedFreeTrainingNote(freeCourse), null, "an independently actionable free path keeps its existing treatment");
+assert.match(getCourseSnapshot(freeCourse).pricing[0], /Free — Microsoft Learn training/);
+const mixedRow = buildComparisonRows(academy, google)[0];
+assert.equal(mixedRow?.label, "Training access and pricing");
+assert.equal(mixedRow?.status, "Different");
+assert.match(mixedRow?.left ?? "", /Free access to training materials/);
+assert.match(mixedRow?.right ?? "", /United States and Canada/);
+assert.match(getDecisionSummary(academy, google).differences[0], /^Training access and pricing:/);
+const mixedRisks = getPendingDataRisks([academy, google]);
+assert.ok(mixedRisks.some((risk) => risk.startsWith("Free training access:")));
+assert.ok(!mixedRisks.some((risk) => risk.startsWith("Pricing: an actionable")));
+const unverifiedFree: Course = { ...academy, verifiedFields: { ...academy.verifiedFields, price: false } };
+assert.equal(getListedFreeTrainingNote(unverifiedFree), null);
+assert.match(getCourseSnapshot(unverifiedFree).pricing[0], /not verified/);
+const unknownRow = buildComparisonRows(unverifiedFree, google)[0];
+assert.equal(unknownRow?.status, "Insufficient data");
+assert.equal(unknownRow?.left, "Price not verified");
+assert.ok(getPendingDataRisks([unverifiedFree, google]).some((risk) => risk.startsWith("Pricing: an actionable")));
+assert.equal(getListedFreeTrainingNote({ ...academy, priceAmount: 1 }), null);
+assert.equal(getListedFreeTrainingNote({ ...academy, priceInterval: "month" }), null);
+const unknownPaid: Course = {
+  ...google,
+  priceModel: "unknown",
+  priceAmount: null,
+  priceInterval: null,
+  priceText: "Price not verified",
+  pricingOptions: []
+};
+assert.equal(buildComparisonRows(academy, unknownPaid)[0]?.status, "Insufficient data");
+assert.ok(getPendingDataRisks([academy, unknownPaid]).some((risk) => risk.startsWith("Pricing: an actionable")));
+assert.ok(getPendingDataRisks([academy, unknownPaid]).some((risk) => risk.startsWith("Free training access:")));
+assert.equal(buildComparisonRows(academy, { ...academy, id: "another-free-listing" })[0]?.status, "Same");
 
 const invalidZeroPaid = CourseSchema.safeParse(
   makeNormalizedCourse({
