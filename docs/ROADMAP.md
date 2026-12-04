@@ -30,7 +30,7 @@ Goal: make the catalog both trustworthy and useful enough to support real user d
 
 ### Phase 1A — Source Trust
 
-Completed for the current 19-course MVP catalog:
+Completed for the original 19-course MVP catalog:
 
 - Manual source review across all catalog records.
 - Skill normalization and consistent source metadata.
@@ -38,9 +38,11 @@ Completed for the current 19-course MVP catalog:
 - Stable-field verification where official provider pages support it.
 - Explicit provenance blockers where an exact current offering cannot be confirmed.
 
-Current trust result: 17 of 19 courses are `partially_verified`, 2 remain `pending` with explicit source blockers, and source URL mismatches are 0. Zero pending records is not a goal by itself.
+Historical baseline: 17 of 19 courses are `partially_verified`, 2 remain `pending` with explicit source blockers, and source URL mismatches are 0. Zero pending records is not a goal by itself.
 
 ### Phase 1B — Decision-Grade Data
+
+The catalog counts in the milestones below describe each release at the time; see [Current State](CURRENT_STATE.md) for live totals.
 
 Product review showed that source-trusted data is not automatically decision-useful data. The normalized model and comparison layer must preserve enough provider-backed information to help users choose without making them perform the full comparison on provider sites.
 
@@ -67,6 +69,8 @@ Do not infer decision-grade eligibility from source-ready publication. The decis
 Phase 1C.1 by itself authorizes safer batch mechanics, not automatic discovery, publication, catalog expansion, or decision-grade approval. Phase 1C.2 adds reviewed machine-policy mechanics in isolation, but no source is classified as approved until its applicable permission is established; production activation remains a separate reviewed change.
 
 - **Phase 1C.2 — isolated autonomous-source mechanics** in issue #135: the existing foundation supports nullable quarantine identities, unique valid source tuples, digest-bound versioned machine decisions, per-record malformed-input quarantine, inserts, fact updates versus evidence refreshes, bounded retries, source anomaly stops, immutable per-run evidence, canonical write isolation, and withdrawal-confirmation state. Historical 50-record MIT Learn/OCW executions proved technical reachability and left production unchanged, but did not establish source-use permission or retain portable per-record evidence. Live access is now disabled by default. The bounded first page cannot confirm withdrawals, so the lifecycle is not complete.
+
+- **Phase 1C.2 — reviewed Microsoft Learn listing canary** in PR #151: a fixed snapshot of 22 attributed CC BY 4.0 learning paths is live for ordinary factual Compare, with a separate read-only refresh bounded to those accepted IDs. No unattended writes, new decision-grade pairs, indexing, or monetization were enabled. See [Current State](CURRENT_STATE.md) and the [canary evidence](issue-135-microsoft-learn-listing-canary.md). This does not complete the ongoing lifecycle under #135.
 
 The former permanent per-batch human-review requirement is superseded for stabilized sources governed by the reviewed machine policy. Human review remains available for manual/unapproved sources and exceptions. Production activation still requires independent review.
 
