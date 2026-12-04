@@ -133,7 +133,7 @@ class CoursePage(HTMLParser):
             self.current = None
 
 
-def read_course(page, key, url, title, child_ids):
+def read_course(page, key, url, title, child_ids, *, require_reviewed_level=True):
     result = CoursePage()
     result.feed(page.decode("utf-8", errors="strict"))
     result.close()
@@ -144,7 +144,7 @@ def read_course(page, key, url, title, child_ids):
     if result.details.count("Level:") != 1 or result.details.count("Content:") != 1:
         raise ValueError("Ambiguous course level or count")
     level = result.details[result.details.index("Level:") + 1].lower()
-    if level != LEVELS.get(key):
+    if level not in ("beginner", "intermediate", "advanced") or (require_reviewed_level and level != LEVELS.get(key)):
         raise ValueError("First-party level differs from the reviewed scope")
     if result.details[result.details.index("Content:") + 1] != str(len(child_ids)) + " lessons":
         raise ValueError("Official lesson count disagrees with export")
@@ -152,7 +152,7 @@ def read_course(page, key, url, title, child_ids):
             "lessonCount": len(child_ids), "pageSha256": digest(page)}
 
 
-def collect():
+def collect(*, require_reviewed_level=True):
     start = datetime.now(timezone.utc)
     export = read_public(EXPORT, ZIP_LIMIT, ("application/zip", "application/octet-stream"))
     rows, csv_digest = read_export(export)
@@ -166,7 +166,10 @@ def collect():
     records = []
     for key, slug in TARGETS.items():
         url = ORIGIN + "/en/academy/" + slug
-        records.append(read_course(read_public(url, PAGE_LIMIT, ("text/html",)), key, url, *rows[key]))
+        records.append(read_course(
+            read_public(url, PAGE_LIMIT, ("text/html",)), key, url, *rows[key],
+            require_reviewed_level=require_reviewed_level
+        ))
     finished = datetime.now(timezone.utc)
     if start.date() != finished.date() or finished < start:
         raise ValueError("Capture crossed UTC days or clock reversed")
@@ -175,13 +178,27 @@ def collect():
             "rightsSha256": digest(rights), "handbookSha256": digest(handbook), "records": records}
 
 
+def collect_refresh_evidence(collect_snapshot=collect, clock=lambda: datetime.now(timezone.utc)):
+    started = clock()
+    snapshot = collect_snapshot(require_reviewed_level=False)
+    finished = clock()
+    elapsed = (finished - started).total_seconds()
+    if not 0 <= elapsed <= 90 or started.date() != finished.date() or snapshot["observedOn"] != finished.date().isoformat():
+        raise ValueError("Academy refresh timing is outside the UTC capture window")
+    format_utc = lambda instant: instant.isoformat(timespec="milliseconds").replace("+00:00", "Z")
+    return {"version": "data-europa-academy-refresh-evidence/1", "startedAt": format_utc(started),
+            "completedAt": format_utc(finished), "snapshot": snapshot}
+
+
 if __name__ == "__main__":
-    if sys.argv[1:] != ["--live"]:
+    args = sys.argv[1:]
+    if args not in (["--live"], ["--live", "--refresh-evidence"]):
         print("Academy public capture requires explicit --live opt-in.", file=sys.stderr)
         sys.exit(2)
     try:
         # Machine handoff contains only factual fields; no raw page/ZIP/media is persisted.
-        print(json.dumps(collect(), ensure_ascii=False))
+        snapshot = collect_refresh_evidence() if args == ["--live", "--refresh-evidence"] else collect()
+        print(json.dumps(snapshot, ensure_ascii=False))
     except (OSError, ValueError, UnicodeError, IndexError, TypeError, csv.Error, zipfile.BadZipFile) as error:
         print(f"Academy capture refused a partial snapshot: {error}", file=sys.stderr)
         sys.exit(1)
