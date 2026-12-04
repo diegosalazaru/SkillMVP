@@ -48,7 +48,9 @@ import {
   MICROSOFT_POLICY,
   MICROSOFT_REQUEST_TIMEOUT_MS,
   MICROSOFT_REVISION,
-  MICROSOFT_SOURCE_ID
+  MICROSOFT_SOURCE_ID,
+  microsoftBatchPaths,
+  readMicrosoftBatch
 } from "./lib/microsoft-learn-source";
 
 const productionCatalog = resolve("data/normalized/courses.json");
@@ -261,11 +263,16 @@ const run = async () => {
     throw new Error("Unrecognized authorized source.");
   }
   const microsoft = sourceId === MICROSOFT_SOURCE_ID;
+  const batchArgument = getArgument("--microsoft-batch", { required: process.argv.includes("--microsoft-batch") });
+  if (!microsoft && batchArgument !== undefined) throw new Error("--microsoft-batch applies only to Microsoft Learn.");
+  const microsoftBatch = readMicrosoftBatch(batchArgument);
+  const microsoftExactCount = microsoftBatchPaths(microsoftBatch).length;
+  const microsoftMinimum = microsoftBatch === "batch-2" ? microsoftExactCount : 20;
   const policy = microsoft ? MICROSOFT_POLICY : MIT_OCW_POLICY;
   const permissionStatus = microsoft ? "cc_by_4_repository_metadata_only" : "pending_external_confirmation";
   const workspace = resolve(
     getArgument("--workspace", {
-      fallback: microsoft ? "data/staging/issue-135-microsoft-learn" : "data/staging/issue-135-mit-ocw"
+      fallback: microsoft ? "data/staging/issue-135-microsoft-learn" + (microsoftBatch === "batch-2" ? "-batch-2" : "") : "data/staging/issue-135-mit-ocw"
     })!
   );
   const snapshotArgument = getArgument("--input-snapshot");
@@ -384,7 +391,7 @@ const run = async () => {
         mode: "snapshot" as const
       }
     : await fetchMitOcxCourses({ limit })) : undefined;
-  const microsoftDiscovery = microsoft ? await fetchMicrosoftLearnPaths({ limit }) : undefined;
+  const microsoftDiscovery = microsoft ? await fetchMicrosoftLearnPaths({ limit, batch: microsoftBatch }) : undefined;
   const discovery = microsoftDiscovery ?? mitDiscovery!;
   const observations = microsoftDiscovery?.response.results.map(({ slug, sourceRecordDigest, directAvailable, reason }) =>
     ({ slug, sourceRecordDigest, directAvailable, reason: reason ?? null })
@@ -393,10 +400,13 @@ const run = async () => {
   const lock = acquireLock(lockPath, boundary);
   try {
     const previousState = existsSync(statePath)
-      ? readJson<AuthorizedSourceState>(statePath)
+      ? readJson<AuthorizedSourceState & { microsoftBatch?: string }>(statePath)
       : undefined;
     if (previousState && previousState.sourceId !== sourceId) {
       throw new Error("The isolated workspace belongs to a different source.");
+    }
+    if (microsoft && previousState && (previousState.microsoftBatch ?? "canary") !== microsoftBatch) {
+      throw new Error("The isolated workspace belongs to a different Microsoft batch.");
     }
     if (existsSync(runDirectory)) {
       throw new Error(`Immutable run directory already exists: ${runDirectory}`);
@@ -414,7 +424,7 @@ const run = async () => {
       copyFileSync(productionMetadata, metadataPath);
     }
 
-    const belowDiscoveryMinimum = microsoft && discovery.response.count < 20;
+    const belowDiscoveryMinimum = microsoft && discovery.response.count < microsoftMinimum;
     const sourcePaused = belowDiscoveryMinimum || isSourceWideAnomaly(
       previousState?.totalAvailable,
       discovery.response.count
@@ -428,7 +438,7 @@ const run = async () => {
         sourceMode: discovery.mode,
         sourcePaused: true,
         reason: belowDiscoveryMinimum ? "below_microsoft_pilot_minimum" : "source_wide_count_anomaly",
-        ...(microsoft ? { sourceRevision: MICROSOFT_REVISION, discovered: discovery.response.results.length } : {}),
+        ...(microsoft ? { sourceRevision: MICROSOFT_REVISION, microsoftBatch, discovered: discovery.response.results.length } : {}),
         previousTotal: previousState?.totalAvailable ?? null,
         observedTotal: discovery.response.count,
         published: 0,
@@ -468,7 +478,7 @@ const run = async () => {
     const publishIds = decided.candidates
       .filter((candidate) => candidate.machineDecision?.outcome === "publish")
       .map((candidate) => candidate.candidateId);
-    const microsoftBelowPublishMinimum = microsoft && publishIds.length < 20;
+    const microsoftBelowPublishMinimum = microsoft && publishIds.length < microsoftMinimum;
     const receipt =
       publishIds.length > 0 && !microsoftBelowPublishMinimum
         ? promoteCandidates({
@@ -515,7 +525,7 @@ const run = async () => {
       withdrawnAt: asOf,
       writeBoundary: boundary
     });
-    if (!microsoftBelowPublishMinimum) writeJsonAtomic(statePath, withdrawal.state, boundary);
+    if (!microsoftBelowPublishMinimum) writeJsonAtomic(statePath, microsoft ? { ...withdrawal.state, microsoftBatch } : withdrawal.state, boundary);
 
     const audit = {
       runId,
@@ -523,7 +533,7 @@ const run = async () => {
       batchId,
       requestUrl: discovery.requestUrl,
       sourceMode: discovery.mode,
-      ...(observations ? { observations, sourceRevision: MICROSOFT_REVISION } : {}),
+      ...(observations ? { observations, sourceRevision: MICROSOFT_REVISION, microsoftBatch } : {}),
       receivedAt: executedAt,
       decidedAt: executedAt,
       actor: policy.actor,
@@ -551,7 +561,7 @@ const run = async () => {
       runId,
       sourceId,
       sourceName: microsoft ? "Microsoft Learn licensed source repository" : "MIT Learn / MIT OpenCourseWare",
-      ...(microsoft ? { sourceRevision: MICROSOFT_REVISION } : {}),
+      ...(microsoft ? { sourceRevision: MICROSOFT_REVISION, microsoftBatch } : {}),
       sourceMode: discovery.mode,
       sourceAccess:
         discovery.mode === "snapshot"
@@ -583,7 +593,7 @@ const run = async () => {
       },
       operatingLimits: {
         records: limit,
-        requests: microsoft ? Math.min(limit, MICROSOFT_AVAILABLE_PILOT_PATHS) * 2 * MICROSOFT_MAX_ATTEMPTS : discovery.mode === "live" ? 1 : 0,
+        requests: microsoft ? Math.min(limit, microsoftExactCount, MICROSOFT_AVAILABLE_PILOT_PATHS) * 2 * MICROSOFT_MAX_ATTEMPTS : discovery.mode === "live" ? 1 : 0,
         maxAttempts: microsoft ? MICROSOFT_MAX_ATTEMPTS : 3,
         requestTimeoutMs: microsoft ? MICROSOFT_REQUEST_TIMEOUT_MS : 10_000,
         withdrawalConfirmationsRequired: 2,
