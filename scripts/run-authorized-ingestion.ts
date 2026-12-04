@@ -52,6 +52,8 @@ import {
   microsoftBatchPaths,
   readMicrosoftBatch
 } from "./lib/microsoft-learn-source";
+import { ACADEMY_COUNT, ACADEMY_EXPORT, ACADEMY_POLICY, ACADEMY_SOURCE_ID,
+  buildAcademyCandidates, loadAcademySnapshot } from "./lib/data-europa-academy";
 
 const productionCatalog = resolve("data/normalized/courses.json");
 const productionMetadata = resolve(
@@ -259,20 +261,21 @@ const run = async () => {
   const asOf = getArgument("--as-of", { fallback: currentDate() })!;
   const limit = Number(getArgument("--limit", { fallback: "50" }));
   const sourceId = getArgument("--source", { fallback: MIT_OCW_SOURCE_ID });
-  if (sourceId !== MIT_OCW_SOURCE_ID && sourceId !== MICROSOFT_SOURCE_ID) {
+  if (sourceId !== MIT_OCW_SOURCE_ID && sourceId !== MICROSOFT_SOURCE_ID && sourceId !== ACADEMY_SOURCE_ID) {
     throw new Error("Unrecognized authorized source.");
   }
   const microsoft = sourceId === MICROSOFT_SOURCE_ID;
+  const academy = sourceId === ACADEMY_SOURCE_ID;
   const batchArgument = getArgument("--microsoft-batch", { required: process.argv.includes("--microsoft-batch") });
   if (!microsoft && batchArgument !== undefined) throw new Error("--microsoft-batch applies only to Microsoft Learn.");
   const microsoftBatch = readMicrosoftBatch(batchArgument);
   const microsoftExactCount = microsoftBatchPaths(microsoftBatch).length;
   const microsoftMinimum = microsoftBatch === "batch-2" ? microsoftExactCount : 20;
-  const policy = microsoft ? MICROSOFT_POLICY : MIT_OCW_POLICY;
-  const permissionStatus = microsoft ? "cc_by_4_repository_metadata_only" : "pending_external_confirmation";
+  const policy = microsoft ? MICROSOFT_POLICY : academy ? ACADEMY_POLICY : MIT_OCW_POLICY;
+  const permissionStatus = microsoft ? "cc_by_4_repository_metadata_only" : academy ? "cc_by_4_first_party_export_facts_only" : "pending_external_confirmation";
   const workspace = resolve(
     getArgument("--workspace", {
-      fallback: microsoft ? "data/staging/issue-135-microsoft-learn" + (microsoftBatch === "batch-2" ? "-batch-2" : "") : "data/staging/issue-135-mit-ocw"
+      fallback: microsoft ? "data/staging/issue-135-microsoft-learn" + (microsoftBatch === "batch-2" ? "-batch-2" : "") : academy ? "data/staging/issue-135-data-europa-academy" : "data/staging/issue-135-mit-ocw"
     })!
   );
   const snapshotArgument = getArgument("--input-snapshot");
@@ -291,6 +294,9 @@ const run = async () => {
       "Choose exactly one source mode: --input-snapshot for offline evaluation or --live after permission is documented."
     );
   }
+  if (academy && (liveRequested || asOf !== currentDate())) {
+    throw new Error("Academy requires --input-snapshot with fresh UTC evidence; direct live ingestion is disabled.");
+  }
   if (microsoft && asOf !== currentDate()) {
     throw new Error("A live Microsoft observation must use the current UTC date.");
   }
@@ -298,7 +304,7 @@ const run = async () => {
     throw new Error("Microsoft GitHub pilot requires --live and explicit isolated-run opt-in.");
   }
   if (
-    !microsoft && liveRequested &&
+    !microsoft && !academy && liveRequested &&
     process.env.SKILLMVP_MIT_LEARN_LIVE_ACCESS_AUTHORIZED !== "1"
   ) {
     throw new Error(
@@ -383,7 +389,12 @@ const run = async () => {
   }
 
   const productionBefore = productionDigests();
-  const mitDiscovery = !microsoft ? (snapshotPath
+  const academySnapshot = academy ? loadAcademySnapshot(snapshotPath!, asOf) : undefined;
+  const academyDiscovery = academySnapshot ? {
+    response: {count: academySnapshot.records.length, results: academySnapshot.records},
+    attempts: 0, mode: "snapshot" as const, requestUrl: ACADEMY_EXPORT
+  } : undefined;
+  const mitDiscovery = !microsoft && !academy ? (snapshotPath
     ? {
         response: parseMitOcxListResponse(readJson<unknown>(snapshotPath), limit),
         attempts: 0,
@@ -392,7 +403,7 @@ const run = async () => {
       }
     : await fetchMitOcxCourses({ limit })) : undefined;
   const microsoftDiscovery = microsoft ? await fetchMicrosoftLearnPaths({ limit, batch: microsoftBatch }) : undefined;
-  const discovery = microsoftDiscovery ?? mitDiscovery!;
+  const discovery = microsoftDiscovery ?? academyDiscovery ?? mitDiscovery!;
   const observations = microsoftDiscovery?.response.results.map(({ slug, sourceRecordDigest, directAvailable, reason }) =>
     ({ slug, sourceRecordDigest, directAvailable, reason: reason ?? null })
   );
@@ -464,6 +475,7 @@ const run = async () => {
     const rawInput = preserveDiscoveryDates(
       microsoftDiscovery
         ? buildMicrosoftLearnCandidateInput(microsoftDiscovery.response.results, batchArgs)
+        : academySnapshot ? buildAcademyCandidates(academySnapshot, batchArgs)
         : buildMitOcxCandidateInput(mitDiscovery!.response.results, batchArgs),
       metadataPath
     );
@@ -478,9 +490,10 @@ const run = async () => {
     const publishIds = decided.candidates
       .filter((candidate) => candidate.machineDecision?.outcome === "publish")
       .map((candidate) => candidate.candidateId);
-    const microsoftBelowPublishMinimum = microsoft && publishIds.length < microsoftMinimum;
+    const belowPublishMinimum = (microsoft && publishIds.length < microsoftMinimum) ||
+      (academy && publishIds.length !== ACADEMY_COUNT);
     const receipt =
-      publishIds.length > 0 && !microsoftBelowPublishMinimum
+      publishIds.length > 0 && !belowPublishMinimum
         ? promoteCandidates({
             stagingPath,
             candidateIds: publishIds,
@@ -501,7 +514,7 @@ const run = async () => {
             unchanged: 0,
             acceptedSemanticChanges: 0
           };
-    if (publishIds.length === 0 || microsoftBelowPublishMinimum) writeJsonAtomic(receiptPath, receipt, boundary);
+    if (publishIds.length === 0 || belowPublishMinimum) writeJsonAtomic(receiptPath, receipt, boundary);
     const batchReport = buildBatchReport(decided, { asOf }, receipt);
     const observedProviderIds = decided.candidates.flatMap((candidate) =>
       candidate.sourceIdentity.providerCourseId
@@ -514,7 +527,7 @@ const run = async () => {
       totalAvailable: discovery.response.count,
       observedProviderIds,
       observedAt: asOf,
-      providerHealthy: !microsoftBelowPublishMinimum,
+      providerHealthy: !belowPublishMinimum,
       completeSnapshot: false
     });
     const withdrawalReceipt = withdrawAcceptedBySourceIdentity({
@@ -525,7 +538,7 @@ const run = async () => {
       withdrawnAt: asOf,
       writeBoundary: boundary
     });
-    if (!microsoftBelowPublishMinimum) writeJsonAtomic(statePath, microsoft ? { ...withdrawal.state, microsoftBatch } : withdrawal.state, boundary);
+    if (!belowPublishMinimum) writeJsonAtomic(statePath, microsoft ? { ...withdrawal.state, microsoftBatch } : withdrawal.state, boundary);
 
     const audit = {
       runId,
@@ -560,7 +573,7 @@ const run = async () => {
     const report = {
       runId,
       sourceId,
-      sourceName: microsoft ? "Microsoft Learn licensed source repository" : "MIT Learn / MIT OpenCourseWare",
+      sourceName: microsoft ? "Microsoft Learn licensed source repository" : academy ? "data.europa academy official export" : "MIT Learn / MIT OpenCourseWare",
       ...(microsoft ? { sourceRevision: MICROSOFT_REVISION, microsoftBatch } : {}),
       sourceMode: discovery.mode,
       sourceAccess:
@@ -570,8 +583,8 @@ const run = async () => {
       requestUrl: discovery.requestUrl,
       executedAt,
       asOf,
-      sourcePaused: microsoftBelowPublishMinimum,
-      ...(microsoftBelowPublishMinimum ? { reason: "below_microsoft_publish_minimum" } : {}),
+      sourcePaused: belowPublishMinimum,
+      ...(belowPublishMinimum ? { reason: academy ? "below_academy_exact_publish_count" : "below_microsoft_publish_minimum" } : {}),
       sourceTotalAvailable: discovery.response.count,
       discovered: discovery.response.results.length,
       normalized: batchReport.normalized,
@@ -592,7 +605,7 @@ const run = async () => {
         version: policy.policyVersion
       },
       operatingLimits: {
-        records: limit,
+        records: academy ? ACADEMY_COUNT : limit,
         requests: microsoft ? Math.min(limit, microsoftExactCount, MICROSOFT_AVAILABLE_PILOT_PATHS) * 2 * MICROSOFT_MAX_ATTEMPTS : discovery.mode === "live" ? 1 : 0,
         maxAttempts: microsoft ? MICROSOFT_MAX_ATTEMPTS : 3,
         requestTimeoutMs: microsoft ? MICROSOFT_REQUEST_TIMEOUT_MS : 10_000,
@@ -606,9 +619,9 @@ const run = async () => {
       productionDigests: productionAfterOperationalWrites,
       activation: "isolated_only_live_disabled_by_default",
       permissionStatus,
-      permissionBlocker: microsoft ? "Production activation and attribution rendering require independent review." :
+      permissionBlocker: (microsoft || academy) ? "Production activation and attribution rendering require independent review." :
         "MIT Learn API/offering terms have not been reconciled for this exact listing-metadata use. Anonymous HTTP access is not treated as permission.",
-      lifecycleLimitation: microsoft ? "A fixed allowlist cannot prove retirement. Unavailable or missing records cannot withdraw an accepted course." :
+      lifecycleLimitation: (microsoft || academy) ? "A fixed allowlist cannot prove retirement. Unavailable or missing records cannot withdraw an accepted course." :
         "The bounded offset=0 page is not a complete snapshot and cannot confirm withdrawals. Per-ID refresh or authorized snapshot coverage remains unimplemented.",
       decisionGradeManifestChanged: false,
       seoOutputsChanged: false
@@ -624,7 +637,7 @@ const run = async () => {
         audit: relative(workspace, auditPath),
         candidates: relative(workspace, stagingPath),
         receipt: relative(workspace, receiptPath),
-        sourcePaused: microsoftBelowPublishMinimum
+        sourcePaused: belowPublishMinimum
       },
       boundary
     );
