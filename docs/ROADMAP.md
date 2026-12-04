@@ -24,7 +24,7 @@ Future work in this area should be limited to concrete usability defects or regr
 
 ## Phase 1 — Real Data
 
-**Status: Phase 1A source trust complete; Phase 1C.1 foundation is implemented. Phase 1C.2 has a corrected offline implementation but remains incomplete and externally blocked. Production activation remains off.**
+**Status: Phase 1A source trust and the Phase 1C.1 foundation are implemented. Phase 1C.2 includes reviewed fixed listings from Microsoft Learn and data.europa academy. The ongoing lifecycle under #135 is incomplete; unattended production activation remains off.**
 
 Goal: make the catalog both trustworthy and useful enough to support real user decisions.
 
@@ -72,6 +72,8 @@ Phase 1C.1 by itself authorizes safer batch mechanics, not automatic discovery, 
 
 - **Phase 1C.2 — reviewed Microsoft Learn listing canary** in PR #151: a fixed snapshot of 22 attributed CC BY 4.0 learning paths is live for ordinary factual Compare, with a separate read-only refresh bounded to those accepted IDs. No unattended writes, new decision-grade pairs, indexing, or monetization were enabled. See [Current State](CURRENT_STATE.md) and the [canary evidence](issue-135-microsoft-learn-listing-canary.md). This does not complete the ongoing lifecycle under #135.
 
+- **Reviewed fixed listing expansion** in PRs #153 and #156 added a second Microsoft Learn batch and the first data.europa academy listings. PR #157 added the bounded Academy read-only report. Neither source has an unattended writer or automatic withdrawal. See [Current State](CURRENT_STATE.md) for the dated counts and evidence.
+
 The former permanent per-batch human-review requirement is superseded for stabilized sources governed by the reviewed machine policy. Human review remains available for manual/unapproved sources and exceptions. Production activation still requires independent review.
 
 ### Approved Phase 1C sequence
@@ -79,7 +81,7 @@ The former permanent per-batch human-review requirement is superseded for stabil
 1. Establish and document source permission for the exact listing-metadata use, or select a different authorized provider; do not make further MIT bulk requests meanwhile.
 2. Implement bounded per-ID refresh or authorized complete-snapshot coverage so real withdrawals can be confirmed safely.
 3. Only then review production activation, unattended scheduling, monitoring, and alert delivery.
-4. Add a complementary authorized provider and grow toward 100–300 useful courses while measuring freshness, unresolved quarantine, defects, cost, and human minutes.
+4. After the first complementary authorized provider, continue toward the previously approved 100–300 useful-course planning range under the same evidence gates. Track freshness, unresolved quarantine, defects, cost, and human minutes.
 5. Implement automatic comparison eligibility only as a separate bounded initiative; never infer it from listing publication.
 
 ## Phase 2 — Monetization
@@ -142,9 +144,9 @@ Do not build Phase 5 architecture to solve hypothetical scale.
 
 ## Immediate Sequence
 
-1. Resolve issue #135's external listing-permission blocker and independently review the corrected offline safety/audit implementation.
+1. Maintain reviewed fixed snapshots and keep unconfirmed partner catalog permissions separate. Resolve source-specific authorization and verify exact permitted use before connecting a new source.
 2. Complete real withdrawal coverage through bounded per-ID refresh or authorized snapshot coverage; scheduling alone is insufficient.
-3. Decide whether to activate unattended operation only after both blockers are closed; content reuse and commercial compatibility remain separate gates.
-4. Add a complementary authorized source and grow useful horizontal coverage without weakening truth or pricing requirements.
+3. Consider unattended operation only after the remaining lifecycle and source-specific requirements are independently reviewed; content reuse and commercial compatibility remain separate gates.
+4. Continue useful horizontal coverage with complementary authorized sources, without weakening truth or pricing requirements.
 5. Keep decision-grade comparison, generated SEO indexability, and source-ready listing separate.
 6. Activate Phase 2 monetization only when a real program and appropriate disclosures are ready; commission must never affect visible ordering or factual presentation.
