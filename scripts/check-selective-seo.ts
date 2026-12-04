@@ -215,19 +215,37 @@ const checkDataAnalysisCopyFallback = (id: string, patch: Partial<(typeof course
   } finally { Object.assign(course, original); }
 };
 
-const microsoftPowerBi = courses.find(({id}) => id === "data-analytics-microsoft-learn");
-assert.ok(microsoftPowerBi?.verifiedFields?.toolsTechnologies);
-const microsoftTools = microsoftPowerBi.toolsTechnologies;
-assert.ok(microsoftTools && microsoftTools.includes("Power BI"));
-checkDataAnalysisCopyFallback(microsoftPowerBi.id,
-  {toolsTechnologies:microsoftTools.filter((tool) => tool !== "Power BI")});
-checkDataAnalysisCopyFallback(microsoftPowerBi.id,
-  {verifiedFields:{...microsoftPowerBi.verifiedFields, toolsTechnologies:false}});
-const secondCertificate = courses.find(({id}) => id === "google-advanced-data-analytics-google");
-assert.ok(secondCertificate?.verifiedFields?.credential && secondCertificate.credential?.type === "professional_certificate");
-checkDataAnalysisCopyFallback(secondCertificate.id, {credential:null});
-checkDataAnalysisCopyFallback(secondCertificate.id,
-  {verifiedFields:{...secondCertificate.verifiedFields, credential:false}});
+type RuntimeCourse = (typeof courses)[number];
+const unverify = (field: string) => (course: RuntimeCourse): Partial<RuntimeCourse> =>
+  ({verifiedFields: {...course.verifiedFields, [field]: false}});
+const fallbackCases: Array<{
+  id: string;
+  cases: Array<(course: RuntimeCourse) => Partial<RuntimeCourse>>;
+}> = [
+  {id: "data-europa-academy-10706", cases: [
+    () => ({platform: "edX"}), unverify("platform"),
+    () => ({title: "Different course"}), unverify("title"),
+    () => ({priceModel: "unknown"}), unverify("price")
+  ]},
+  {id: "data-analytics-microsoft-learn", cases: [
+    () => ({platform: "edX"}), unverify("platform"),
+    () => ({priceModel: "unknown"}), unverify("price"),
+    (course) => ({toolsTechnologies: course.toolsTechnologies?.filter((tool) => tool !== "Power BI")}),
+    unverify("toolsTechnologies")
+  ]},
+  ...["google-data-analytics-google", "google-advanced-data-analytics-google"].map((id) => ({
+    id, cases: [() => ({platform: "edX"} as const), unverify("platform"), () => ({credential: null}), unverify("credential")]
+  })),
+  {id: "become-data-analyst-linkedin-learning", cases: [
+    () => ({platform: "edX"}), unverify("platform"),
+    () => ({title: "Different path"}), unverify("title")
+  ]}
+];
+for (const {id, cases} of fallbackCases) {
+  const course = courses.find((item) => item.id === id);
+  assert.ok(course);
+  for (const patch of cases) checkDataAnalysisCopyFallback(id, patch(course));
+}
 assert.equal(generateSkillMetadata({params:{skillSlug:"data-analysis"}}).title, dataAnalysisMetadata.title);
 
 assert.doesNotMatch(SkillPage({params:{skillSlug:"ai"}}).props.decisionIntro,

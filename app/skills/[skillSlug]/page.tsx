@@ -27,17 +27,23 @@ const getDataAnalysisCopy = (skillSlug: string, courses: ReturnType<typeof getCo
   const hasFreeExample = (
     id: string, platform: string, supportsTopic: (course: (typeof courses)[number]) => boolean
   ) => courses.some((course) =>
-    course.id === id && course.platform === platform && supportsTopic(course) &&
+    course.id === id && course.platform === platform && course.verifiedFields?.platform === true &&
+    supportsTopic(course) &&
     course.priceModel === "free" && course.verifiedFields?.price === true);
   const hasProfessionalCertificates = ["google-data-analytics-google", "google-advanced-data-analytics-google"]
     .every((id) => courses.some((course) =>
-      course.id === id && course.platform === "Coursera" &&
+      course.id === id && course.platform === "Coursera" && course.verifiedFields?.platform === true &&
       course.credential?.type === "professional_certificate" && course.verifiedFields?.credential === true));
+  const hasVerifiedTitle = (course: (typeof courses)[number], title: string) => {
+    const verification = course.verifiedFields;
+    return course.title === title && verification != null &&
+      "title" in verification && verification.title === true;
+  };
   const hasAnalystPath = courses.some((course) =>
     course.id === "become-data-analyst-linkedin-learning" && course.platform === "LinkedIn Learning" &&
-    course.title === "Become a Data Analyst" && course.verifiedFields?.platform === true);
+    hasVerifiedTitle(course, "Become a Data Analyst") && course.verifiedFields?.platform === true);
   return hasFreeExample("data-europa-academy-10706", "data.europa academy",
-    (course) => course.title === "Introducing data visualisation") &&
+    (course) => hasVerifiedTitle(course, "Introducing data visualisation")) &&
     hasFreeExample("data-analytics-microsoft-learn", "Microsoft Learn",
       (course) => course.verifiedFields?.toolsTechnologies === true &&
         course.toolsTechnologies?.includes("Power BI") === true) &&
