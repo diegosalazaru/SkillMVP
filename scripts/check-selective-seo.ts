@@ -178,10 +178,12 @@ for (const skillSlug of targetSkillSlugs) {
     `${SITE_URL}/skills/${skillSlug}`,
     `${skillSlug} should retain its canonical URL.`
   );
-  assert.notEqual(metadata.robots, "noindex", `${skillSlug} must remain indexable.`);
+  assert.equal(metadata.robots, undefined, `${skillSlug} must remain indexable.`);
   assert.match(
     String(metadata.description),
-    /source-backed pricing, decision differences, and known data gaps/i,
+    skillSlug === "data-analysis"
+      ? /free data visualisation and Power BI training with professional certificate programs/i
+      : /source-backed pricing, decision differences, and known data gaps/i,
     `${skillSlug} metadata should express stable comparison intent.`
   );
   assert.doesNotMatch(
@@ -190,6 +192,18 @@ for (const skillSlug of targetSkillSlugs) {
     "Volatile exact prices must stay out of metadata."
   );
 }
+
+const dataAnalysisMetadata = generateSkillMetadata({params:{skillSlug:"data-analysis"}});
+const dataAnalysisPage = SkillPage({params:{skillSlug:"data-analysis"}});
+assert.match(String(dataAnalysisMetadata.title), /^Compare data analysis courses and certificates/);
+assert.match(dataAnalysisPage.props.decisionIntro,
+  /free data visualisation training from data\.europa academy and free Power BI training from Microsoft Learn with Coursera professional certificates and the data analyst path on LinkedIn Learning/);
+assert.equal(dataAnalysisPage.props.decisionReadyPairs.length, 3,
+  "Updated copy must preserve the existing decision-grade guide and its three entries.");
+assert.doesNotMatch(SkillPage({params:{skillSlug:"ai"}}).props.decisionIntro,
+  /data\.europa academy|the data analyst path on LinkedIn Learning/);
+assert.deepEqual(generateSkillMetadata({params:{skillSlug:"accessibility"}}).robots,
+  {index:false,follow:true}, "Listing-only skill control must stay out of the index.");
 
 assert.match(
   String(generateSkillMetadata({ params: { skillSlug: "ai" } }).title),
