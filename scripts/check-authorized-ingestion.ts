@@ -45,12 +45,15 @@ import {
   MICROSOFT_POLICY,
   MICROSOFT_PRICING_VERIFIED_AT,
   MICROSOFT_REVISION,
-  parseMicrosoftLearningPath
+  parseMicrosoftLearningPath,
+  microsoftBatchPaths,
+  microsoftExpectedUid
 } from "./lib/microsoft-learn-source";
 
 import {
   classifyMicrosoftRefresh,
-  resolveLicensedMicrosoftRevision
+  resolveLicensedMicrosoftRevision,
+  selectAcceptedMicrosoftRecords
 } from "./lib/microsoft-learn-refresh";
 
 const AS_OF = "2026-09-21";
@@ -99,7 +102,7 @@ const runCli = (
   spawnSync(
     process.execPath,
     [
-      resolve("node_modules/tsx/dist/cli.mjs"),
+      "--import", resolve("node_modules/tsx/dist/loader.mjs"),
       resolve("scripts/run-authorized-ingestion.ts"),
       ...args
     ],
@@ -217,6 +220,72 @@ const testMicrosoftSource = async () => {
   assert.ok(wrongSourceType.candidates.every((c) => c.machineDecision?.outcome === "quarantine"));
 };
 
+const testMicrosoftBatchSelection = async () => {
+  const canary = microsoftBatchPaths("canary");
+  const second = microsoftBatchPaths("batch-2");
+  assert.equal(canary.length, 22);
+  assert.equal(second.length, 20);
+  assert.equal(new Set([...canary, ...second]).size, 42);
+  let requests = 0;
+  const observed = await fetchMicrosoftLearnPaths({
+    limit: 50, batch: "batch-2",
+    fetchImpl: (async (input, config) => {
+      requests++;
+      if (config?.method === "HEAD") return new Response(null, {status: 200});
+      const slug = second.find((s) => String(input).includes("/" + s + "/index.yml"))!;
+      assert.ok(slug);
+      const uid = slug === second[0] ? "learn.substituted" : microsoftExpectedUid(slug)!;
+      return new Response("### YamlMime:LearningPath\nuid: " + uid + "\ntitle: Fixture\nlevels:\n- beginner");
+    }) as typeof fetch
+  });
+  assert.deepEqual(observed.response.results.map((r) => r.slug), second);
+  assert.equal(observed.response.count, 19);
+  assert.ok(requests <= 80);
+  const disallowFetch = (async () => { throw new Error("transport must not run"); }) as typeof fetch;
+  await assert.rejects(() => fetchMicrosoftLearnPaths({
+    limit: 20, batch: "batch-2", acceptedSlugs: [canary[0]], fetchImpl: disallowFetch
+  }), /Invalid bounded/);
+
+  const at = "2026-12-03T10:00:00Z";
+  const asOf = "2026-12-03";
+  const input = buildMicrosoftLearnCandidateInput([...canary, ...second].map((slug) => ({
+    slug, directAvailable: true, sourceRecordDigest: "a".repeat(64),
+    parsed: { uid: microsoftExpectedUid(slug) ?? "learn.fixture." + slug, title: "Fixture: " + slug, level: "beginner" }
+  })), { asOf, receivedAt: at, batchId: "fixture-batches" });
+  const reviewed = applyMachinePublicationPolicy(ingestCandidateInput(input), {
+    asOf, decidedAt: at, policy: MICROSOFT_POLICY
+  });
+  const catalog = input.candidates.map((c) => c.course);
+  const metadata = reviewed.candidates.map((c) => ({
+    ...c.sourceMetadata, fieldEvidence: c.fieldEvidence, machineDecision: c.machineDecision,
+    ingestion: {
+      batchId: reviewed.batchId, platform: c.platform, provider: c.provider,
+      sourceIdentity: c.sourceIdentity, discoveredAt: c.discoveredAt,
+      observedAt: c.observedAt, availability: c.availability
+    }
+  }));
+  const firstSet = selectAcceptedMicrosoftRecords(catalog, metadata);
+  const secondSet = selectAcceptedMicrosoftRecords(catalog, metadata, "batch-2");
+  assert.deepEqual(firstSet.map((r) => r.slug).sort(), [...canary].sort());
+  assert.deepEqual(secondSet.map((r) => r.slug).sort(), [...second].sort());
+  const unmapped = JSON.parse(JSON.stringify(catalog).replaceAll("/" + second[0] + "/", "/unknown-scope/"));
+  assert.throws(() => selectAcceptedMicrosoftRecords(unmapped, metadata), /lacks matching reviewed provenance/);
+  const wrongIdentity = JSON.parse(JSON.stringify(metadata).replaceAll(microsoftExpectedUid(second[0])!, "learn.substituted"));
+  assert.throws(() => selectAcceptedMicrosoftRecords(catalog, wrongIdentity), /lacks matching reviewed provenance/);
+  const receipt = classifyMicrosoftRefresh({
+    accepted: firstSet, observations: [], revision: MICROSOFT_REVISION, now: new Date("2026-12-03T10:00:00Z")
+  });
+  const candidate = secondSet[0];
+  assert.throws(() => classifyMicrosoftRefresh({
+    accepted: secondSet,
+    observations: [{
+      slug: candidate.slug, parsed: null, directAvailable: false, canonicalStatus: 404,
+      sourceRecordDigest: "a".repeat(64), retired: {uid: candidate.uid, day: "2026-12-02"}
+    }],
+    revision: MICROSOFT_REVISION, now: new Date("2026-12-04T10:00:00Z"), previous: receipt
+  }), /different accepted set/);
+};
+
 const testMicrosoftAcceptedRefresh = async () => {
   const accepted = [{
     courseId: "ms-known", uid: "learn.fixture", slug: "ai-fluency" as const,
@@ -301,6 +370,7 @@ const testMicrosoftAcceptedRefresh = async () => {
 
 const main = async () => {
   await testMicrosoftAcceptedRefresh();
+  await testMicrosoftBatchSelection();
   await testMicrosoftSource();
   const taskTemp = mkdtempSync(join(tmpdir(), "skillmvp-authorized-ingestion-"));
   try {

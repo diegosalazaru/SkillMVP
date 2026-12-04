@@ -3,6 +3,7 @@ import { isAbsolute, relative, resolve } from "node:path";
 
 import { getArgument } from "./lib/cli-args";
 import { refreshAcceptedMicrosoftRecords } from "./lib/microsoft-learn-refresh";
+import { readMicrosoftBatch } from "./lib/microsoft-learn-source";
 
 const CHILD_BYTES = 4 * 1024 * 1024;
 const inside = (root: string, path: string) => {
@@ -28,7 +29,9 @@ const run = async () => {
   const workspace = realpathSync(resolve(supplied));
   if (!inside(staging, workspace)) throw new Error("Refresh requires a child of data/staging.");
   const prior = getArgument("--previous");
+  const batch = readMicrosoftBatch(getArgument("--microsoft-batch", { required: process.argv.includes("--microsoft-batch") }));
   const report = await refreshAcceptedMicrosoftRecords({
+    batch,
     rawCatalog: readInside(workspace, "accepted/courses.json"),
     rawMetadata: readInside(workspace, "accepted/course-source-metadata.json"),
     previous: prior ? readInside(workspace, prior) : undefined

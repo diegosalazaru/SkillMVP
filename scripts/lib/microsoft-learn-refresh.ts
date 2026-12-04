@@ -7,7 +7,11 @@ import { CourseSchema } from "../../src/lib/schema/course";
 import {
   fetchMicrosoftLearnPaths,
   isMicrosoftPathSlug,
+  microsoftBatchForSlug,
   microsoftCanonicalCourseUrl,
+  microsoftExpectedUid,
+  microsoftCourseId,
+  type MicrosoftBatch,
   MICROSOFT_AVAILABLE_PILOT_PATHS,
   MICROSOFT_REQUEST_TIMEOUT_MS,
   MICROSOFT_SOURCE_ID,
@@ -60,7 +64,8 @@ const PriorReceiptSchema = z.object({
 
 export const selectAcceptedMicrosoftRecords = (
   rawCatalog: unknown,
-  rawMetadata: unknown
+  rawMetadata: unknown,
+  batch: MicrosoftBatch = "canary"
 ): ComparedRecord[] => {
   const sources = AcceptedSourceMetadataSchema.array().parse(rawMetadata);
   const catalog = CourseSchema.array().parse(rawCatalog);
@@ -68,20 +73,19 @@ export const selectAcceptedMicrosoftRecords = (
     row.ingestion?.sourceIdentity?.sourceId === MICROSOFT_SOURCE_ID &&
     row.publicationStatus === "published"
   );
-  if (!accepted.length || accepted.length > MICROSOFT_AVAILABLE_PILOT_PATHS) {
-    throw new Error("Missing or out-of-bound accepted Microsoft Learn snapshot.");
-  }
   const records = accepted.map((row) => {
     const matches = catalog.filter((c) => c.id === row.courseId);
     if (matches.length !== 1) throw new Error("Expected one catalog row for Microsoft source metadata.");
     const [course] = matches;
     const slug = /^https:\/\/learn\.microsoft\.com\/en-us\/training\/paths\/([^/]+)\/$/.exec(course.url)?.[1];
-    if (!slug || !isMicrosoftPathSlug(slug) || course.url !== microsoftCanonicalCourseUrl(slug) ||
+    const uid = row.ingestion!.sourceIdentity!.providerCourseId;
+    if (course.id !== microsoftCourseId(uid) || !slug || !isMicrosoftPathSlug(slug) || course.url !== microsoftCanonicalCourseUrl(slug) ||
+        (microsoftExpectedUid(slug) && microsoftExpectedUid(slug) !== uid) ||
         !getMicrosoftLearnAttribution({ id: course.id, platform: course.platform, externalUrl: course.url }, row)) {
       throw new Error("Accepted Microsoft record lacks matching reviewed provenance.");
     }
     return {
-      courseId: course.id, uid: row.ingestion!.sourceIdentity!.providerCourseId, slug,
+      courseId: course.id, uid, slug,
       url: course.url, title: course.title, level: course.level
     };
   });
@@ -90,7 +94,11 @@ export const selectAcceptedMicrosoftRecords = (
       throw new Error("Duplicate accepted Microsoft " + key + ".");
     }
   }
-  return records.sort((a,b) => a.courseId.localeCompare(b.courseId));
+  const scoped = records.filter((row) => microsoftBatchForSlug(row.slug) === batch);
+  if (!scoped.length || scoped.length > MICROSOFT_AVAILABLE_PILOT_PATHS) {
+    throw new Error("Missing or out-of-bound accepted Microsoft Learn snapshot.");
+  }
+  return scoped.sort((a,b) => a.courseId.localeCompare(b.courseId));
 };
 
 const checkedRead = async (url: string, fetchImpl: typeof fetch) => {
@@ -149,6 +157,9 @@ export const classifyMicrosoftRefresh = ({
       new Set(prior.records.map((r) => r.courseId)).size !== prior.records.length)) {
     throw new Error("Ambiguous previous Microsoft refresh receipt.");
   }
+  if (prior && (prior.records.length !== accepted.length || accepted.some((a) =>
+    !prior.records.some((r) => r.courseId === a.courseId && r.uid === a.uid && r.url === a.url)
+  ))) throw new Error("Previous Microsoft refresh receipt is for a different accepted set.");
   if (new Set(observations.map((observation) => observation.slug)).size !== observations.length) {
     throw new Error("Duplicate live observations.");
   }
@@ -199,20 +210,21 @@ export const classifyMicrosoftRefresh = ({
 };
 
 export const refreshAcceptedMicrosoftRecords = async ({
-  rawCatalog, rawMetadata, previous, fetchImpl = fetch, clock = () => new Date()
+  rawCatalog, rawMetadata, previous, batch = "canary", fetchImpl = fetch, clock = () => new Date()
 }: {
   rawCatalog: unknown;
   rawMetadata: unknown;
   previous?: unknown;
+  batch?: MicrosoftBatch;
   fetchImpl?: typeof fetch;
   clock?: () => Date;
 }) => {
   const observationStart = clock();
-  const accepted = selectAcceptedMicrosoftRecords(rawCatalog, rawMetadata);
+  const accepted = selectAcceptedMicrosoftRecords(rawCatalog, rawMetadata, batch);
   const revision = await resolveLicensedMicrosoftRevision(fetchImpl);
   const fetched = await fetchMicrosoftLearnPaths({
     limit: MICROSOFT_AVAILABLE_PILOT_PATHS, revision,
-    acceptedSlugs: accepted.map((row) => row.slug), fetchImpl
+    acceptedSlugs: accepted.map((row) => row.slug), batch, fetchImpl
   });
   return {
     ...classifyMicrosoftRefresh({

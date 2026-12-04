@@ -20,7 +20,7 @@ const FAQ = "https://learn.microsoft.com/en-us/training/support/faq";
 const LICENSE = "https://creativecommons.org/licenses/by/4.0/";
 const MAX_DOCUMENT_BYTES = 64 * 1024;
 const WORKERS = 4;
-const PATHS = {
+const CANARY_PATHS = {
   "accessibility-fundamental": "accessibility",
   "ai-center-excellence": "ai",
   "ai-fluency": "ai",
@@ -44,12 +44,50 @@ const PATHS = {
   "microsoft-azure-fundamentals-describe-cloud-concepts": "cloud-computing",
   "transform-your-business-with-microsoft-ai": "ai"
 } as const;
-export type MicrosoftPathSlug = keyof typeof PATHS;
+const BATCH_2_PATHS = {
+  "manage-project-lifecycle-github": { skill: "source-control", uid: "learn.manage-project-lifecycle-github" },
+  "build-community-driven-projects-github": { skill: "source-control", uid: "learn.build-community-driven-projects-github" },
+  "az-400-facilitate-communication-collaboration": { skill: "project-management", uid: "learn.az-400-facilitate-communication-collaboration" },
+  "collaborate-markdown-github-pages": { skill: "source-control", uid: "learn.collaborate-markdown-github-pages" },
+  "introduction-to-inclusive-design-practice": { skill: "accessibility", uid: "learn.intro-to-inclusive-design-practice" },
+  "gaming-accessibility-fundamentals": { skill: "accessibility", uid: "learn.gaming-accessibility-fundamentals" },
+  "surface-inclusivity-accessibility-learning-path": { skill: "accessibility", uid: "learn.dpu.surface-inclusivity-accessibility-learning-path" },
+  "work-smarter-with-ai": { skill: "ai", uid: "learn.wwl.work-smarter-with-ai" },
+  "ai-success-build-ai-agents": { skill: "ai", uid: "learn.dpu.ai-success-build-ai-agents" },
+  "ai-toolbox-for-trainers": { skill: "ai", uid: "learn.philanthropies.ai-toolbox-for-trainers" },
+  "ai-job-coaches-supported-employment": { skill: "ai", uid: "learn.wwl.ai-job-coaches-supported-employment" },
+  "understand-data-concepts": { skill: "data-analysis", uid: "learn.wwl.understand-data-concepts" },
+  "design-manage-semantic-models-fabric": { skill: "data-analysis", uid: "learn.wwl.design-manage-semantic-models-fabric" },
+  "explore-real-time-analytics-microsoft-fabric": { skill: "data-analysis", uid: "learn.wwl.explore-real-time-analytics-microsoft-fabric" },
+  "secure-govern-analytics-data": { skill: "data-analysis", uid: "learn.wwl.secure-govern-analytics-data" },
+  "design-transform-analytics-data": { skill: "data-analysis", uid: "learn.wwl.design-transform-analytics-data" },
+  "get-started-data-engineering": { skill: "cloud-computing", uid: "learn.wwl.get-started-data-engineering" },
+  "ingest-data-with-microsoft-fabric": { skill: "data-analysis", uid: "learn.wwl.ingest-data-with-microsoft-fabric" },
+  "work-with-data-warehouses-using-microsoft-fabric": { skill: "data-analysis", uid: "learn-wwl.work-with-data-warehouses-using-microsoft-fabric" },
+  "build-web-pages-html-css-for-beginners": { skill: "frontend", uid: "learn.wwl.build-web-pages-html-css-for-beginners" }
+} as const;
+export type MicrosoftPathSlug = keyof typeof CANARY_PATHS | keyof typeof BATCH_2_PATHS;
 type Slug = MicrosoftPathSlug;
-export const isMicrosoftPathSlug = (slug: string): slug is Slug => Object.hasOwn(PATHS, slug);
+export type MicrosoftBatch = "canary" | "batch-2";
+export const readMicrosoftBatch = (value: string = "canary"): MicrosoftBatch => {
+  if (value !== "canary" && value !== "batch-2") throw new Error("Unknown Microsoft batch.");
+  return value;
+};
+export const isMicrosoftPathSlug = (slug: string): slug is Slug =>
+  Object.hasOwn(CANARY_PATHS, slug) || Object.hasOwn(BATCH_2_PATHS, slug);
+export const microsoftBatchForSlug = (slug: Slug): MicrosoftBatch =>
+  Object.hasOwn(CANARY_PATHS, slug) ? "canary" : "batch-2";
+export const microsoftExpectedUid = (slug: Slug) =>
+  (BATCH_2_PATHS as Partial<Record<Slug, { uid: string }>>)[slug]?.uid;
+const skillForSlug = (slug: Slug) =>
+  CANARY_PATHS[slug as keyof typeof CANARY_PATHS] ?? BATCH_2_PATHS[slug as keyof typeof BATCH_2_PATHS].skill;
+export const microsoftBatchPaths = (batch: MicrosoftBatch) =>
+  Object.keys(batch === "canary" ? CANARY_PATHS : BATCH_2_PATHS) as Slug[];
 type Level = "beginner" | "intermediate" | "advanced";
-export const MICROSOFT_AVAILABLE_PILOT_PATHS = Object.keys(PATHS).length;
+// Per invocation ceiling, not the combined mapper size.
+export const MICROSOFT_AVAILABLE_PILOT_PATHS = Object.keys(CANARY_PATHS).length;
 const sha256 = (value: string) => createHash("sha256").update(value).digest("hex");
+export const microsoftCourseId = (uid: string) => "microsoft-learn-" + sha256(uid).slice(0, 24);
 export const microsoftCanonicalCourseUrl = (slug: Slug) => "https://learn.microsoft.com/en-us/training/paths/" + slug + "/";
 const sourcePath = (slug: Slug) => "learn-pr/paths/" + slug + "/index.yml";
 const evidenceUrl = (slug: Slug) => REPO + "/blob/" + MICROSOFT_REVISION + "/" + sourcePath(slug);
@@ -153,20 +191,21 @@ export const readMicrosoftSourceDocument = async (response: Response) => {
 // Refresh may select only already accepted slugs and pins a single validated
 // upstream revision. The first isolated pilot keeps its original fixed pin.
 export const fetchMicrosoftLearnPaths = async ({
-  limit, fetchImpl = fetch, revision = MICROSOFT_REVISION, acceptedSlugs
+  limit, fetchImpl = fetch, revision = MICROSOFT_REVISION, acceptedSlugs, batch = "canary"
 }: {
   limit: number;
   fetchImpl?: typeof fetch;
   revision?: string;
   acceptedSlugs?: ReadonlyArray<Slug>;
+  batch?: MicrosoftBatch;
 }) => {
   if (!Number.isInteger(limit) || limit < 20 || limit > 50) throw new Error("Invalid pilot limit.");
   if (!/^[a-f0-9]{40}$/.test(revision)) throw new Error("A full Microsoft source commit is required.");
   const slugs = acceptedSlugs
     ? [...acceptedSlugs]
-    : (Object.keys(PATHS) as Slug[]).slice(0, limit);
+    : batch === "canary" ? microsoftBatchPaths(batch).slice(0, limit) : microsoftBatchPaths(batch);
   if (!slugs.length || slugs.length > limit || slugs.length > MICROSOFT_AVAILABLE_PILOT_PATHS ||
-      new Set(slugs).size !== slugs.length || slugs.some((slug) => !isMicrosoftPathSlug(slug))) {
+      new Set(slugs).size !== slugs.length || slugs.some((slug) => !isMicrosoftPathSlug(slug) || microsoftBatchForSlug(slug) !== batch)) {
     throw new Error("Invalid bounded Microsoft source paths.");
   }
   const results: MicrosoftPathObservation[] = [];
@@ -201,6 +240,10 @@ export const fetchMicrosoftLearnPaths = async ({
       const parsed = parseMicrosoftLearningPath(body);
       // Only the accepted-ID refresh asks for corroborating HTTP retirement.
       const retired = !parsed && acceptedSlugs ? parseExplicitRetirement(body) : null;
+      const expectedUid = microsoftExpectedUid(slug);
+      if (expectedUid && ((parsed && parsed.uid !== expectedUid) || (retired && retired.uid !== expectedUid))) {
+        return { ...blocked, sourceRecordDigest, reason: "unsupported_source_yaml" };
+      }
       if (!parsed && !retired) return { ...blocked, sourceRecordDigest, reason: "unsupported_source_yaml" };
       const directUrl = microsoftCanonicalCourseUrl(slug);
       try {
@@ -241,7 +284,7 @@ export const buildMicrosoftLearnCandidateInput = (
     const valid = parsed !== null && directAvailable;
     const url = microsoftCanonicalCourseUrl(slug);
     const origin = evidenceUrl(slug);
-    const id = uid ? "microsoft-learn-" + sha256(uid).slice(0, 24) : "microsoft-learn-quarantine-" + slug;
+    const id = uid ? microsoftCourseId(uid) : "microsoft-learn-quarantine-" + slug;
     return {
       candidateId: MICROSOFT_SOURCE_ID + ":" + slug,
       proposedCourseId: id,
@@ -253,7 +296,7 @@ export const buildMicrosoftLearnCandidateInput = (
       discoveredAt: asOf,
       course: {
         id, platform: "Microsoft Learn", title: parsed?.title ?? "", url,
-        skillSlug: PATHS[slug], level: parsed?.level ?? "unknown",
+        skillSlug: skillForSlug(slug), level: parsed?.level ?? "unknown",
         durationHours: null, language: "unknown", priceModel: valid ? "free" : "unknown",
         priceAmount: valid ? 0 : null, currency: valid ? "USD" : null, priceInterval: null,
         rating: null, reviewCount: null, certificate: null, lastUpdatedAt: null,
@@ -284,7 +327,7 @@ export const buildMicrosoftLearnCandidateInput = (
         verifiedFields: { title: valid, platform: valid, sourceUrl: valid, availability: valid,
           price: valid, pricingOptions: valid, level: valid, certificate: false, duration: false,
           language: false },
-        sourceCategory: PATHS[slug], sourceRevision: MICROSOFT_REVISION, sourceRecordDigest,
+        sourceCategory: skillForSlug(slug), sourceRevision: MICROSOFT_REVISION, sourceRecordDigest,
         ...(reason ? { discoveryIssue: reason } : {}),
         attribution: { creator: "Microsoft", sourceUrl: origin, license: "CC BY 4.0", licenseUrl: LICENSE,
           changes: "Selected and normalized factual learning path fields." },
