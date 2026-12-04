@@ -8,6 +8,7 @@ import {
   fetchMicrosoftLearnPaths,
   isMicrosoftPathSlug,
   microsoftBatchForSlug,
+  microsoftBatchPaths,
   microsoftCanonicalCourseUrl,
   microsoftExpectedUid,
   microsoftCourseId,
@@ -97,6 +98,13 @@ export const selectAcceptedMicrosoftRecords = (
   const scoped = records.filter((row) => microsoftBatchForSlug(row.slug) === batch);
   if (!scoped.length || scoped.length > MICROSOFT_AVAILABLE_PILOT_PATHS) {
     throw new Error("Missing or out-of-bound accepted Microsoft Learn snapshot.");
+  }
+  if (batch === "batch-2") {
+    const expected = microsoftBatchPaths(batch);
+    const published = new Set(scoped.map((row) => row.slug));
+    if (published.size !== expected.length || expected.some((slug) => !published.has(slug))) {
+      throw new Error("Microsoft batch-2 refresh requires the exact published snapshot.");
+    }
   }
   return scoped.sort((a,b) => a.courseId.localeCompare(b.courseId));
 };

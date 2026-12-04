@@ -36,8 +36,9 @@ SKILLMVP_MS_LEARN_GITHUB_REFRESH_AUTHORIZED=1 corepack pnpm exec tsx \
 
 Name batches separately; keep their workspaces and preceding receipts separate.
 With the combined catalog, `canary` targets only the original 22 and `batch-2`
-only the added 20. The refresh rejects a prior receipt from a different accepted
-set. The cap remains 22 per invocation; the new batch has an 80-attempt path
+only the exact added 20. An absent, blocked, or mismatched member aborts batch-2
+before provider requests and without a ready/withdrawal receipt. The refresh also
+rejects a prior receipt from a different accepted set. The cap remains 22 per invocation; the new batch has an 80-attempt path
 budget plus the refresh's three revision/license/notice reads. A receipt is
 read-only and never applies changes or withdrawals. Use the existing fresh
 pre-release and manual upkeep/rollback rules in the canary runbook.

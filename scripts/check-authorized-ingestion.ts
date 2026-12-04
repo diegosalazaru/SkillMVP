@@ -53,6 +53,7 @@ import {
 import {
   classifyMicrosoftRefresh,
   resolveLicensedMicrosoftRevision,
+  refreshAcceptedMicrosoftRecords,
   selectAcceptedMicrosoftRecords
 } from "./lib/microsoft-learn-refresh";
 
@@ -268,6 +269,23 @@ const testMicrosoftBatchSelection = async () => {
   const secondSet = selectAcceptedMicrosoftRecords(catalog, metadata, "batch-2");
   assert.deepEqual(firstSet.map((r) => r.slug).sort(), [...canary].sort());
   assert.deepEqual(secondSet.map((r) => r.slug).sort(), [...second].sort());
+  const member = secondSet[0];
+  const missingCatalog = catalog.filter((c) => c.id !== member.courseId);
+  const missingMetadata = metadata.filter((m) => m.courseId !== member.courseId);
+  const blockedMetadata = metadata.map((m) => m.courseId === member.courseId
+    ? { ...m, publicationStatus: "source_blocked" }
+    : m);
+  assert.throws(() => selectAcceptedMicrosoftRecords(missingCatalog, missingMetadata, "batch-2"),
+    /requires the exact published snapshot/);
+  assert.throws(() => selectAcceptedMicrosoftRecords(catalog, blockedMetadata, "batch-2"),
+    /requires the exact published snapshot/);
+  await assert.rejects(() => refreshAcceptedMicrosoftRecords({
+    rawCatalog: missingCatalog, rawMetadata: missingMetadata, batch: "batch-2", fetchImpl: disallowFetch
+  }), /requires the exact published snapshot/);
+  await assert.rejects(() => refreshAcceptedMicrosoftRecords({
+    rawCatalog: catalog, rawMetadata: blockedMetadata, batch: "batch-2", fetchImpl: disallowFetch
+  }), /requires the exact published snapshot/);
+  assert.deepEqual(selectAcceptedMicrosoftRecords(catalog, blockedMetadata), firstSet);
   const unmapped = JSON.parse(JSON.stringify(catalog).replaceAll("/" + second[0] + "/", "/unknown-scope/"));
   assert.throws(() => selectAcceptedMicrosoftRecords(unmapped, metadata), /lacks matching reviewed provenance/);
   const wrongIdentity = JSON.parse(JSON.stringify(metadata).replaceAll(microsoftExpectedUid(second[0])!, "learn.substituted"));
