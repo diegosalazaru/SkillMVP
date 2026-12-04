@@ -200,6 +200,36 @@ assert.match(dataAnalysisPage.props.decisionIntro,
   /free data visualisation training from data\.europa academy and free Power BI training from Microsoft Learn with Coursera professional certificates and the data analyst path on LinkedIn Learning/);
 assert.equal(dataAnalysisPage.props.decisionReadyPairs.length, 3,
   "Updated copy must preserve the existing decision-grade guide and its three entries.");
+const checkDataAnalysisCopyFallback = (id: string, patch: Partial<(typeof courses)[number]>) => {
+  const course = courses.find((item) => item.id === id);
+  assert.ok(course);
+  const original = {...course};
+  try {
+    Object.assign(course, patch);
+    const fallbackMetadata = generateSkillMetadata({params:{skillSlug:"data-analysis"}});
+    const fallbackPage = SkillPage({params:{skillSlug:"data-analysis"}});
+    assert.match(String(fallbackMetadata.title), /^Data Analysis course comparison guide/);
+    assert.match(String(fallbackMetadata.description), /source-backed pricing, decision differences, and known data gaps/);
+    assert.match(fallbackPage.props.decisionIntro, /source-backed pricing, decision differences, and known data gaps/);
+    assert.doesNotMatch(fallbackPage.props.decisionIntro, /Power BI training|Coursera professional certificates/);
+  } finally { Object.assign(course, original); }
+};
+
+const microsoftPowerBi = courses.find(({id}) => id === "data-analytics-microsoft-learn");
+assert.ok(microsoftPowerBi?.verifiedFields?.toolsTechnologies);
+const microsoftTools = microsoftPowerBi.toolsTechnologies;
+assert.ok(microsoftTools && microsoftTools.includes("Power BI"));
+checkDataAnalysisCopyFallback(microsoftPowerBi.id,
+  {toolsTechnologies:microsoftTools.filter((tool) => tool !== "Power BI")});
+checkDataAnalysisCopyFallback(microsoftPowerBi.id,
+  {verifiedFields:{...microsoftPowerBi.verifiedFields, toolsTechnologies:false}});
+const secondCertificate = courses.find(({id}) => id === "google-advanced-data-analytics-google");
+assert.ok(secondCertificate?.verifiedFields?.credential && secondCertificate.credential?.type === "professional_certificate");
+checkDataAnalysisCopyFallback(secondCertificate.id, {credential:null});
+checkDataAnalysisCopyFallback(secondCertificate.id,
+  {verifiedFields:{...secondCertificate.verifiedFields, credential:false}});
+assert.equal(generateSkillMetadata({params:{skillSlug:"data-analysis"}}).title, dataAnalysisMetadata.title);
+
 assert.doesNotMatch(SkillPage({params:{skillSlug:"ai"}}).props.decisionIntro,
   /data\.europa academy|the data analyst path on LinkedIn Learning/);
 assert.deepEqual(generateSkillMetadata({params:{skillSlug:"accessibility"}}).robots,
