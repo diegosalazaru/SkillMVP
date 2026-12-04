@@ -1,3 +1,4 @@
+import React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCoursesForSkill, getSkillSummary } from "@/lib/skill-catalog";
@@ -15,6 +16,41 @@ type SkillPageProps = {
   };
 };
 
+const dataAnalysisCopy = {
+  title: "Compare data analysis courses and certificates | Skills Compare",
+  description: "Compare free data visualisation and Power BI training with professional certificate programs. Check pricing, course differences, and known data gaps.",
+  intro: "Compare free data visualisation training from data.europa academy and free Power BI training from Microsoft Learn with Coursera professional certificates and the data analyst path on LinkedIn Learning. Check content, time and cost before choosing."
+};
+
+const getDataAnalysisCopy = (skillSlug: string, courses: ReturnType<typeof getCoursesForSkill>) => {
+  if (skillSlug !== "data-analysis") return undefined;
+  const hasFreeExample = (
+    id: string, platform: string, supportsTopic: (course: (typeof courses)[number]) => boolean
+  ) => courses.some((course) =>
+    course.id === id && course.platform === platform && course.verifiedFields?.platform === true &&
+    supportsTopic(course) &&
+    course.priceModel === "free" && course.verifiedFields?.price === true);
+  const hasProfessionalCertificates = ["google-data-analytics-google", "google-advanced-data-analytics-google"]
+    .every((id) => courses.some((course) =>
+      course.id === id && course.platform === "Coursera" && course.verifiedFields?.platform === true &&
+      course.credential?.type === "professional_certificate" && course.verifiedFields?.credential === true));
+  const hasVerifiedTitle = (course: (typeof courses)[number], title: string) => {
+    const verification = course.verifiedFields;
+    return course.title === title && verification != null &&
+      "title" in verification && verification.title === true;
+  };
+  const hasAnalystPath = courses.some((course) =>
+    course.id === "become-data-analyst-linkedin-learning" && course.platform === "LinkedIn Learning" &&
+    hasVerifiedTitle(course, "Become a Data Analyst") && course.verifiedFields?.platform === true);
+  return hasFreeExample("data-europa-academy-10706", "data.europa academy",
+    (course) => hasVerifiedTitle(course, "Introducing data visualisation")) &&
+    hasFreeExample("data-analytics-microsoft-learn", "Microsoft Learn",
+      (course) => course.verifiedFields?.toolsTechnologies === true &&
+        course.toolsTechnologies?.includes("Power BI") === true) &&
+    hasProfessionalCertificates && hasAnalystPath
+    ? dataAnalysisCopy : undefined;
+};
+
 export const generateMetadata = ({ params }: SkillPageProps): Metadata => {
   const skill = getSkillSummary(params.skillSlug);
 
@@ -25,15 +61,16 @@ export const generateMetadata = ({ params }: SkillPageProps): Metadata => {
   const skillCourses = getCoursesForSkill(skill.slug);
   const courseCount = skillCourses.length;
   const pairCount = getDecisionReadyPairsForSkill(skill.slug).length;
+  const copy = getDataAnalysisCopy(skill.slug, skillCourses);
   const metadata = buildPageMetadata({
-    title: pairCount > 0
+    title: copy?.title ?? (pairCount > 0
       ? `${skill.title} course comparison guide | Skills Compare`
-      : `Compare ${skill.title} courses online | Skills Compare`,
-    description: pairCount > 0 ? getDecisionReadySkillIntro({
+      : `Compare ${skill.title} courses online | Skills Compare`),
+    description: copy?.description ?? (pairCount > 0 ? getDecisionReadySkillIntro({
       courseCount,
       pairCount,
       skillTitle: skill.title
-    }) : `Compare ${courseCount} ${skill.title} courses by platform, price, duration, and level before choosing.`,
+    }) : `Compare ${courseCount} ${skill.title} courses by platform, price, duration, and level before choosing.`),
     path: `/skills/${skill.slug}`
   });
 
@@ -48,11 +85,12 @@ export default function SkillPage({ params }: SkillPageProps) {
     notFound();
   }
 
+  const skillCourses = getCoursesForSkill(skill.slug);
   const decisionReadyPairs = getDecisionReadyPairsForSkill(params.skillSlug);
   const decisionIntro =
-    skill && decisionReadyPairs.length > 0
-      ? getDecisionReadySkillIntro({
-          courseCount: getCoursesForSkill(skill.slug).length,
+    decisionReadyPairs.length > 0
+      ? getDataAnalysisCopy(skill.slug, skillCourses)?.intro ?? getDecisionReadySkillIntro({
+          courseCount: skillCourses.length,
           pairCount: decisionReadyPairs.length,
           skillTitle: skill.title
         })

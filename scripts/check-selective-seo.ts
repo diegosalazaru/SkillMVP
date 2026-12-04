@@ -178,10 +178,12 @@ for (const skillSlug of targetSkillSlugs) {
     `${SITE_URL}/skills/${skillSlug}`,
     `${skillSlug} should retain its canonical URL.`
   );
-  assert.notEqual(metadata.robots, "noindex", `${skillSlug} must remain indexable.`);
+  assert.equal(metadata.robots, undefined, `${skillSlug} must remain indexable.`);
   assert.match(
     String(metadata.description),
-    /source-backed pricing, decision differences, and known data gaps/i,
+    skillSlug === "data-analysis"
+      ? /free data visualisation and Power BI training with professional certificate programs/i
+      : /source-backed pricing, decision differences, and known data gaps/i,
     `${skillSlug} metadata should express stable comparison intent.`
   );
   assert.doesNotMatch(
@@ -190,6 +192,66 @@ for (const skillSlug of targetSkillSlugs) {
     "Volatile exact prices must stay out of metadata."
   );
 }
+
+const dataAnalysisMetadata = generateSkillMetadata({params:{skillSlug:"data-analysis"}});
+const dataAnalysisPage = SkillPage({params:{skillSlug:"data-analysis"}});
+assert.match(String(dataAnalysisMetadata.title), /^Compare data analysis courses and certificates/);
+assert.match(dataAnalysisPage.props.decisionIntro,
+  /free data visualisation training from data\.europa academy and free Power BI training from Microsoft Learn with Coursera professional certificates and the data analyst path on LinkedIn Learning/);
+assert.equal(dataAnalysisPage.props.decisionReadyPairs.length, 3,
+  "Updated copy must preserve the existing decision-grade guide and its three entries.");
+const checkDataAnalysisCopyFallback = (id: string, patch: Partial<(typeof courses)[number]>) => {
+  const course = courses.find((item) => item.id === id);
+  assert.ok(course);
+  const original = {...course};
+  try {
+    Object.assign(course, patch);
+    const fallbackMetadata = generateSkillMetadata({params:{skillSlug:"data-analysis"}});
+    const fallbackPage = SkillPage({params:{skillSlug:"data-analysis"}});
+    assert.match(String(fallbackMetadata.title), /^Data Analysis course comparison guide/);
+    assert.match(String(fallbackMetadata.description), /source-backed pricing, decision differences, and known data gaps/);
+    assert.match(fallbackPage.props.decisionIntro, /source-backed pricing, decision differences, and known data gaps/);
+    assert.doesNotMatch(fallbackPage.props.decisionIntro, /Power BI training|Coursera professional certificates/);
+  } finally { Object.assign(course, original); }
+};
+
+type RuntimeCourse = (typeof courses)[number];
+const unverify = (field: string) => (course: RuntimeCourse): Partial<RuntimeCourse> =>
+  ({verifiedFields: {...course.verifiedFields, [field]: false}});
+const fallbackCases: Array<{
+  id: string;
+  cases: Array<(course: RuntimeCourse) => Partial<RuntimeCourse>>;
+}> = [
+  {id: "data-europa-academy-10706", cases: [
+    () => ({platform: "edX"}), unverify("platform"),
+    () => ({title: "Different course"}), unverify("title"),
+    () => ({priceModel: "unknown"}), unverify("price")
+  ]},
+  {id: "data-analytics-microsoft-learn", cases: [
+    () => ({platform: "edX"}), unverify("platform"),
+    () => ({priceModel: "unknown"}), unverify("price"),
+    (course) => ({toolsTechnologies: course.toolsTechnologies?.filter((tool) => tool !== "Power BI")}),
+    unverify("toolsTechnologies")
+  ]},
+  ...["google-data-analytics-google", "google-advanced-data-analytics-google"].map((id) => ({
+    id, cases: [() => ({platform: "edX"} as const), unverify("platform"), () => ({credential: null}), unverify("credential")]
+  })),
+  {id: "become-data-analyst-linkedin-learning", cases: [
+    () => ({platform: "edX"}), unverify("platform"),
+    () => ({title: "Different path"}), unverify("title")
+  ]}
+];
+for (const {id, cases} of fallbackCases) {
+  const course = courses.find((item) => item.id === id);
+  assert.ok(course);
+  for (const patch of cases) checkDataAnalysisCopyFallback(id, patch(course));
+}
+assert.equal(generateSkillMetadata({params:{skillSlug:"data-analysis"}}).title, dataAnalysisMetadata.title);
+
+assert.doesNotMatch(SkillPage({params:{skillSlug:"ai"}}).props.decisionIntro,
+  /data\.europa academy|the data analyst path on LinkedIn Learning/);
+assert.deepEqual(generateSkillMetadata({params:{skillSlug:"accessibility"}}).robots,
+  {index:false,follow:true}, "Listing-only skill control must stay out of the index.");
 
 assert.match(
   String(generateSkillMetadata({ params: { skillSlug: "ai" } }).title),
