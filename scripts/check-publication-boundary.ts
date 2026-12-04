@@ -12,10 +12,10 @@ import { SITE_URL } from "../src/config/siteConfig";
 import { courses, isPublishedCourseId } from "../src/lib/catalog-adapter";
 import { buildCourseDetailIndexability, isCourseDetailIndexable } from "../src/lib/course-detail-seo";
 import { getMicrosoftLearnAttribution } from "../src/lib/microsoft-learn-attribution";
-import { getAcademyAttribution } from "../src/lib/data-europa-academy-attribution";
+import { canExposeAcademyOrigin, getAcademyAttribution } from "../src/lib/data-europa-academy-attribution";
 import {
   ACADEMY_CHANGES, ACADEMY_EXPORT, ACADEMY_LICENSE, ACADEMY_PLATFORM, ACADEMY_POLICY,
-  ACADEMY_PROVIDER, ACADEMY_RIGHTS, ACADEMY_SOURCE_ID, academyCourseUrl
+  ACADEMY_PROVIDER, ACADEMY_RIGHTS, ACADEMY_SOURCE_ID, academyCourseUrl, isOfficialAcademyUrl
 } from "../src/lib/data-europa-academy-source";
 import { buildSeoPageMetadata } from "../src/lib/metadata";
 import { getAllSeoPages } from "../src/lib/seo/seoPages";
@@ -298,6 +298,32 @@ for (const id of [academyCourse.id, "only-academy-source", "only-academy-policy"
   assert.equal(academyIndexability(id), false);
 }
 assert.equal(academyIndexability(curatedMicrosoftId), true);
+// Two independent Academy signals must survive wrong label and ordinary ID.
+const relabelledAcademy = {...academyCourse, id:"ordinary-relabelled", platform:"Coursera"};
+const markerOnlyCourse = {...relabelledAcademy, externalUrl:"https://www.coursera.org/learn/example"};
+const sourceOnly = [{ingestion: {sourceIdentity: {sourceId:ACADEMY_SOURCE_ID}}}];
+assert.equal(canExposeAcademyOrigin(markerOnlyCourse, sourceOnly), false);
+assert.equal(canExposeAcademyOrigin(relabelledAcademy, []), false);
+assert.equal(canExposeAcademyOrigin(markerOnlyCourse, [{machineDecision: {policyId:ACADEMY_POLICY.policyId}}]), false);
+assert.equal(canExposeAcademyOrigin(academyCourse, [academyMetadata]), true);
+assert.equal(canExposeAcademyOrigin(academyCourse, [academyMetadata, academyMetadata]), false);
+assert.equal(canExposeAcademyOrigin(markerOnlyCourse, []), true);
+for (const url of ["https://data.europa.eu.example.org/en/academy/introducing-data-visualisation",
+  "https://data.europa.eu@evil.example/en/academy/introducing-data-visualisation",
+  "https://data.europa.eu/en/copyright-notice", "https://data.europa.eu/en/academy-news/example"]) {
+  assert.equal(isOfficialAcademyUrl(url), false);
+  assert.equal(canExposeAcademyOrigin({...markerOnlyCourse,externalUrl:url}, []), true);
+}
+assert.equal(isOfficialAcademyUrl(relabelledAcademy.externalUrl), true);
+assert.equal(isOfficialAcademyUrl("https://data.europa.eu/en/academy"), true);
+const formerlyIndexable = buildCourseDetailIndexability(
+  [{courseId:markerOnlyCourse.id, ...sourceOnly[0]}],
+  [{id:"url-only-academy", platform:"Coursera",url:relabelledAcademy.externalUrl},
+    {id:"unrelated-eu", platform:"Coursera",url:"https://data.europa.eu/en/copyright-notice"}]
+);
+assert.equal(formerlyIndexable(markerOnlyCourse.id), false);
+assert.equal(formerlyIndexable("url-only-academy"), false);
+assert.equal(formerlyIndexable("unrelated-eu"), true);
 for (const item of courses.filter(({platform}) => platform === ACADEMY_PLATFORM)) {
   assert.equal(isCourseDetailIndexable(item.id), false);
   assert.ok(!decisionGradeManifest.approvedCourseIds.some((id) => id === item.id));

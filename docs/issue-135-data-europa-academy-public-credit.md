@@ -9,7 +9,10 @@ ingestion and presentation.
   matching the reviewed native identity, canonical course URL, title and
   level. The accepted export/rights evidence and publish-policy markers are
   required. Missing, mismatched or blocked credit keeps the course out of
-  Search, Course Detail, and Compare.
+  Search, Course Detail, and Compare. This also applies if a mislabeled row
+  has neither the provider label nor its normal ID: a known Academy source or
+  policy marker, or the exact official Academy URL namespace, is sufficient to
+  require full proof. Other EU sections and lookalike domains are not Academy.
 - The detail credits the European Union and Publications Office, links the
   exact course, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
   and [the European Union reuse notice](https://data.europa.eu/en/copyright-notice).

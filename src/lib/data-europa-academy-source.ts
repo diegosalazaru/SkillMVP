@@ -26,3 +26,29 @@ export const ACADEMY_CHANGES = "Selected and normalized first-party course listi
 export const ACADEMY_PROVIDER = "European Union";
 export const academyCourseUrl = (nativeId: keyof typeof ACADEMY_SCOPE) =>
   ACADEMY_BASE + "/en/academy/" + ACADEMY_SCOPE[nativeId][0];
+
+type AcademyOriginMetadata = {
+  sourceUrl?: string;
+  ingestion?: { sourceIdentity?: { sourceId: string } };
+  machineDecision?: { policyId: string };
+};
+
+export const isOfficialAcademyUrl = (value: string | undefined) => {
+  if (!value) return false;
+  try {
+    const url = new URL(value);
+    return url.origin === ACADEMY_BASE && !url.username && !url.password &&
+      (url.pathname === "/en/academy" || url.pathname.startsWith("/en/academy/"));
+  } catch {
+    return false;
+  }
+};
+
+export const hasAcademyOriginMetadata = (metadata: AcademyOriginMetadata) =>
+  metadata.ingestion?.sourceIdentity?.sourceId === ACADEMY_SOURCE_ID ||
+  metadata.machineDecision?.policyId === ACADEMY_POLICY.policyId ||
+  isOfficialAcademyUrl(metadata.sourceUrl);
+
+export const isAcademyCourseOrigin = (course: { id: string; platform: string; externalUrl: string }) =>
+  course.id.startsWith(ACADEMY_ID_PREFIX) || course.platform.trim().toLowerCase() === ACADEMY_PLATFORM ||
+  isOfficialAcademyUrl(course.externalUrl);

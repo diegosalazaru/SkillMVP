@@ -3,8 +3,8 @@ import sourceMetadata from "../../data/normalized/course-source-metadata.json";
 import { courses as fallbackCourses } from "@/data/courses";
 import { CourseSchema, type Course as NormalizedCourse } from "@/lib/schema/course";
 import { formatPricingOption } from "@/lib/decision-support";
-import { getAcademyAttribution } from "./data-europa-academy-attribution";
-import { ACADEMY_ID_PREFIX, ACADEMY_PLATFORM } from "./data-europa-academy-source";
+import { canExposeAcademyOrigin } from "./data-europa-academy-attribution";
+import { ACADEMY_PLATFORM } from "./data-europa-academy-source";
 import type { Course } from "@/types/course";
 
 const mapPlatform = (platform: string): Course["platform"] | null => {
@@ -66,6 +66,12 @@ type SourceMetadata = {
 const sourceMetadataByCourseId = new Map(
   (sourceMetadata as SourceMetadata[]).map((metadata) => [metadata.courseId, metadata])
 );
+const sourceRowsByCourseId = new Map<string, Array<(typeof sourceMetadata)[number]>>();
+for (const record of sourceMetadata) {
+  const prior = sourceRowsByCourseId.get(record.courseId);
+  if (prior) prior.push(record);
+  else sourceRowsByCourseId.set(record.courseId, [record]);
+}
 
 const formatDurationText = (
   durationHours: number | null,
@@ -120,13 +126,10 @@ const mapCourse = (course: NormalizedCourse): Course | null => {
     return null;
   }
 
-  if (platform === ACADEMY_PLATFORM || course.id.startsWith(ACADEMY_ID_PREFIX)) {
-    const matches = sourceMetadata.filter((record) => record.courseId === course.id);
-    // Do not surface the new provider at all when its required credit is absent.
-    if (matches.length !== 1 || !getAcademyAttribution({
-      id: course.id, platform, externalUrl: course.url, title: course.title, level: course.level
-    }, matches[0])) return null;
-  }
+  const matches = sourceRowsByCourseId.get(course.id) ?? [];
+  if (!canExposeAcademyOrigin({
+    id: course.id, platform, externalUrl: course.url, title: course.title, level: course.level
+  }, matches)) return null;
 
   return {
     id: course.id,

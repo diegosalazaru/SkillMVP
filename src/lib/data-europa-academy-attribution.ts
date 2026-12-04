@@ -3,7 +3,7 @@ import { z } from "zod";
 import {
   ACADEMY_CHANGES, ACADEMY_EXPORT, ACADEMY_ID_PREFIX, ACADEMY_LICENSE, ACADEMY_PLATFORM,
   ACADEMY_POLICY, ACADEMY_PROVIDER, ACADEMY_RIGHTS, ACADEMY_SCOPE, ACADEMY_SOURCE_ID,
-  academyCourseUrl
+  academyCourseUrl, hasAcademyOriginMetadata, isAcademyCourseOrigin
 } from "./data-europa-academy-source";
 import { AcceptedSourceMetadataSchema } from "./schema/candidate";
 
@@ -52,4 +52,12 @@ export const getAcademyAttribution = (
   const credit = Credit.safeParse(data.attribution);
   if (!credit.success || credit.data.sourceUrl !== canonical) return null;
   return { ...credit.data, creator: "European Union · Publications Office", noticesUrl: credit.data.rightsUrl };
+};
+
+type CourseCreditInput = Parameters<typeof getAcademyAttribution>[0];
+type AcademyMetadataInput = Parameters<typeof hasAcademyOriginMetadata>[0];
+
+export const canExposeAcademyOrigin = (course: CourseCreditInput, metadata: readonly AcademyMetadataInput[]) => {
+  const hasAcademyOrigin = isAcademyCourseOrigin(course) || metadata.some(hasAcademyOriginMetadata);
+  return !hasAcademyOrigin || (metadata.length === 1 && getAcademyAttribution(course, metadata[0]) !== null);
 };
