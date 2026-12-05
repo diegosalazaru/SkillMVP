@@ -62,6 +62,19 @@ export const getActionablePricingOptions = (course: Course) =>
     ? (course.pricingOptions ?? []).filter(isActionablePricingOption)
     : [];
 
+const hasVerifiedFreeTraining = (course: Course) =>
+  isFieldVerified(course, "price") &&
+  course.priceModel === "free" &&
+  course.priceAmount === 0 &&
+  course.priceInterval === null;
+
+const LISTED_FREE_TRAINING = "Free access to training materials";
+
+export const getListedFreeTrainingNote = (course: Course) =>
+  hasVerifiedFreeTraining(course) && getActionablePricingOptions(course).length === 0
+    ? `${LISTED_FREE_TRAINING}. Certificate, exam, and any paid extras are not verified here.`
+    : null;
+
 export const hasStartingAtPricing = (course: Course) =>
   getActionablePricingOptions(course).some(isQualifiedPricingOption);
 
@@ -70,10 +83,11 @@ export const isExactPricePending = (course: Course) =>
   (getActionablePricingOptions(course).length === 0 &&
     (!isFieldVerified(course, "price") ||
       course.priceModel === "unknown" ||
-      (course.priceModel !== "free" &&
-        (course.priceAmount == null ||
+      (course.priceModel === "free"
+        ? !hasVerifiedFreeTraining(course)
+        : course.priceAmount == null ||
           !course.currency ||
-          (course.priceModel === "subscription" && course.priceInterval == null)))));
+          (course.priceModel === "subscription" && course.priceInterval == null))));
 
 const formatUsd = (amount: number) =>
   new Intl.NumberFormat("en-US", {
@@ -210,7 +224,7 @@ export const getCourseSnapshot = (course: Course): CourseSnapshot => {
     pricing:
       pricingOptions.length > 0
         ? pricingOptions.map(formatPricingOption)
-        : ["Actionable source-backed pricing not verified"],
+        : [getListedFreeTrainingNote(course) ?? "Actionable source-backed pricing not verified"],
     workload: isDurationPending(course)
       ? "Workload not verified"
       : course.durationText,
@@ -385,6 +399,7 @@ export const getPendingDataImpact = (course: Course) => {
 export const getDecisionSummary = (left: Course, right: Course) => {
   const rows = buildComparisonRows(left, right);
   const priorityLabels = [
+    "Training access and pricing",
     "Verified pricing",
     "Workload",
     "Duration",
@@ -486,10 +501,19 @@ export const buildComparisonRows = (left: Course, right: Course): ComparisonRow[
   const pricingHasQualifiedAmount =
     leftPricingOptions.some(isQualifiedPricingOption) ||
     rightPricingOptions.some(isQualifiedPricingOption);
+  const pricedForDisplay = (course: Course) =>
+    getListedFreeTrainingNote(course)
+      ? LISTED_FREE_TRAINING
+      : course.priceModel === "free" && isExactPricePending(course)
+        ? "Price not verified"
+        : formatCoursePricing(course);
+  const hasListedFreeTraining = Boolean(
+    getListedFreeTrainingNote(left) || getListedFreeTrainingNote(right)
+  );
   const pricingRow: RawComparisonRow = {
-    label: "Verified pricing",
-    left: formatCoursePricing(left),
-    right: formatCoursePricing(right),
+    label: hasListedFreeTraining ? "Training access and pricing" : "Verified pricing",
+    left: pricedForDisplay(left),
+    right: pricedForDisplay(right),
     comparable:
       (leftPricingOptions.length > 0 &&
         rightPricingOptions.length > 0 &&
@@ -502,13 +526,17 @@ export const buildComparisonRows = (left: Course, right: Course): ComparisonRow[
           left.priceAmount === right.priceAmount &&
           left.currency === right.currency &&
           left.priceInterval === right.priceInterval,
-    sameInterpretation:
-      "Verified amount, cadence, payment model, and scope match for the displayed paths.",
-    differentInterpretation:
-      "The verified commitments differ in amount, cadence, payment model, scope, or available paths.",
+    sameInterpretation: hasListedFreeTraining
+      ? "Free training access is shown for both options; check any separate certificate or exam terms."
+      : "Verified amount, cadence, payment model, and scope match for the displayed paths.",
+    differentInterpretation: hasListedFreeTraining
+      ? "The verified access and payment information has a different scope. This is not a comparison of certificate or exam costs."
+      : "The verified commitments differ in amount, cadence, payment model, scope, or available paths.",
     uncertainInterpretation: pricingHasQualifiedAmount
       ? "A provider-published starting price is available, but exact-price sameness or difference is not verified."
-      : "Actionable source-backed pricing is unavailable for one or both options."
+      : hasListedFreeTraining
+        ? "Free training access is shown, but equivalent pricing paths are not verified for both options."
+        : "Actionable source-backed pricing is unavailable for one or both options."
   };
 
   const rows: RawComparisonRow[] = bothHaveDecisionDataV2
@@ -755,8 +783,13 @@ export const getPendingDataRisks = (items: Course[]) => {
     )
   ).sort();
   const risks = [
-    items.some((course) => getActionablePricingOptions(course).length === 0)
+    items.some((course) =>
+      getActionablePricingOptions(course).length === 0 && !getListedFreeTrainingNote(course)
+    )
       ? "Pricing: an actionable current amount or access path is not verified for one or both courses."
+      : null,
+    items.some((course) => getListedFreeTrainingNote(course))
+      ? "Free training access: check separate terms for any certificate, exam, or paid extra."
       : null,
     items.some(hasStartingAtPricing)
       ? "Exact price: a provider-published starting price is not a verified final checkout amount."
