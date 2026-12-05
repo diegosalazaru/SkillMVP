@@ -12,9 +12,66 @@ export type BlogPost = {
   commonMistakes: string[];
   internalLinks: { href: string; label: string }[];
   checklist: string[];
+  sources?: { href: string; label: string }[];
 };
 
+export const powerBiGuideSlug = "pl-300-microsoft-learn-vs-datacamp";
+
 export const blogPosts: BlogPost[] = [
+  {
+    slug: powerBiGuideSlug,
+    title: "PL-300 Prep: Microsoft Learn vs. DataCamp",
+    description:
+      "Preparing for Microsoft’s Power BI exam? Compare free Microsoft Learn training with DataCamp’s paid practice, then check the real cost with and without an exam voucher.",
+    intro:
+      "If your goal is to pass PL-300, start with Microsoft Learn. Pay for a structured track only if you need more guided practice or know what you will do with it. Both routes prepare you for the same separate Microsoft exam; completing a course is not the same as earning the certification.",
+    sections: [
+      {
+        heading: "Start free if you can organize your own practice",
+        points: [
+          "Use Microsoft’s study guide as a checklist: prepare data, model it, build and analyze reports, and manage and secure Power BI assets. Check the objectives for your exam date.",
+          "Try one project before you pay: import a public dataset, clean it in Power Query, build a model and a few DAX measures, then explain what your report shows. Note which steps you cannot complete without help.",
+          "Use Microsoft’s practice assessment to decide what to revisit. Microsoft points to a newer assessment that requires sign-in."
+        ]
+      },
+      {
+        heading: "Consider DataCamp if you need guided exercises",
+        points: [
+          "The Data Analyst in Power BI track offers structured hands-on practice. It is a paid route to preparing for PL-300, not an alternative exam or an included certification.",
+          "DataCamp says paying subscribers who complete the full track can qualify for a 50% exam voucher. Allow for delivery after finishing the track and check the voucher expiry before you set an exam date."
+        ]
+      },
+      {
+        heading: "Compare the total cost before subscribing",
+        points: [
+          "Microsoft Learn training has no course fee; the exam price depends on where you take it. Check the local exam fee separately.",
+          "DataCamp’s annual plan is billed upfront: its displayed monthly equivalent is not a monthly installment. If you choose an actual monthly plan, use the number of months you expect to need, and check currency and taxes at checkout.",
+          "If the local exam fee is E and your total DataCamp cost is C, the Microsoft Learn route costs E for the exam. With a valid 50% voucher the paid route costs C + 0.5 × E, against C + E without one. The voucher route costs less only if C is below half the exam fee, comparing in the same currency and including any conversion costs."
+        ]
+      }
+    ],
+    commonMistakes: [
+      "Treating a course completion badge as the Microsoft certification.",
+      "Comparing the advertised monthly equivalent of a yearly plan against a true monthly charge.",
+      "Counting the voucher before checking eligibility and delivery."
+    ],
+    internalLinks: [
+      { href: "/skills/data-analysis", label: "Browse free and paid Data Analysis courses" },
+      { href: "/blog/free-vs-paid-courses-what-really-changes", label: "When free training is enough" }
+    ],
+    sources: [
+      { href: "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300", label: "Microsoft’s official PL-300 study guide" },
+      { href: "https://learn.microsoft.com/en-us/credentials/certifications/exams/pl-300/", label: "Microsoft PL-300 exam and regional pricing" },
+      { href: "https://www.datacamp.com/tracks/data-analyst-in-power-bi", label: "DataCamp’s Power BI track" },
+      { href: "https://support.datacamp.com/en-us/articles/17598906-microsoft-s-pl-300-certification-through-datacamp", label: "DataCamp’s exam voucher rules" },
+      { href: "https://support.datacamp.com/en-us/articles/17598779-understanding-datacamp-s-billing-options-and-installment-payments", label: "DataCamp’s billing options" }
+    ],
+    checklist: [
+      "I know whether I need guided practice or an exam credential.",
+      "I checked the current exam objectives and practiced what I struggled with.",
+      "I checked the exam fee, total subscription cost and any voucher before assuming I will save."
+    ]
+  },
   {
     slug: "how-to-choose-between-two-courses",
     title: "How to choose between two courses",
@@ -185,7 +242,7 @@ export const blogPosts: BlogPost[] = [
     internalLinks: [
       { href: "/skills/cybersecurity", label: "Browse Cybersecurity options" },
       { href: "/skills/ai", label: "Browse AI courses" },
-      { href: "/compare", label: "Use comparison view" },
+      { href: "/skills/data-analysis", label: "Browse free and paid Data Analysis courses" },
       { href: "/", label: "Review all skill categories" }
     ],
     checklist: [

@@ -117,7 +117,7 @@
         "observedAt": "2026-08-18",
         "referenceMarket": null,
         "accessContext": "public_provider_page",
-        "conditions": "Normal monthly rate; the public plan page currently advertises a temporary 40% discount for the first 3 months through September 23, 2026; taxes and eligibility may vary"
+        "conditions": "Normal monthly rate; taxes and eligibility may vary"
       }
     ],
     "source": "coursera-curated"
@@ -522,7 +522,7 @@
         "observedAt": "2026-08-18",
         "referenceMarket": null,
         "accessContext": "public_provider_page",
-        "conditions": "Normal monthly rate; the public plan page currently advertises a temporary 40% discount for the first 3 months through September 23, 2026; direct certificate pricing is not stated publicly; taxes and eligibility may vary"
+        "conditions": "Normal monthly rate; direct certificate pricing is not stated publicly; taxes and eligibility may vary"
       }
     ],
     "source": "coursera-curated"
@@ -752,7 +752,7 @@
         "observedAt": "2026-08-18",
         "referenceMarket": null,
         "accessContext": "public_provider_page",
-        "conditions": "Normal monthly rate; the public plan page currently advertises a temporary 40% discount for the first 3 months through September 23, 2026; direct certificate pricing is not stated publicly; taxes and eligibility may vary"
+        "conditions": "Normal monthly rate; direct certificate pricing is not stated publicly; taxes and eligibility may vary"
       }
     ],
     "source": "coursera-curated"
@@ -850,7 +850,7 @@
         "observedAt": "2026-08-27",
         "referenceMarket": "United States",
         "accessContext": "public_provider_page",
-        "conditions": "Regular monthly rate; the public plan page currently advertises $35 USD/month for the first 3 months for eligible new subscribers through September 23, 2026, then automatic renewal at $59 USD/month; outside the United States local currency and pricing apply; taxes and eligibility may vary"
+        "conditions": "Regular monthly rate; outside the United States local currency and pricing apply; taxes and eligibility may vary"
       }
     ],
     "source": "coursera-curated"
@@ -989,7 +989,7 @@
         "observedAt": "2026-08-27",
         "referenceMarket": "United States",
         "accessContext": "public_provider_page",
-        "conditions": "Regular monthly rate; the public plan page currently advertises $35 USD/month for the first 3 months for eligible new subscribers through September 23, 2026, then automatic renewal at $59 USD/month; outside the United States local currency and pricing apply; exact direct Specialization pricing is not stated publicly; taxes and eligibility may vary"
+        "conditions": "Regular monthly rate; outside the United States local currency and pricing apply; exact direct Specialization pricing is not stated publicly; taxes and eligibility may vary"
       }
     ],
     "source": "coursera-curated"
@@ -1113,7 +1113,7 @@
         "observedAt": "2026-08-18",
         "referenceMarket": null,
         "accessContext": "public_provider_page",
-        "conditions": "Normal monthly rate; the public plan page currently advertises a temporary 40% discount for the first 3 months through September 23, 2026; taxes and eligibility may vary"
+        "conditions": "Normal monthly rate; taxes and eligibility may vary"
       }
     ],
     "source": "coursera-curated"
