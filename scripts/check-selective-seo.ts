@@ -205,10 +205,10 @@ const cloudPage = () => SkillPage({params:{skillSlug:"cloud-computing"}});
 const cloudGuide = cloudPage().props.editorialGuide;
 assert.equal(cloudGuide?.href, "/blog/az-400-vs-az-401");
 assert.equal(cloudGuide?.prompt, "Planning a Microsoft DevOps credential?");
-assert.ok(cloudPage().props.decisionReadyPairs.length > 0,
+assert.equal(cloudPage().props.decisionReadyPairs.length, expectedPairCounts.get("cloud-computing"),
   "The editorial link must not displace decision-grade Cloud Computing pairs.");
-const azureTraining = courses.filter((course) =>
-  course.skillSlug === "cloud-computing" && course.platform === "Microsoft Learn" &&
+const azureTraining = getCoursesForSkill("cloud-computing").filter((course) =>
+  course.platform === "Microsoft Learn" &&
   course.title.startsWith("AZ-104:"));
 assert.ok(azureTraining.length > 0);
 const previousVerification = azureTraining.map(({verifiedFields}) => verifiedFields);
