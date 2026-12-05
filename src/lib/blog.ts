@@ -19,6 +19,83 @@ export const powerBiGuideSlug = "pl-300-microsoft-learn-vs-datacamp";
 
 export const blogPosts: BlogPost[] = [
   {
+    "slug": "az-400-vs-az-401",
+    "title": "AZ-400 vs. AZ-401: Which DevOps exam should you prepare for?",
+    "description": "Microsoft is retiring AZ-400 on February 1, 2027. Compare prerequisites, what you can reuse from AZ-400 training, and when it makes sense to switch to AZ-401.",
+    "intro": "If you are starting from scratch and want a Microsoft DevOps credential, plan around AZ-401 rather than buying an AZ-400 course by default. If you are already close to taking AZ-400, first check whether you can finish both the exam and the certification requirements before February 1, 2027. If your goal is hands-on DevOps rather than the credential, use the objectives to pick what to practice without committing to either exam.",
+    "sections": [
+      {
+        "heading": "What is changing, and when?",
+        "points": [
+          "Microsoft lists February 1, 2027 as the retirement date for AZ-400, the DevOps Engineer Expert certification, and its renewal assessments. A credential you earn or renew before retirement stays active on your transcript until its own expiration date.",
+          "As of December 5, 2026, Microsoft’s AZ-401 exam page still lists it as a beta. Microsoft announced that December was the target for general availability, not a confirmed date you can plan around. Beta results are not immediate. Check the current exam page before booking, especially if you need a result by a deadline.",
+          "Microsoft’s AZ-401 launch announcement specifies passing AZ-401 plus either AZ-104 (Azure Administrator) or GH-300 (GitHub Copilot) for the new expert certification. The beta credential page prominently lists AZ-401, so read the announcement as well and confirm how your existing exams count before paying. Do not treat AZ-400 as a substitute for AZ-401."
+        ]
+      },
+      {
+        "heading": "What you can reuse from AZ-400 preparation",
+        "points": [
+          "Compare the official study guides rather than the course names. Both cover source control, build and release pipelines, security and compliance, and monitoring. Reuse labs where you can show that a pull request triggers checks, that a release needs approval, and that failures are visible.",
+          "AZ-401 adds explicit AI-assisted workflows using Azure DevOps and GitHub. Start in a practice repository: let an AI assistant suggest a workflow edit, inspect the diff yourself, and check that approvals and permissions still behave as intended. A course that only shows how to generate code does not cover that decision."
+        ]
+      },
+      {
+        "heading": "What to do before spending",
+        "points": [
+          "Already booked AZ-400? Check your prerequisite credential, exam appointment, and buffer before retirement. If you cannot complete the requirements in time, reuse your labs and map the gaps to the AZ-401 study guide.",
+          "Starting AZ-401 from scratch? Compare the content of AZ-104 and GH-300 against your day-to-day work. Administration practice is useful if you work with Azure resources; Copilot practice is useful if you need to build fluency with AI-assisted coding. If you already passed one, verify whether it counts before booking it again.",
+          "Before buying a prep course, ask which exam and study-guide revision it maps to, whether labs need paid Azure resources or a Copilot plan, and whether an exam voucher is included. Check each local exam fee separately. Course completion alone does not award the Microsoft credential."
+        ]
+      }
+    ],
+    "commonMistakes": [
+      "Buying an AZ-400 course simply because it says “DevOps Expert.”",
+      "Planning around an unconfirmed AZ-401 release date or same-day beta result.",
+      "Assuming you need to pay for both prerequisite exams."
+    ],
+    "internalLinks": [
+      {
+        "href": "/skills/cloud-computing",
+        "label": "Compare cloud courses for Azure fundamentals and practice"
+      },
+      {
+        "href": "/blog/what-to-compare-before-paying-for-a-course",
+        "label": "Check a prep course’s real cost before you pay"
+      }
+    ],
+    "sources": [
+      {
+        "href": "https://learn.microsoft.com/en-us/credentials/certifications/devops-engineer/",
+        "label": "AZ-400 certification and renewal retirement"
+      },
+      {
+        "href": "https://learn.microsoft.com/en-us/credentials/support/credential-retirement",
+        "label": "Microsoft policy on active and retired credentials"
+      },
+      {
+        "href": "https://learn.microsoft.com/en-us/credentials/certifications/exams/az-401/",
+        "label": "AZ-401 exam status and regional pricing"
+      },
+      {
+        "href": "https://techcommunity.microsoft.com/blog/skills-hub-blog/new-microsoft-certified-agentic-devops-engineer-expert/4528356",
+        "label": "Microsoft’s AZ-401 launch announcement and prerequisite exams"
+      },
+      {
+        "href": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-400",
+        "label": "Official AZ-400 study guide"
+      },
+      {
+        "href": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-401",
+        "label": "Official AZ-401 study guide"
+      }
+    ],
+    "checklist": [
+      "I know whether I need a credential by a deadline or just the practical skills.",
+      "I checked exam status, prerequisite credit, and region-specific fees.",
+      "I chose a lab that fills a named gap before paying for prep."
+    ]
+  },
+  {
     slug: powerBiGuideSlug,
     title: "PL-300 Prep: Microsoft Learn vs. DataCamp",
     description:
@@ -182,6 +259,7 @@ export const blogPosts: BlogPost[] = [
     internalLinks: [
       { href: `/blog/${powerBiGuideSlug}`, label: "Compare Power BI prep before paying" },
       { href: "/skills/ai", label: "Explore AI learning paths" },
+      { href: "/blog/az-400-vs-az-401", label: "Check which Microsoft DevOps exam to prepare for" },
       { href: "/skills/cloud-computing", label: "Explore Cloud Computing courses" },
       { href: "/", label: "Start from the catalog" }
     ],
