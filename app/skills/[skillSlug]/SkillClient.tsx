@@ -38,6 +38,7 @@ type SkillClientProps = {
   skillSlug: string;
   decisionReadyPairs: DecisionReadyPair[];
   decisionIntro?: string;
+  editorialGuide?: { href: string; label: string };
 };
 
 export default function SkillClient({ skillSlug: rawSkillSlug, ...props }: SkillClientProps) {
@@ -49,7 +50,8 @@ export default function SkillClient({ skillSlug: rawSkillSlug, ...props }: Skill
 function SkillContent({
   skillSlug,
   decisionReadyPairs,
-  decisionIntro
+  decisionIntro,
+  editorialGuide
 }: SkillClientProps) {
   const { selectedIds, clear } = useCompareSelection();
   const [filters, setFilters] = useState(defaultSkillFilters);
@@ -140,6 +142,13 @@ function SkillContent({
           pairs={decisionReadyPairs}
           skillTitle={skillTitle}
         />
+      ) : null}
+
+      {editorialGuide ? (
+        <p className="text-sm text-slate-700">
+          Preparing for the Power BI exam?{" "}
+          <Link href={editorialGuide.href} className="font-medium text-blue-700 underline">{editorialGuide.label}</Link>
+        </p>
       ) : null}
 
       <Filters
