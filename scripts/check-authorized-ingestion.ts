@@ -16,6 +16,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 
 import {
   applyMachinePublicationPolicy,
@@ -47,7 +48,8 @@ import {
   MICROSOFT_REVISION,
   parseMicrosoftLearningPath,
   microsoftBatchPaths,
-  microsoftExpectedUid
+  microsoftExpectedUid,
+  readMicrosoftBatch
 } from "./lib/microsoft-learn-source";
 
 import {
@@ -139,12 +141,14 @@ const readJson = <T>(path: string): T =>
 const runCli = (
   cwd: string,
   args: string[],
-  extraEnvironment: Record<string, string> = {}
+  extraEnvironment: Record<string, string> = {},
+  preload?: string
 ) =>
   spawnSync(
     process.execPath,
     [
       "--import", resolve("node_modules/tsx/dist/loader.mjs"),
+      ...(preload ? ["--import", pathToFileURL(preload).href] : []),
       resolve("scripts/run-authorized-ingestion.ts"),
       ...args
     ],
@@ -265,9 +269,15 @@ const testMicrosoftSource = async () => {
 const testMicrosoftBatchSelection = async () => {
   const canary = microsoftBatchPaths("canary");
   const second = microsoftBatchPaths("batch-2");
+  const third = microsoftBatchPaths("batch-3");
+  assert.equal(readMicrosoftBatch(), "canary");
+  assert.equal(readMicrosoftBatch("batch-3"), "batch-3");
+  assert.throws(() => readMicrosoftBatch("batch-4"), /Unknown Microsoft batch/);
   assert.equal(canary.length, 22);
   assert.equal(second.length, 20);
-  assert.equal(new Set([...canary, ...second]).size, 42);
+  assert.equal(third.length, 20);
+  assert.equal(new Set([...canary, ...second, ...third]).size, 62);
+  assert.equal(new Set([...second, ...third].map(microsoftExpectedUid)).size, 40);
   let requests = 0;
   const observed = await fetchMicrosoftLearnPaths({
     limit: 50, batch: "batch-2",
@@ -290,26 +300,71 @@ const testMicrosoftBatchSelection = async () => {
 
   const at = "2026-12-03T10:00:00Z";
   const asOf = "2026-12-03";
-  const input = buildMicrosoftLearnCandidateInput([...canary, ...second].map((slug) => ({
-    slug, directAvailable: true, sourceRecordDigest: "a".repeat(64),
-    parsed: { uid: microsoftExpectedUid(slug) ?? "learn.fixture." + slug, title: "Fixture: " + slug, level: "beginner" }
-  })), { asOf, receivedAt: at, batchId: "fixture-batches" });
-  const reviewed = applyMachinePublicationPolicy(ingestCandidateInput(input), {
-    asOf, decidedAt: at, policy: MICROSOFT_POLICY
-  });
-  const catalog = input.candidates.map((c) => c.course);
-  const metadata = reviewed.candidates.map((c) => ({
-    ...c.sourceMetadata, fieldEvidence: c.fieldEvidence, machineDecision: c.machineDecision,
-    ingestion: {
-      batchId: reviewed.batchId, platform: c.platform, provider: c.provider,
-      sourceIdentity: c.sourceIdentity, discoveredAt: c.discoveredAt,
-      observedAt: c.observedAt, availability: c.availability
-    }
-  }));
+  const makeFixture = (paths: typeof canary, batchId: string) => {
+    const input = buildMicrosoftLearnCandidateInput(paths.map((slug) => ({
+      slug, directAvailable: true, sourceRecordDigest: "a".repeat(64),
+      parsed: { uid: microsoftExpectedUid(slug) ?? "learn.fixture." + slug, title: "Fixture: " + slug, level: "beginner" }
+    })), { asOf, receivedAt: at, batchId });
+    const reviewed = applyMachinePublicationPolicy(ingestCandidateInput(input), {
+      asOf, decidedAt: at, policy: MICROSOFT_POLICY
+    });
+    return { catalog: input.candidates.map((c) => c.course), metadata: reviewed.candidates.map((c) => ({
+      ...c.sourceMetadata, fieldEvidence: c.fieldEvidence, machineDecision: c.machineDecision,
+      ingestion: {
+        batchId: reviewed.batchId, platform: c.platform, provider: c.provider,
+        sourceIdentity: c.sourceIdentity, discoveredAt: c.discoveredAt,
+        observedAt: c.observedAt, availability: c.availability
+      }
+    })) };
+  };
+  const existing = makeFixture([...canary, ...second], "fixture-existing-batches");
+  const newest = makeFixture(third, "fixture-batch-3");
+  const catalog = [...existing.catalog, ...newest.catalog];
+  const metadata = [...existing.metadata, ...newest.metadata];
   const firstSet = selectAcceptedMicrosoftRecords(catalog, metadata);
   const secondSet = selectAcceptedMicrosoftRecords(catalog, metadata, "batch-2");
+  const thirdSet = selectAcceptedMicrosoftRecords(catalog, metadata, "batch-3");
   assert.deepEqual(firstSet.map((r) => r.slug).sort(), [...canary].sort());
   assert.deepEqual(secondSet.map((r) => r.slug).sort(), [...second].sort());
+  assert.deepEqual(thirdSet.map((r) => r.slug).sort(), [...third].sort());
+  const thirdObservations = await fetchMicrosoftLearnPaths({
+    limit: 20, batch: "batch-3",
+    fetchImpl: (async (input, config) => {
+      assert.equal(config?.redirect, "manual");
+      const slug = third.find((s) => String(input).includes("/" + s + "/"))!;
+      assert.ok(slug);
+      if (config?.method === "HEAD") return new Response(null, {status: 200});
+      const uid = microsoftExpectedUid(slug)!;
+      return new Response("### YamlMime:LearningPath\nuid: " + uid + "\ntitle: Fixture\nlevels:\n- beginner");
+    }) as typeof fetch
+  });
+  assert.equal(thirdObservations.response.count, 20);
+  assert.equal(thirdObservations.attempts, 40);
+  assert.deepEqual(thirdObservations.response.results.map((r) => r.slug), third);
+  await assert.rejects(() => fetchMicrosoftLearnPaths({
+    limit: 20, batch: "batch-3", acceptedSlugs: third.slice(1), fetchImpl: disallowFetch
+  }), /Invalid bounded/);
+  await assert.rejects(() => fetchMicrosoftLearnPaths({
+    limit: 20, batch: "batch-3", acceptedSlugs: [second[0], ...third.slice(1)], fetchImpl: disallowFetch
+  }), /Invalid bounded/);
+  await assert.rejects(() => fetchMicrosoftLearnPaths({
+    limit: 20, batch: "batch-3", acceptedSlugs: [third[1], ...third.slice(1)], fetchImpl: disallowFetch
+  }), /Invalid bounded/);
+  const thirdMember = thirdSet[0];
+  const thirdBlockedMetadata = metadata.map((row) => row.courseId === thirdMember.courseId
+    ? {...row, publicationStatus: "source_blocked"} : row);
+  await assert.rejects(() => refreshAcceptedMicrosoftRecords({
+    rawCatalog: catalog, rawMetadata: thirdBlockedMetadata, batch: "batch-3", fetchImpl: disallowFetch
+  }), /requires the exact published snapshot/);
+  assert.deepEqual(selectAcceptedMicrosoftRecords(catalog, thirdBlockedMetadata, "batch-2"), secondSet);
+  const priorSecond = classifyMicrosoftRefresh({
+    accepted: secondSet, observations: [], revision: MICROSOFT_REVISION,
+    now: new Date("2026-12-03T10:00:00Z")
+  });
+  assert.throws(() => classifyMicrosoftRefresh({
+    accepted: thirdSet, observations: [], revision: MICROSOFT_REVISION,
+    now: new Date("2026-12-04T10:00:00Z"), previous: priorSecond
+  }), /different accepted set/);
   const member = secondSet[0];
   const missingCatalog = catalog.filter((c) => c.id !== member.courseId);
   const missingMetadata = metadata.filter((m) => m.courseId !== member.courseId);
@@ -427,6 +482,50 @@ const testMicrosoftAcceptedRefresh = async () => {
   assert.equal(asked, 2);
 };
 
+const testMicrosoftExactBatchCliPause = (root: string) => {
+  prepareCliFixture(root);
+  const before = protectedBytes(root);
+  const batch = microsoftBatchPaths("batch-3");
+  const bySlug = Object.fromEntries(batch.map((slug) => [slug, microsoftExpectedUid(slug)]));
+  const preload = join(root, "mock-microsoft-partial.mjs");
+  writeFileSync(preload, [
+    "const uids = " + JSON.stringify(bySlug) + ";",
+    "const unavailable = " + JSON.stringify(batch[0]) + ";",
+    "const source = " + JSON.stringify("https://raw.githubusercontent.com/MicrosoftDocs/learn/" + MICROSOFT_REVISION + "/learn-pr/paths/") + ";",
+    "const canonical = 'https://learn.microsoft.com/en-us/training/paths/';",
+    "globalThis.fetch = async (input, init) => {",
+    "  const url = String(input);",
+    "  for (const [slug, uid] of Object.entries(uids)) {",
+    "    if (init?.method === 'HEAD' && init.redirect === 'manual' && url === canonical + slug + '/') {",
+    "      return new Response(null, {status: slug === unavailable ? 404 : 200});",
+    "    }",
+    "    if (init?.method === 'GET' && init.redirect === 'manual' && url === source + slug + '/index.yml') {",
+    "      return new Response('### YamlMime:LearningPath\\nuid: ' + uid + '\\ntitle: Test ' + slug + '\\nlevels:\\n- beginner');",
+    "    }",
+    "  }",
+    "  console.error('Unexpected Microsoft fixture request: ' + url);",
+    "  process.exit(91);",
+    "};"
+  ].join("\n"));
+  const run = runCli(root, [
+    "--source", "microsoft-learn-github", "--microsoft-batch", "batch-3", "--live", "--limit", "20"
+  ], { SKILLMVP_MS_LEARN_GITHUB_PILOT_AUTHORIZED: "1" }, preload);
+  assert.equal(run.status, 0, run.stderr);
+  const report = JSON.parse(run.stdout);
+  assert.equal(report.sourcePaused, true);
+  assert.equal(report.reason, "below_microsoft_pilot_minimum");
+  assert.equal(report.discovered, 20);
+  assert.equal(report.observedTotal, 19);
+  assert.equal(report.published, 0);
+  assert.equal(report.productionTargetsChanged, false);
+  const isolated = join(root, "data", "staging", "issue-135-microsoft-learn-batch-3");
+  assert.equal(readJson<{promoted: number}>(join(isolated, "runs", report.runId, "promotion-receipt.json")).promoted, 0);
+  assert.equal(existsSync(join(isolated, "source-state.json")), false);
+  assert.deepEqual(readFileSync(join(isolated, "accepted", "courses.json")), before.catalog);
+  assert.deepEqual(readFileSync(join(isolated, "accepted", "course-source-metadata.json")), before.metadata);
+  assertProtectedBytesEqual(before, protectedBytes(root));
+};
+
 const main = async () => {
   testAcademySource();
   await testMicrosoftAcceptedRefresh();
@@ -434,6 +533,7 @@ const main = async () => {
   await testMicrosoftSource();
   const taskTemp = mkdtempSync(join(tmpdir(), "skillmvp-authorized-ingestion-"));
   try {
+    testMicrosoftExactBatchCliPause(join(taskTemp, "microsoft-exact-batch"));
     const atomicRoot = join(taskTemp, "atomic-boundary");
     const protectedDirectory = join(atomicRoot, "protected");
     const protectedPath = join(protectedDirectory, "evidence.json");

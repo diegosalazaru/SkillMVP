@@ -66,23 +66,59 @@ const BATCH_2_PATHS = {
   "work-with-data-warehouses-using-microsoft-fabric": { skill: "data-analysis", uid: "learn-wwl.work-with-data-warehouses-using-microsoft-fabric" },
   "build-web-pages-html-css-for-beginners": { skill: "frontend", uid: "learn.wwl.build-web-pages-html-css-for-beginners" }
 } as const;
-export type MicrosoftPathSlug = keyof typeof CANARY_PATHS | keyof typeof BATCH_2_PATHS;
+const BATCH_3_PATHS = {
+  "az-104-administrator-prerequisites": { skill: "cloud-computing", uid: "learn.az104-admin-prerequisites" },
+  "az-104-manage-compute-resources": { skill: "cloud-computing", uid: "learn.az-104-manage-compute-resources" },
+  "az-104-manage-identities-governance": { skill: "cloud-computing", uid: "learn.az-104-manage-identities-governance" },
+  "az-104-manage-storage": { skill: "cloud-computing", uid: "learn.az-104-manage-storage" },
+  "az-104-manage-virtual-networks": { skill: "cloud-computing", uid: "learn.az-104-manage-virtual-networks" },
+  "az-104-monitor-backup-resources": { skill: "cloud-computing", uid: "learn.az-104-monitor-backup-resources" },
+  "deploy-manage-containers-azure-kubernetes-service": { skill: "cloud-computing", uid: "learn.wwl.deploy-manage-containers-azure-kubernetes-service" },
+  "design-business-continuity-solutions": { skill: "cloud-computing", uid: "learn.wwl.design-business-continuity-solutions" },
+  "design-data-storage-solutions": { skill: "cloud-computing", uid: "learn.wwl.design-data-storage-solutions" },
+  "design-identity-governance-monitor-solutions": { skill: "cloud-computing", uid: "learn.wwl.design-identity-governance-monitor-solutions" },
+  "design-infranstructure-solutions": { skill: "cloud-computing", uid: "learn.wwl.design-infranstructure-solutions" },
+  "sc-200-configure-azure-sentinel-environment": { skill: "cybersecurity", uid: "learn.wwl.sc-200-configure-your-azure-sentinel-environment" },
+  "sc-200-connect-logs-to-azure-sentinel": { skill: "cybersecurity", uid: "learn.wwl.sc-200-connect-logs-to-azure-sentinel" },
+  "sc-200-create-detections-perform-investigations-azure-sentinel": { skill: "cybersecurity", uid: "learn.wwl.sc-200-create-detections-perform-investigations-azure-sentinel" },
+  "sc-200-mitigate-threats-using-microsoft-365-defender": { skill: "cybersecurity", uid: "learn.wwl.sc-200-mitigate-threats-using-microsoft-365-defender" },
+  "sc-200-mitigate-threats-using-microsoft-purview": { skill: "cybersecurity", uid: "learn.wwl.sc-200-mitigate-threats-using-microsoft-purview" },
+  "sc-200-perform-threat-hunting-azure-sentinel": { skill: "cybersecurity", uid: "learn.wwl.sc-200-perform-threat-hunting-azure-sentinel" },
+  "sc-200-utilize-kql-for-azure-sentinel": { skill: "cybersecurity", uid: "learn.wwl.sc-200-utilize-kql-for-azure-sentinel" },
+  "get-started-querying-with-transact-sql": { skill: "data-analysis", uid: "learn.wwl.get-started-querying-with-transact-sql" },
+  "create-machine-learn-models": { skill: "machine-learning", uid: "learn.wwl.create-machine-learn-models" }
+} as const;
+const EXACT_BATCH_PATHS = {
+  "batch-2": BATCH_2_PATHS,
+  "batch-3": BATCH_3_PATHS
+} as const;
+export type MicrosoftBatch = "canary" | keyof typeof EXACT_BATCH_PATHS;
+export type MicrosoftPathSlug = keyof typeof CANARY_PATHS | keyof typeof BATCH_2_PATHS | keyof typeof BATCH_3_PATHS;
 type Slug = MicrosoftPathSlug;
-export type MicrosoftBatch = "canary" | "batch-2";
 export const readMicrosoftBatch = (value: string = "canary"): MicrosoftBatch => {
-  if (value !== "canary" && value !== "batch-2") throw new Error("Unknown Microsoft batch.");
+  if (value !== "canary" && value !== "batch-2" && value !== "batch-3") {
+    throw new Error("Unknown Microsoft batch.");
+  }
   return value;
 };
 export const isMicrosoftPathSlug = (slug: string): slug is Slug =>
-  Object.hasOwn(CANARY_PATHS, slug) || Object.hasOwn(BATCH_2_PATHS, slug);
-export const microsoftBatchForSlug = (slug: Slug): MicrosoftBatch =>
-  Object.hasOwn(CANARY_PATHS, slug) ? "canary" : "batch-2";
-export const microsoftExpectedUid = (slug: Slug) =>
-  (BATCH_2_PATHS as Partial<Record<Slug, { uid: string }>>)[slug]?.uid;
+  Object.hasOwn(CANARY_PATHS, slug) || Object.hasOwn(BATCH_2_PATHS, slug) || Object.hasOwn(BATCH_3_PATHS, slug);
+export const microsoftBatchForSlug = (slug: Slug): MicrosoftBatch => {
+  if (Object.hasOwn(CANARY_PATHS, slug)) return "canary";
+  if (Object.hasOwn(BATCH_2_PATHS, slug)) return "batch-2";
+  if (Object.hasOwn(BATCH_3_PATHS, slug)) return "batch-3";
+  throw new Error("Unknown Microsoft learning path.");
+};
+type ExactPath = { uid: string; skill: string };
+const exactPathForSlug = (slug: Slug) => {
+  const batch = microsoftBatchForSlug(slug);
+  return batch === "canary" ? undefined : (EXACT_BATCH_PATHS[batch] as Partial<Record<Slug, ExactPath>>)[slug]!;
+};
+export const microsoftExpectedUid = (slug: Slug) => exactPathForSlug(slug)?.uid;
 const skillForSlug = (slug: Slug) =>
-  CANARY_PATHS[slug as keyof typeof CANARY_PATHS] ?? BATCH_2_PATHS[slug as keyof typeof BATCH_2_PATHS].skill;
+  (CANARY_PATHS as Partial<Record<Slug, string>>)[slug] ?? exactPathForSlug(slug)!.skill;
 export const microsoftBatchPaths = (batch: MicrosoftBatch) =>
-  Object.keys(batch === "canary" ? CANARY_PATHS : BATCH_2_PATHS) as Slug[];
+  Object.keys(batch === "canary" ? CANARY_PATHS : EXACT_BATCH_PATHS[batch]) as Slug[];
 type Level = "beginner" | "intermediate" | "advanced";
 // Per invocation ceiling, not the combined mapper size.
 export const MICROSOFT_AVAILABLE_PILOT_PATHS = Object.keys(CANARY_PATHS).length;
@@ -204,7 +240,9 @@ export const fetchMicrosoftLearnPaths = async ({
   const slugs = acceptedSlugs
     ? [...acceptedSlugs]
     : batch === "canary" ? microsoftBatchPaths(batch).slice(0, limit) : microsoftBatchPaths(batch);
+  // For a named exact cohort, cardinality + membership + uniqueness imply the exact set.
   if (!slugs.length || slugs.length > limit || slugs.length > MICROSOFT_AVAILABLE_PILOT_PATHS ||
+      (batch !== "canary" && slugs.length !== microsoftBatchPaths(batch).length) ||
       new Set(slugs).size !== slugs.length || slugs.some((slug) => !isMicrosoftPathSlug(slug) || microsoftBatchForSlug(slug) !== batch)) {
     throw new Error("Invalid bounded Microsoft source paths.");
   }
