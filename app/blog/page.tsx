@@ -22,7 +22,7 @@ export default function BlogPage() {
           <article key={post.slug} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
             <h2 className="text-xl font-semibold text-slate-900">{post.title}</h2>
             <p className="mt-2 text-slate-600">{post.description}</p>
-            <Link href={`/blog/${post.slug}`} className="mt-4 inline-flex min-h-10 items-center rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-blue-700 hover:border-slate-300">Read article</Link>
+            <Link href={`/blog/${post.slug}`} className="mt-4 inline-flex min-h-10 items-center rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-blue-700 hover:border-slate-300">Read: {post.title}</Link>
           </article>
         ))}
       </div>
