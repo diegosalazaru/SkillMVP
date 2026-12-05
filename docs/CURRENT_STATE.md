@@ -1,6 +1,6 @@
 # Current State
 
-Verified snapshot as of 2026-12-04, after the Academy catalog release, its read-only refresh, and the Data Analysis hub copy update. Issue #135 remains open.
+Verified snapshot as of 2026-12-06 (Europe/Madrid), after Microsoft Learn batch 3 and the AZ-400/AZ-401 editorial releases. Issue #135 remains open.
 
 ## Product State
 
@@ -12,11 +12,15 @@ Recent product review exposed an important distinction: source-trusted catalog d
 
 ## Latest Completed Initiatives
 
-### Two-source listing-only expansion — Issue #135 / PRs #151, #153, #156 and #157
+### Two-source listing-only expansion — Issue #135 / PRs #151, #153, #156, #157, #169 and #170
 
-- As of 2026-12-04, the live catalog has 67 visible courses out of 69 audited records. The approved fixed snapshots added 22 Microsoft Learn paths in [PR #151](https://github.com/diegosalazaru/SkillMVP/pull/151), 20 more in [PR #153](https://github.com/diegosalazaru/SkillMVP/pull/153), and four data.europa academy courses in [PR #156](https://github.com/diegosalazaru/SkillMVP/pull/156). See the [Microsoft canary](issue-135-microsoft-learn-listing-canary.md), [Microsoft batch 2](issue-135-microsoft-learn-listing-batch-2.md) and [Academy snapshot](issue-135-data-europa-academy-listing-snapshot.md) evidence and rollback instructions.
-- These attributed first-party listings support ordinary factual Compare, including mixed-provider selections such as the tested Academy/Coursera pair. The separately approved 15 decision-grade courses across ten pairs are unchanged. Listing-only details and skills without index-eligible courses are `noindex, follow`; the mixed Data Analysis hub remains indexable. The sitemap still contains the same 30 URLs, with no change to the 20 gated generated templates.
-- The [Microsoft accepted-ID check](issue-135-microsoft-learn-github-pilot.md) covers separate 22- and 20-record batches. The [Academy read-only reporter](issue-135-data-europa-academy-refresh.md) covers just the four accepted IDs. A single post-merge Academy check on 2026-12-04 at 04:01–04:02 UTC found all four unchanged and ready for operator review, with no writes or inferred withdrawals. These checks do not promote, remove or withdraw listings. There is no unattended production writer, schedule or automatic withdrawal; absence or transient errors alone prove none.
+- The live catalog has 87 visible courses out of 89 audited records. The reviewed fixed releases added 22 Microsoft Learn paths in [PR #151](https://github.com/diegosalazaru/SkillMVP/pull/151), 20 more in [PR #153](https://github.com/diegosalazaru/SkillMVP/pull/153), four data.europa academy courses in [PR #156](https://github.com/diegosalazaru/SkillMVP/pull/156), and a third 20-path Microsoft Learn batch in [PR #170](https://github.com/diegosalazaru/SkillMVP/pull/170). See the [Microsoft canary](issue-135-microsoft-learn-listing-canary.md), [batch 2](issue-135-microsoft-learn-listing-batch-2.md), [batch 3](issue-135-microsoft-learn-listing-batch-3.md) and [Academy snapshot](issue-135-data-europa-academy-listing-snapshot.md) evidence and rollback instructions.
+- These attributed first-party listings support ordinary factual Compare, including tested Academy/Coursera and Microsoft Learn/Coursera selections. The separately approved 15 decision-grade courses across ten pairs are unchanged. Listing-only details and skills without index-eligible courses remain `noindex, follow`; the mixed Data Analysis hub remains indexable. Batch 3 did not change the sitemap or the 20 gated generated templates.
+- The [Microsoft accepted-ID check](issue-135-microsoft-learn-github-pilot.md) covers the earlier 22- and 20-record batches. [PR #169](https://github.com/diegosalazaru/SkillMVP/pull/169) added the third cohort's isolated staging and accepted-ID refresh; its isolated read-only check verified all 20 unchanged before the separate listing release. The [Academy read-only reporter](issue-135-data-europa-academy-refresh.md) covers just four accepted IDs; its 2026-12-04 check found all four unchanged with no writes or inferred withdrawals. These read-only checks do not promote, remove or withdraw listings. There is no unattended production writer, schedule or automatic withdrawal; absence or transient errors alone prove none.
+
+### Editorial discovery — PRs #165, #166, #168, #171 and #172
+
+- The [Power BI prep guide](https://skillcompare.com/blog/pl-300-microsoft-learn-vs-datacamp) and the [AZ-400 to AZ-401 transition guide](https://skillcompare.com/blog/az-400-vs-az-401) are live. Existing guides link to relevant catalog decisions; Cloud Computing links to the AZ guide after its three approved comparisons. The sitemap contains 36 URLs, including the blog index and five editorial guides. The generated templates and listing-only details remain gated; this release does not establish a traffic lift or add tracking.
 
 ### Existing Data Analysis hub copy — PR #158
 
@@ -215,7 +219,7 @@ Earlier completed initiatives, including Phase 1 Source Verification Batches A/B
 
 ## Catalog and Trust State
 
-- On 2026-12-04, the normalized catalog contained 69 audited records and 67 visible listings (21 originally curated, 42 Microsoft Learn source-ready paths, and four Academy source-ready courses).
+- The normalized catalog contains 89 audited records and 87 visible listings (21 originally curated, 62 Microsoft Learn source-ready paths, and four Academy source-ready courses).
 - 2 courses remain `pending` and explicitly `source_blocked` rather than being surfaced as available offerings.
 - Source URL mismatches: 0 after the completed verification batches.
 - Pricing remains unknown or unverified for the 8 original non-migrated records; the added Microsoft Learn paths show genuinely free training, distinct from certification exams and Azure resource costs. The added Academy listings offer free public course materials; their individual credentials are unverified. The 15 approved decision-grade records have actionable source-backed exact, qualified starting-at, or genuinely free USD pricing paths. Most ratings and review counts remain unknown by design.
