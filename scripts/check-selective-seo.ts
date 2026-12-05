@@ -342,6 +342,12 @@ for (const query of ["Power BI", "Microsoft Power BI", "PL-300", "análisis de d
 }
 assert.match(headingSources.skill, /onClick=\{resetFilters\}[\s\S]*?Clear filters/);
 
+const compareBarSource = readFileSync(resolve("src/components/CompareBar.tsx"), "utf8");
+assert.match(compareBarSource, /role="status" className="sr-only"[^]*?\{showTray \? \(/,
+  "Comparison status must stay mounted when the visible tray is empty.");
+assert.match(compareBarSource, /getElementById\("compare-navigation-link"\)\)\?\.focus\(\);\s*toggle\(id\);/,
+  "Removing a course should move focus before its button disappears.");
+
 const sitemapEntries = sitemap();
 const sitemapUrls = sitemapEntries.map((entry) => entry.url).sort();
 const indexableCourses = courses.filter((course) => isCourseDetailIndexable(course.id));
