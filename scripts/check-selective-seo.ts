@@ -13,6 +13,8 @@ import sitemap from "../app/sitemap";
 import SkillPage, {
   generateMetadata as generateSkillMetadata
 } from "../app/skills/[skillSlug]/page";
+import { getCompareSelectionHref } from "../src/components/CompareBar";
+import { resolveSkillSlug } from "../src/lib/skill-routing";
 import { AdPlaceholder } from "../src/components/AdPlaceholder";
 import { SITE_URL } from "../src/config/siteConfig";
 import { courses } from "../src/lib/catalog-adapter";
@@ -335,6 +337,21 @@ const skillRoute = (slug: string) => SkillClient({skillSlug:slug,decisionReadyPa
 assert.equal(skillRoute("data-analysis").key, skillRoute("data-analytics").key);
 assert.notEqual(skillRoute("data-analysis").key, skillRoute("python").key,
   "Different skills must not reuse the filter state; Compare belongs to the outer provider.");
+
+assert.equal(getCompareSelectionHref(["google-data-analytics-google", "data-analytics-microsoft-learn"]),
+  "/compare?ids=google-data-analytics-google,data-analytics-microsoft-learn");
+assert.equal(getCompareSelectionHref(["google-data-analytics-google"]), "/compare");
+assert.equal(getCompareSelectionHref(["same", "same"]), "/compare");
+for (const query of ["Power BI", "Microsoft Power BI", "PL-300", "análisis de datos"]) {
+  assert.equal(resolveSkillSlug(query), "data-analysis", `${query} should route to the existing catalog.`);
+}
+assert.match(headingSources.skill, /onClick=\{resetFilters\}[\s\S]*?Clear filters/);
+
+const compareBarSource = readFileSync(resolve("src/components/CompareBar.tsx"), "utf8");
+assert.match(compareBarSource, /role="status" className="sr-only"[^]*?\{showTray \? \(/,
+  "Comparison status must stay mounted when the visible tray is empty.");
+assert.match(compareBarSource, /getElementById\("compare-navigation-link"\)\)\?\.focus\(\);\s*toggle\(id\);/,
+  "Removing a course should move focus before its button disappears.");
 
 const sitemapEntries = sitemap();
 const sitemapUrls = sitemapEntries.map((entry) => entry.url).sort();
