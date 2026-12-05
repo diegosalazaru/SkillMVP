@@ -1,0 +1,436 @@
+{
+  "batchId": "microsoft-learn-power-bi-curated-2026-12-03",
+  "receivedAt": "2026-12-03T21:59:07.196Z",
+  "candidates": [
+    {
+      "candidateId": "microsoft-learn:prepare-data-power-bi",
+      "proposedCourseId": "prepare-data-power-bi-microsoft-learn",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn",
+        "providerCourseId": "prepare-data-power-bi"
+      },
+      "platform": "microsoft-learn",
+      "provider": "Microsoft Learn",
+      "canonicalSourceUrl": "https://learn.microsoft.com/en-us/training/paths/prepare-data-power-bi/",
+      "discoveredAt": "2026-12-03",
+      "observedAt": "2026-12-03",
+      "course": {
+        "id": "prepare-data-power-bi-microsoft-learn",
+        "platform": "microsoft-learn",
+        "title": "Prepare data for analysis with Power BI",
+        "url": "https://learn.microsoft.com/en-us/training/paths/prepare-data-power-bi/",
+        "skillSlug": "data-analysis",
+        "level": "intermediate",
+        "durationHours": 4.55,
+        "language": "unknown",
+        "priceModel": "free",
+        "priceAmount": 0,
+        "currency": "USD",
+        "priceInterval": null,
+        "rating": null,
+        "reviewCount": null,
+        "certificate": null,
+        "lastUpdatedAt": null,
+        "shortDescription": "Practice getting data into Power BI Desktop, cleaning it with Power Query, and choosing a storage model before analysis.",
+        "syllabusBullets": [
+          "Connect to files, databases, and online sources",
+          "Profile, combine, and transform data with Power Query",
+          "Choose an import, DirectQuery, or composite model"
+        ],
+        "prerequisitesBullets": [
+          "No prerequisites"
+        ],
+        "source": "other"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/prepare-data-power-bi/",
+          "observedAt": "2026-12-03"
+        },
+        {
+          "field": "platform",
+          "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/prepare-data-power-bi/",
+          "observedAt": "2026-12-03"
+        },
+        {
+          "field": "sourceUrl",
+          "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/prepare-data-power-bi/",
+          "observedAt": "2026-12-03"
+        },
+        {
+          "field": "availability",
+          "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/prepare-data-power-bi/",
+          "observedAt": "2026-12-03"
+        },
+        {
+          "field": "pricingOptions",
+          "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+          "observedAt": "2026-12-03"
+        },
+        {
+          "field": "level",
+          "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/prepare-data-power-bi/",
+          "observedAt": "2026-12-03"
+        },
+        {
+          "field": "duration",
+          "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/prepare-data-power-bi/",
+          "observedAt": "2026-12-03",
+          "note": "4 hr 33 min across 3 modules."
+        },
+        {
+          "field": "syllabus",
+          "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/prepare-data-power-bi/",
+          "observedAt": "2026-12-03"
+        },
+        {
+          "field": "prerequisites",
+          "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/prepare-data-power-bi/",
+          "observedAt": "2026-12-03"
+        }
+      ],
+      "pricingEvidence": [
+        {
+          "id": "microsoft-learn-free-training",
+          "model": "free",
+          "amount": 0,
+          "currency": "USD",
+          "normalizedUsdAmount": 0,
+          "qualifier": "exact",
+          "cadence": "other",
+          "scope": "Microsoft Learn self-paced training access for this learning path",
+          "normalizationBasis": "provider_published_usd",
+          "actionUrl": "https://learn.microsoft.com/en-us/training/paths/prepare-data-power-bi/",
+          "evidenceUrls": [
+            "https://learn.microsoft.com/en-us/training/paths/prepare-data-power-bi/",
+            "https://learn.microsoft.com/en-us/training/support/faq"
+          ],
+          "observedAt": "2026-12-03",
+          "referenceMarket": null,
+          "accessContext": "public_provider_page",
+          "conditions": "No profile required to read the training. The related Microsoft certification, exam, and instructor-led offerings are separate."
+        }
+      ],
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/prepare-data-power-bi/"
+        ],
+        "observedAt": "2026-12-03"
+      },
+      "sourceMetadata": {
+        "courseId": "prepare-data-power-bi-microsoft-learn",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/prepare-data-power-bi/",
+        "sourceType": "official_provider_page",
+        "verificationStatus": "partially_verified",
+        "publicationStatus": "published",
+        "lastVerifiedAt": "2026-12-03",
+        "verifiedFields": {
+          "title": true,
+          "platform": true,
+          "sourceUrl": true,
+          "price": true,
+          "rating": false,
+          "reviewCount": false,
+          "duration": true,
+          "certificate": false,
+          "language": false,
+          "level": true,
+          "syllabus": true,
+          "prerequisites": true,
+          "pricingOptions": true
+        },
+        "notes": "Manually checked the current official Microsoft Learn listing and training FAQ. Three modules; two listed exercises use Power BI Desktop to connect to and load data. Pricing refers to the self-paced training only. The Microsoft Learn completion achievement does not establish a Microsoft certification. An English locale does not establish a primary taught language. This proposes a source-ready listing and confers no decision-grade approval."
+      },
+      "humanNote": "Curated from official public pages only. Review exact facts and pricing before promotion; this record has no API, affiliate or credential authorization."
+    },
+    {
+      "candidateId": "microsoft-learn:model-data-power-bi",
+      "proposedCourseId": "model-data-power-bi-microsoft-learn",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn",
+        "providerCourseId": "model-data-power-bi"
+      },
+      "platform": "microsoft-learn",
+      "provider": "Microsoft Learn",
+      "canonicalSourceUrl": "https://learn.microsoft.com/en-us/training/paths/model-data-power-bi/",
+      "discoveredAt": "2026-12-03",
+      "observedAt": "2026-12-03",
+      "course": {
+        "id": "model-data-power-bi-microsoft-learn",
+        "platform": "microsoft-learn",
+        "title": "Model data with Power BI",
+        "url": "https://learn.microsoft.com/en-us/training/paths/model-data-power-bi/",
+        "skillSlug": "data-analysis",
+        "level": "intermediate",
+        "durationHours": 5.8333,
+        "language": "unknown",
+        "priceModel": "free",
+        "priceAmount": 0,
+        "currency": "USD",
+        "priceInterval": null,
+        "rating": null,
+        "reviewCount": null,
+        "certificate": null,
+        "lastUpdatedAt": null,
+        "shortDescription": "Build Power BI semantic models and use DAX to write calculations, control filters, and analyze changes over time.",
+        "syllabusBullets": [
+          "Set up a semantic model and its calculations",
+          "Write DAX formulas and control filter context",
+          "Use time intelligence and visual calculations"
+        ],
+        "prerequisitesBullets": [
+          "Familiarity with Power BI Desktop",
+          "A basic understanding of tables, relationships, and calculations"
+        ],
+        "source": "other"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/model-data-power-bi/",
+          "observedAt": "2026-12-03"
+        },
+        {
+          "field": "platform",
+          "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/model-data-power-bi/",
+          "observedAt": "2026-12-03"
+        },
+        {
+          "field": "sourceUrl",
+          "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/model-data-power-bi/",
+          "observedAt": "2026-12-03"
+        },
+        {
+          "field": "availability",
+          "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/model-data-power-bi/",
+          "observedAt": "2026-12-03"
+        },
+        {
+          "field": "pricingOptions",
+          "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+          "observedAt": "2026-12-03"
+        },
+        {
+          "field": "level",
+          "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/model-data-power-bi/",
+          "observedAt": "2026-12-03"
+        },
+        {
+          "field": "duration",
+          "sourceUrl": "https://learn.microsoft.com/en-gb/training/paths/model-data-power-bi/",
+          "observedAt": "2026-12-03",
+          "note": "5 hr 50 min across 6 modules."
+        },
+        {
+          "field": "syllabus",
+          "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/model-data-power-bi/",
+          "observedAt": "2026-12-03"
+        },
+        {
+          "field": "prerequisites",
+          "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/model-data-power-bi/",
+          "observedAt": "2026-12-03"
+        }
+      ],
+      "pricingEvidence": [
+        {
+          "id": "microsoft-learn-free-training",
+          "model": "free",
+          "amount": 0,
+          "currency": "USD",
+          "normalizedUsdAmount": 0,
+          "qualifier": "exact",
+          "cadence": "other",
+          "scope": "Microsoft Learn self-paced training access for this learning path",
+          "normalizationBasis": "provider_published_usd",
+          "actionUrl": "https://learn.microsoft.com/en-us/training/paths/model-data-power-bi/",
+          "evidenceUrls": [
+            "https://learn.microsoft.com/en-us/training/paths/model-data-power-bi/",
+            "https://learn.microsoft.com/en-us/training/support/faq"
+          ],
+          "observedAt": "2026-12-03",
+          "referenceMarket": null,
+          "accessContext": "public_provider_page",
+          "conditions": "No profile required to read the training. The related Microsoft certification, exam, and instructor-led offerings are separate."
+        }
+      ],
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/model-data-power-bi/"
+        ],
+        "observedAt": "2026-12-03"
+      },
+      "sourceMetadata": {
+        "courseId": "model-data-power-bi-microsoft-learn",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/model-data-power-bi/",
+        "sourceType": "official_provider_page",
+        "verificationStatus": "partially_verified",
+        "publicationStatus": "published",
+        "lastVerifiedAt": "2026-12-03",
+        "verifiedFields": {
+          "title": true,
+          "platform": true,
+          "sourceUrl": true,
+          "price": true,
+          "rating": false,
+          "reviewCount": false,
+          "duration": true,
+          "certificate": false,
+          "language": false,
+          "level": true,
+          "syllabus": true,
+          "prerequisites": true,
+          "pricingOptions": true
+        },
+        "notes": "Manually checked the current official Microsoft Learn listing and training FAQ. Six modules; Power BI and Microsoft Fabric are named, with DAX calculations and filters. Workload is verified on the provider's corresponding en-gb listing. Pricing refers to the self-paced training only. The Microsoft Learn completion achievement does not establish a Microsoft certification. An English locale does not establish a primary taught language. This proposes a source-ready listing and confers no decision-grade approval."
+      },
+      "humanNote": "Curated from official public pages only. Review exact facts and pricing before promotion; this record has no API, affiliate or credential authorization."
+    },
+    {
+      "candidateId": "microsoft-learn:build-power-bi-visuals-reports",
+      "proposedCourseId": "build-power-bi-visuals-reports-microsoft-learn",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn",
+        "providerCourseId": "build-power-bi-visuals-reports"
+      },
+      "platform": "microsoft-learn",
+      "provider": "Microsoft Learn",
+      "canonicalSourceUrl": "https://learn.microsoft.com/en-us/training/paths/build-power-bi-visuals-reports/",
+      "discoveredAt": "2026-12-03",
+      "observedAt": "2026-12-03",
+      "course": {
+        "id": "build-power-bi-visuals-reports-microsoft-learn",
+        "platform": "microsoft-learn",
+        "title": "Design effective reports in Power BI",
+        "url": "https://learn.microsoft.com/en-us/training/paths/build-power-bi-visuals-reports/",
+        "skillSlug": "data-analysis",
+        "level": "intermediate",
+        "durationHours": 5.1167,
+        "language": "unknown",
+        "priceModel": "free",
+        "priceAmount": 0,
+        "currency": "USD",
+        "priceInterval": null,
+        "rating": null,
+        "reviewCount": null,
+        "certificate": null,
+        "lastUpdatedAt": null,
+        "shortDescription": "Plan and design interactive Power BI reports, improve navigation and mobile layouts, and use visuals to explore trends.",
+        "syllabusBullets": [
+          "Plan a report for its audience and requirements",
+          "Choose visuals, filters, and slicers",
+          "Improve navigation and mobile layout; explore outliers and trends"
+        ],
+        "prerequisitesBullets": [
+          "No prerequisites"
+        ],
+        "source": "other"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/build-power-bi-visuals-reports/",
+          "observedAt": "2026-12-03"
+        },
+        {
+          "field": "platform",
+          "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/build-power-bi-visuals-reports/",
+          "observedAt": "2026-12-03"
+        },
+        {
+          "field": "sourceUrl",
+          "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/build-power-bi-visuals-reports/",
+          "observedAt": "2026-12-03"
+        },
+        {
+          "field": "availability",
+          "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/build-power-bi-visuals-reports/",
+          "observedAt": "2026-12-03"
+        },
+        {
+          "field": "pricingOptions",
+          "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+          "observedAt": "2026-12-03"
+        },
+        {
+          "field": "level",
+          "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/build-power-bi-visuals-reports/",
+          "observedAt": "2026-12-03"
+        },
+        {
+          "field": "duration",
+          "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/build-power-bi-visuals-reports/",
+          "observedAt": "2026-12-03",
+          "note": "5 hr 7 min across 4 modules."
+        },
+        {
+          "field": "syllabus",
+          "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/build-power-bi-visuals-reports/",
+          "observedAt": "2026-12-03"
+        },
+        {
+          "field": "prerequisites",
+          "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/build-power-bi-visuals-reports/",
+          "observedAt": "2026-12-03"
+        }
+      ],
+      "pricingEvidence": [
+        {
+          "id": "microsoft-learn-free-training",
+          "model": "free",
+          "amount": 0,
+          "currency": "USD",
+          "normalizedUsdAmount": 0,
+          "qualifier": "exact",
+          "cadence": "other",
+          "scope": "Microsoft Learn self-paced training access for this learning path",
+          "normalizationBasis": "provider_published_usd",
+          "actionUrl": "https://learn.microsoft.com/en-us/training/paths/build-power-bi-visuals-reports/",
+          "evidenceUrls": [
+            "https://learn.microsoft.com/en-us/training/paths/build-power-bi-visuals-reports/",
+            "https://learn.microsoft.com/en-us/training/support/faq"
+          ],
+          "observedAt": "2026-12-03",
+          "referenceMarket": null,
+          "accessContext": "public_provider_page",
+          "conditions": "No profile required to read the training. The related Microsoft certification, exam, and instructor-led offerings are separate."
+        }
+      ],
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/build-power-bi-visuals-reports/"
+        ],
+        "observedAt": "2026-12-03"
+      },
+      "sourceMetadata": {
+        "courseId": "build-power-bi-visuals-reports-microsoft-learn",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/build-power-bi-visuals-reports/",
+        "sourceType": "official_provider_page",
+        "verificationStatus": "partially_verified",
+        "publicationStatus": "published",
+        "lastVerifiedAt": "2026-12-03",
+        "verifiedFields": {
+          "title": true,
+          "platform": true,
+          "sourceUrl": true,
+          "price": true,
+          "rating": false,
+          "reviewCount": false,
+          "duration": true,
+          "certificate": false,
+          "language": false,
+          "level": true,
+          "syllabus": true,
+          "prerequisites": true,
+          "pricingOptions": true
+        },
+        "notes": "Manually checked the current official Microsoft Learn listing and training FAQ. Four modules; provider lists exercises designing and enhancing reports and performing analytics. Pricing refers to the self-paced training only. The Microsoft Learn completion achievement does not establish a Microsoft certification. An English locale does not establish a primary taught language. This proposes a source-ready listing and confers no decision-grade approval."
+      },
+      "humanNote": "Curated from official public pages only. Review exact facts and pricing before promotion; this record has no API, affiliate or credential authorization."
+    }
+  ]
+}
