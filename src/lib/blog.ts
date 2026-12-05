@@ -120,7 +120,7 @@ export const blogPosts: BlogPost[] = [
       "Comparing courses without opening provider pages for the latest terms."
     ],
     internalLinks: [
-      { href: "/compare", label: "Open side-by-side comparison" },
+      { href: "/compare?ids=google-data-analytics-google,data-analytics-microsoft-learn", label: "See Google and Microsoft Learn data analysis side by side" },
       { href: "/skills/data-analysis", label: "Browse Data Analysis courses" },
       { href: "/skills/project-management", label: "Browse Project Management courses" },
       { href: "/", label: "Return to skills discovery" }
@@ -180,7 +180,7 @@ export const blogPosts: BlogPost[] = [
       "Treating missing data as a positive signal instead of uncertainty."
     ],
     internalLinks: [
-      { href: "/compare", label: "Compare two selected courses" },
+      { href: `/blog/${powerBiGuideSlug}`, label: "Compare Power BI prep before paying" },
       { href: "/skills/ai", label: "Explore AI learning paths" },
       { href: "/skills/cloud-computing", label: "Explore Cloud Computing courses" },
       { href: "/", label: "Start from the catalog" }
@@ -243,6 +243,7 @@ export const blogPosts: BlogPost[] = [
       { href: "/skills/cybersecurity", label: "Browse Cybersecurity options" },
       { href: "/skills/ai", label: "Browse AI courses" },
       { href: "/skills/data-analysis", label: "Browse free and paid Data Analysis courses" },
+      { href: `/blog/${powerBiGuideSlug}`, label: "See how free and paid Power BI exam prep compare" },
       { href: "/", label: "Review all skill categories" }
     ],
     checklist: [
