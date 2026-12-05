@@ -200,6 +200,25 @@ for (const skillSlug of targetSkillSlugs) {
 const dataAnalysisMetadata = generateSkillMetadata({params:{skillSlug:"data-analysis"}});
 const dataAnalysisPage = SkillPage({params:{skillSlug:"data-analysis"}});
 assert.equal(dataAnalysisPage.props.editorialGuide?.href, `/blog/${powerBiGuideSlug}`);
+assert.equal(dataAnalysisPage.props.editorialGuide?.prompt, "Preparing for the Power BI exam?");
+const cloudPage = () => SkillPage({params:{skillSlug:"cloud-computing"}});
+const cloudGuide = cloudPage().props.editorialGuide;
+assert.equal(cloudGuide?.href, "/blog/az-400-vs-az-401");
+assert.equal(cloudGuide?.prompt, "Planning a Microsoft DevOps credential?");
+assert.ok(cloudPage().props.decisionReadyPairs.length > 0,
+  "The editorial link must not displace decision-grade Cloud Computing pairs.");
+const azureTraining = courses.filter((course) =>
+  course.skillSlug === "cloud-computing" && course.platform === "Microsoft Learn" &&
+  course.title.startsWith("AZ-104:"));
+assert.ok(azureTraining.length > 0);
+const previousVerification = azureTraining.map(({verifiedFields}) => verifiedFields);
+try {
+  azureTraining.forEach((course) => { course.verifiedFields = undefined; });
+  assert.equal(cloudPage().props.editorialGuide, undefined,
+    "The DevOps exam guide must not appear without verified AZ-104 context.");
+} finally {
+  azureTraining.forEach((course, index) => { course.verifiedFields = previousVerification[index]; });
+}
 assert.equal(SkillPage({params:{skillSlug:"ai"}}).props.editorialGuide, undefined);
 
 assert.match(String(dataAnalysisMetadata.title), /^Compare data analysis courses and certificates/);
