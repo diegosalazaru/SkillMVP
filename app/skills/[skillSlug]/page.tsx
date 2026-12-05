@@ -1,3 +1,4 @@
+import { getBlogPost, powerBiGuideSlug } from "@/lib/blog";
 import React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -96,11 +97,13 @@ export default function SkillPage({ params }: SkillPageProps) {
         })
       : undefined;
 
+  const guide = skill.slug === "data-analysis" ? getBlogPost(powerBiGuideSlug) : undefined;
   return (
     <SkillClient
       skillSlug={params.skillSlug}
       decisionReadyPairs={decisionReadyPairs}
       decisionIntro={decisionIntro}
+      editorialGuide={guide ? { href: `/blog/${guide.slug}`, label: guide.title } : undefined}
     />
   );
 }

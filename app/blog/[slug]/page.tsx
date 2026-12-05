@@ -72,6 +72,17 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
         </ul>
       </section>
 
+      {post.sources?.length ? (
+        <section className="space-y-3">
+          <h2 className="text-xl font-semibold text-slate-800">Official sources</h2>
+          <ul className="list-disc space-y-2 pl-5 text-slate-600">
+            {post.sources.map(({ href, label }) => (
+              <li key={href}><a href={href} className="text-blue-700 underline">{label}</a></li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
       <section className="space-y-3">
         <h2 className="text-xl font-semibold text-slate-800">Final checklist</h2>
         <ul className="grid gap-2 text-slate-600">
