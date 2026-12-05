@@ -38,7 +38,7 @@ type SkillClientProps = {
   skillSlug: string;
   decisionReadyPairs: DecisionReadyPair[];
   decisionIntro?: string;
-  editorialGuide?: { href: string; label: string };
+  editorialGuide?: { href: string; label: string; prompt: string };
 };
 
 export default function SkillClient({ skillSlug: rawSkillSlug, ...props }: SkillClientProps) {
@@ -141,7 +141,7 @@ function SkillContent({
 
       {editorialGuide ? (
         <p className="text-sm text-slate-700">
-          Preparing for the Power BI exam?{" "}
+          {editorialGuide.prompt}{" "}
           <Link href={editorialGuide.href} className="font-medium text-blue-700 underline">{editorialGuide.label}</Link>
         </p>
       ) : null}
