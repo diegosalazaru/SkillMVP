@@ -3,7 +3,9 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import decisionGradeManifest from "../data/decision-grade-manifest.json";
-import BlogPostPage from "../app/blog/[slug]/page";
+import BlogPostPage, { generateMetadata as generateBlogPostMetadata } from "../app/blog/[slug]/page";
+import { metadata as blogMetadata } from "../app/blog/page";
+import { blogPosts, powerBiGuideSlug } from "../src/lib/blog";
 import { metadata as compareMetadata } from "../app/compare/page";
 import CourseDetailPage from "../app/courses/[courseId]/page";
 import robots from "../app/robots";
@@ -197,6 +199,9 @@ for (const skillSlug of targetSkillSlugs) {
 
 const dataAnalysisMetadata = generateSkillMetadata({params:{skillSlug:"data-analysis"}});
 const dataAnalysisPage = SkillPage({params:{skillSlug:"data-analysis"}});
+assert.equal(dataAnalysisPage.props.editorialGuide?.href, `/blog/${powerBiGuideSlug}`);
+assert.equal(SkillPage({params:{skillSlug:"ai"}}).props.editorialGuide, undefined);
+
 assert.match(String(dataAnalysisMetadata.title), /^Compare data analysis courses and certificates/);
 assert.match(dataAnalysisPage.props.decisionIntro,
   /free data visualisation training from data\.europa academy and free Power BI training from Microsoft Learn with Coursera professional certificates and the data analyst path on LinkedIn Learning/);
@@ -336,6 +341,8 @@ const sitemapUrls = sitemapEntries.map((entry) => entry.url).sort();
 const indexableCourses = courses.filter((course) => isCourseDetailIndexable(course.id));
 const expectedSitemapUrls = [
   `${SITE_URL}/`,
+  `${SITE_URL}/blog`,
+  ...blogPosts.map(({ slug }) => `${SITE_URL}/blog/${slug}`),
   ...getSkillSummaries(indexableCourses).map((skill) => `${SITE_URL}/skills/${skill.slug}`),
   ...indexableCourses.map((course) => `${SITE_URL}/courses/${course.id}`)
 ].sort();
@@ -343,7 +350,7 @@ const expectedSitemapUrls = [
 assert.deepEqual(
   sitemapUrls,
   expectedSitemapUrls,
-  "The sitemap should contain only the homepage, eligible skill hubs and eligible course details."
+  "The sitemap should contain only the homepage, eligible skill hubs and course details, and the published blog index and articles."
 );
 assert.ok(
   sitemapEntries.every((entry) => entry.lastModified == null),
@@ -353,6 +360,13 @@ assert.ok(
   !sitemapUrls.some((url) => url.includes("/compare")),
   "Compare must remain outside the sitemap."
 );
+
+assert.equal(blogMetadata.alternates?.canonical, `${SITE_URL}/blog`);
+for (const { slug } of blogPosts) {
+  const article = generateBlogPostMetadata({ params: { slug } });
+  assert.equal(article.alternates?.canonical, `${SITE_URL}/blog/${slug}`);
+  assert.ok(typeof article.robots !== "object" || article.robots?.index !== false);
+}
 
 const generatedSeoPages = getAllSeoPages();
 assert.equal(generatedSeoPages.length, 20, "All 20 generated SEO routes should remain gated.");
