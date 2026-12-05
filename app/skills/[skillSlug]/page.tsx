@@ -97,13 +97,23 @@ export default function SkillPage({ params }: SkillPageProps) {
         })
       : undefined;
 
-  const guide = skill.slug === "data-analysis" ? getBlogPost(powerBiGuideSlug) : undefined;
+  const guideTopic = skill.slug === "data-analysis"
+    ? { slug: powerBiGuideSlug, prompt: "Preparing for the Power BI exam?" }
+    : skill.slug === "cloud-computing" && skillCourses.some((course) =>
+      course.platform === "Microsoft Learn" && course.verifiedFields?.platform === true &&
+      "title" in course.verifiedFields && course.verifiedFields.title === true &&
+      course.title.startsWith("AZ-104:"))
+      ? { slug: "az-400-vs-az-401", prompt: "Planning a Microsoft DevOps credential?" }
+      : undefined;
+  const guide = guideTopic ? getBlogPost(guideTopic.slug) : undefined;
   return (
     <SkillClient
       skillSlug={params.skillSlug}
       decisionReadyPairs={decisionReadyPairs}
       decisionIntro={decisionIntro}
-      editorialGuide={guide ? { href: `/blog/${guide.slug}`, label: guide.title } : undefined}
+      editorialGuide={guide && guideTopic
+        ? { href: `/blog/${guide.slug}`, label: guide.title, prompt: guideTopic.prompt }
+        : undefined}
     />
   );
 }
