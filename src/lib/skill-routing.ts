@@ -17,6 +17,10 @@ const SKILL_ALIASES: Record<string, string> = {
   "data-analyst": "data-analysis",
   analytics: "data-analysis",
   "business-analytics": "data-analysis",
+  "power-bi": "data-analysis",
+  "microsoft-power-bi": "data-analysis",
+  "pl-300": "data-analysis",
+  "analisis-de-datos": "data-analysis",
   ml: "machine-learning",
   "machine-learning": "machine-learning",
   project: "project-management",
@@ -45,7 +49,8 @@ export type SkillOption = {
 const stripRoutePrefix = (value: string) =>
   value.replace(/^\/?skills\/?/, "").replace(/^skills-?/, "");
 
-const normalizeSearchValue = (value: string) => slugify(stripRoutePrefix(value.trim()));
+const normalizeSearchValue = (value: string) =>
+  slugify(stripRoutePrefix(value.trim().normalize("NFD").replace(/\p{Mark}/gu, "")));
 
 export const getSkillOptions = (): SkillOption[] => {
   const counts = new Map<string, number>();
