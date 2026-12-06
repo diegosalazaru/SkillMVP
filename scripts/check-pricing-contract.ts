@@ -8,6 +8,9 @@ import {
   getActionablePricingOptions,
   getCourseDecisionSummary,
   getCourseSnapshot,
+  getPairDecisionReadiness,
+  getPendingDataRisks,
+  getVerifyBeforeEnrollingItems,
   type PricingOption
 } from "../src/lib/decision-support";
 import { isActionablePricingOption } from "../src/lib/pricing-contract";
@@ -217,5 +220,55 @@ assert.equal(
   false,
   "free pricing must not carry a starting-at qualifier"
 );
+
+// Listing-only access is display evidence, not a structured price or decision-grade gate.
+const saylorAccess = "Create an account and enroll for full access. Earn the free non-credit course certificate by scoring at least 70% on the final exam.";
+const saylorCourse: Course = {
+  ...freeCourse,
+  id: "saylor-university-cs105",
+  title: "Introduction to Python",
+  platform: "Saylor University",
+  priceText: "Free course and non-credit certificate",
+  certificate: true,
+  offeringType: null,
+  credential: null,
+  costModel: null,
+  pricingOptions: [],
+  saylorListing: {
+    creator: "Saylor University",
+    sourceUrl: "https://learn.saylor.org/course/cs105",
+    syllabusUrl: "https://learn.saylor.org/mod/page/view.php?id=94217",
+    noticesUrl: "https://www.saylor.org/TermsOfUse",
+    license: "CC BY 3.0 Unported",
+    licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
+    changes: "Selected listing facts.",
+    access: saylorAccess
+  }
+};
+const saylorOther = {
+  ...saylorCourse, id: "saylor-university-bus402", title: "Project Management"
+};
+assert.deepEqual(getActionablePricingOptions(saylorCourse), []);
+assert.equal(getPairDecisionReadiness(saylorCourse, exactCourse).pricingReady, false);
+assert.equal(getPairDecisionReadiness(saylorCourse, saylorOther).passes, false);
+assert.deepEqual(getCourseSnapshot(saylorCourse).pricing, [saylorCourse.priceText, saylorAccess]);
+assert.match(getCourseSnapshot(saylorCourse).credential, /Non-credit course certificate/);
+assert.match(getVerifyBeforeEnrollingItems(saylorCourse).join(" "), /enroll.*70%/);
+assert.doesNotMatch(getVerifyBeforeEnrollingItems(saylorCourse).join(" "), /checkout|subscription|payment/);
+const twoSaylorRisks = getPendingDataRisks([saylorCourse, saylorOther]).join(" ");
+assert.match(twoSaylorRisks, /Free non-credit access for Introduction to Python/);
+assert.match(twoSaylorRisks, /Free non-credit access for Project Management/);
+assert.doesNotMatch(twoSaylorRisks, /checkout|pricing.*not verified/i);
+assert.match(getPendingDataRisks([saylorCourse, exactCourse]).join(" "), /other course’s pricing was checked 2026-08-28; region, taxes/);
+assert.match(getVerifyBeforeEnrollingItems(exactCourse).join(" "), /final checkout amount/);
+const unverifiedCourse: Course = {...exactCourse, title:"Unverified course", priceModel:"unknown", priceAmount:null, pricingOptions:[]};
+assert.match(getPendingDataRisks([saylorCourse, unverifiedCourse]).join(" "), /not verified for Unverified course/);
+const sameSaylor = buildComparisonRows(saylorCourse, saylorOther)[0];
+assert.equal(sameSaylor?.status, "Same");
+assert.match(sameSaylor?.interpretation ?? "", /enrollment and exam requirements separately/);
+const mixedPrices = buildComparisonRows(saylorCourse, exactCourse)[0];
+assert.equal(mixedPrices?.status, "Different");
+assert.match(mixedPrices?.right ?? "", /Certificate access/);
+assert.equal(buildComparisonRows(saylorCourse, startingCourse)[0]?.status, "Insufficient data");
 
 console.log("[check:pricing-contract] Exact, starting-at, free, invalid-zero, and Compare regressions passed.");
