@@ -19,6 +19,69 @@ export const powerBiGuideSlug = "pl-300-microsoft-learn-vs-datacamp";
 
 export const blogPosts: BlogPost[] = [
   {
+    "slug": "google-vs-ibm-data-analyst-certificate",
+    "title": "Google vs. IBM Data Analyst Certificate: Which Coursera Program Fits?",
+    "description": "Compare the Google and IBM beginner data analytics certificates by tools, project work, and what you want to produce. Try a short returns-rate exercise before choosing.",
+    "intro": "Both beginner programs on Coursera cover spreadsheets, SQL, and visualizing data. Start with Google if you want to practice moving from a business question to a case study you can explain. Start with IBM if your priority is more explicit practice with Excel, Python notebooks, and dashboards. Both list Python and Tableau, so those tools alone don’t settle the choice.",
+    "sections": [
+      {
+        "heading": "Google: Build a case around a business question",
+        "points": [
+          "Google teaches a sequence that takes you from deciding what to ask through preparing, analyzing, and presenting the data. Its published curriculum includes Tableau and a capstone in which you complete a case study. Look at that route if you want a work sample that explains your question, what the data shows, and what you’d do next."
+        ]
+      },
+      {
+        "heading": "IBM: Practice the steps in a notebook and a dashboard",
+        "points": [
+          "IBM lists Excel, Jupyter notebooks, Python libraries such as pandas, and Cognos Analytics. Its projects include spreadsheet analysis and an interactive dashboard, and its capstone combines data preparation, analysis, and presentation. Look at that route if you want to practice showing how you got to a result, not just presenting it."
+        ]
+      },
+      {
+        "heading": "Try one question in both styles",
+        "points": [
+          "Imagine a shop processed four online orders and six in-store orders. Two online orders and one in-store order were returned. Compare the return rate, not just the raw tally: online is 2 of 4 (50%), in-store is 1 of 6 (about 17%), and overall it’s 3 of 10 (30%). This is an original exercise, not a program assignment.",
+          "For the case-study version, write a three-sentence note to the shop owner. State the question, give both rates, and explain why ten orders aren’t enough to infer a persistent channel difference. For the notebook or dashboard version, build a small table with orders, returns, and the formula for each rate; make a chart that shows the denominators. Choose the program that gives you more practice on the part you found harder. You can try both versions in a spreadsheet."
+        ]
+      },
+      {
+        "heading": "Check the terms for the certificate you want",
+        "points": [
+          "Before enrolling, open each exact Coursera offer and check the price shown for your region, what access includes, and what you must complete to earn the certificate. Don’t treat incomplete pricing in the side-by-side comparison as zero, or assume a free enrollment prompt means the certificate is free."
+        ]
+      }
+    ],
+    "commonMistakes": [
+      "Treating the programs as a choice between R and Python rather than checking the current syllabi.",
+      "Picking the larger return count without dividing by the number of orders.",
+      "Assuming that a shared platform means both programs have identical pricing or completion terms."
+    ],
+    "internalLinks": [
+      {
+        "href": "/compare?ids=google-data-analytics-google,ibm-data-analyst-ibm",
+        "label": "Compare Google Data Analytics and IBM Data Analyst side by side"
+      },
+      {
+        "href": "/skills/data-analysis",
+        "label": "Browse other data analysis courses"
+      }
+    ],
+    "checklist": [
+      "I know whether I need more practice telling the story or reproducing the analysis.",
+      "I checked the course list and the format of the projects I want to do.",
+      "I checked the current offer and certificate requirements on Coursera."
+    ],
+    "sources": [
+      {
+        "href": "https://www.coursera.org/professional-certificates/google-data-analytics",
+        "label": "Coursera: Google Data Analytics curriculum and case study"
+      },
+      {
+        "href": "https://www.coursera.org/professional-certificates/ibm-data-analyst",
+        "label": "Coursera: IBM Data Analyst curriculum and hands-on projects"
+      }
+    ]
+  },
+  {
     "slug": "google-data-analytics-vs-microsoft-learn",
     "title": "Google Data Analytics Certificate vs. Microsoft Learn: Where to Start",
     "description": "Compare Google’s beginner certificate with Microsoft Learn’s Power BI and Fabric introduction. Try a four-row orders exercise to see what you need to learn first.",
