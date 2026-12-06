@@ -219,7 +219,26 @@ try {
 } finally {
   azureTraining.forEach((course, index) => { course.verifiedFields = previousVerification[index]; });
 }
-assert.equal(SkillPage({params:{skillSlug:"ai"}}).props.editorialGuide, undefined);
+const aiPage = () => SkillPage({params:{skillSlug:"ai"}});
+assert.equal(aiPage().props.editorialGuide?.href, "/blog/ai-901-vs-ai-900");
+assert.equal(aiPage().props.editorialGuide?.afterResults, true);
+assert.equal(dataAnalysisPage.props.editorialGuide?.afterResults, false);
+assert.equal(cloudGuide?.afterResults, false);
+assert.equal(aiPage().props.decisionReadyPairs.length, expectedPairCounts.get("ai"),
+  "The AI-901 link must preserve decision-grade AI comparisons.");
+for (const id of ["microsoft-learn-3a32dcc3d4d0eeb8054e9ec8", "microsoft-learn-652fe47399ff1d1ac505bc05"]) {
+  const course = getCoursesForSkill("ai").find((record) => record.id === id);
+  assert.ok(course);
+  const previous = course.verifiedFields;
+  try {
+    course.verifiedFields = { ...previous, platform: false };
+    assert.equal(aiPage().props.editorialGuide, undefined,
+      "The AI-901 guide must not appear unless both matching paths are verified.");
+  } finally {
+    course.verifiedFields = previous;
+  }
+}
+assert.equal(SkillPage({params:{skillSlug:"python"}}).props.editorialGuide, undefined);
 
 assert.match(String(dataAnalysisMetadata.title), /^Compare data analysis courses and certificates/);
 assert.match(dataAnalysisPage.props.decisionIntro,
