@@ -19,6 +19,81 @@ export const powerBiGuideSlug = "pl-300-microsoft-learn-vs-datacamp";
 
 export const blogPosts: BlogPost[] = [
   {
+    "slug": "dp-900-vs-pl-300",
+    "title": "DP-900 vs. PL-300: Azure Data Fundamentals or Power BI?",
+    "description": "Choose DP-900 for cloud data fundamentals or PL-300 for building and governing Power BI reports. Try both kinds of work before paying for an exam.",
+    "intro": "Start with DP-900 material if you need to understand how cloud data is stored and used. Start with PL-300 material if you need to clean, model, and report on data in Power BI. Microsoft does not list DP-900 as a requirement for PL-300, so there’s no need to book both exams just to learn Power BI.",
+    "sections": [
+      {
+        "heading": "DP-900: Understand the data before it reaches a report",
+        "points": [
+          "Azure Data Fundamentals is a beginner credential. Its exam focuses on data concepts, relational and non-relational data in Azure, and analytics workloads. You’ll encounter Power BI as part of the analytics landscape, but that is not the same as learning to build a Power BI model.",
+          "Try this after reading Microsoft Learn’s core data concepts path: imagine an online store saving each order and a manager reviewing sales by region each month. Explain why entering an order is a transactional workload and summarizing orders is an analytical workload. Then explain why the store might use relational tables for orders and a different data store for flexible product documents. You can reason through this without deploying Azure resources."
+        ]
+      },
+      {
+        "heading": "PL-300: Turn the same data into a report someone can use",
+        "points": [
+          "Power BI Data Analyst Associate is an intermediate credential. Its exam covers preparing and modeling data, building reports, and managing and securing Power BI. Microsoft also expects you to be comfortable with Power Query and DAX (Data Analysis Expressions).",
+          "Read Microsoft’s Financial Sample tutorial first. If you have Power BI Desktop available, try importing the sample workbook, setting the sales column to a numeric type in Power Query, and creating a DAX measure for total sales. Chart the result by country or region and check the total against the workbook. That’s a practice task, not a full exam simulation; publishing and sharing are separate from this local exercise."
+        ]
+      },
+      {
+        "heading": "Decide what to study before booking an exam",
+        "points": [
+          "If the data-store choice or workload definitions stopped you, start with the DP-900 material. If the difficulty was preparing data, writing the measure, or checking the report, focus on Power BI practice. The two paths overlap in vocabulary, not in what they teach you to do.",
+          "Reading the Microsoft material and booking a certification exam are separate. If you want the credential, use Microsoft’s current objectives and check the exam fee for your region. If you only need the skill, decide whether you can complete your target task before paying for an exam or a course."
+        ]
+      }
+    ],
+    "commonMistakes": [
+      "Taking DP-900 because it sounds like a mandatory step toward PL-300.",
+      "Expecting introductory data material to replace practice with Power Query and DAX.",
+      "Assuming a course includes an exam voucher, software access, or a hosted lab."
+    ],
+    "internalLinks": [
+      {
+        "href": "/blog/pl-300-microsoft-learn-vs-datacamp",
+        "label": "Compare Microsoft Learn and DataCamp for PL-300 preparation"
+      },
+      {
+        "href": "/skills/data-analysis",
+        "label": "Compare data analysis courses by price and practical work"
+      }
+    ],
+    "checklist": [
+      "I know whether I need cloud data fundamentals or Power BI report-building skills.",
+      "I tried a task that matches the work I want to do.",
+      "I checked exam fees and any software or account requirements separately."
+    ],
+    "sources": [
+      {
+        "href": "https://learn.microsoft.com/en-us/credentials/certifications/azure-data-fundamentals/",
+        "label": "Microsoft: Azure Data Fundamentals credential and exam details"
+      },
+      {
+        "href": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900",
+        "label": "Microsoft: DP-900 study objectives"
+      },
+      {
+        "href": "https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-core-data-concepts/",
+        "label": "Microsoft Learn: Explore core data concepts"
+      },
+      {
+        "href": "https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/",
+        "label": "Microsoft: Power BI Data Analyst Associate credential and exam details"
+      },
+      {
+        "href": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300",
+        "label": "Microsoft: PL-300 study objectives"
+      },
+      {
+        "href": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-excel-stunning-report",
+        "label": "Microsoft: Build a Power BI Desktop report from the Financial Sample"
+      }
+    ]
+  },
+  {
     "slug": "ai-901-vs-ai-900",
     "title": "AI-901 vs. AI-900: What to Study for Azure AI Fundamentals",
     "description": "AI-900 is retired. See what Microsoft’s AI-901 exam tests, what you can practice without Azure, and what to check before paying for prep.",
