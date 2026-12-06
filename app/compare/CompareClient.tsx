@@ -51,7 +51,15 @@ const PricingCommitmentCard = ({ course }: { course: Course }) => {
   return (
     <article className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
       <h3 className="break-words text-lg font-semibold text-slate-950">{course.title}</h3>
-      {pricingOptions.length > 0 ? (
+      {course.saylorListing ? (
+        <div className="mt-4 rounded-xl border border-blue-100 bg-blue-50/60 p-4 text-sm text-slate-800">
+          <p className="font-semibold">{course.priceText}</p>
+          <p className="mt-2">{course.saylorListing.access}</p>
+          <a className="mt-2 inline-block font-semibold text-blue-700 underline" href={course.saylorListing.syllabusUrl}>
+            Official syllabus and exam terms
+          </a>
+        </div>
+      ) : pricingOptions.length > 0 ? (
         <div className="mt-4 space-y-4">
           {pricingOptions.map((option, index) => (
             <div
@@ -324,7 +332,18 @@ export default function CompareClient() {
 
   const decisionSummary = getDecisionSummary(leftCourse, rightCourse);
   const comparisonRows = buildComparisonRows(leftCourse, rightCourse);
-  const pendingRisks = getPendingDataRisks([leftCourse, rightCourse]);
+  const pair = [leftCourse, rightCourse];
+  const pendingRisks = getPendingDataRisks(pair);
+  const hasListedSaylor = pair.some((course) => course.saylorListing);
+  const hasOtherCourse = pair.some((course) => !course.saylorListing);
+  const checklist = hasListedSaylor
+    ? [
+        ...pair.map((course) => course.saylorListing
+          ? `I checked free enrollment and the non-credit certificate exam for ${course.title}.`
+          : `I checked the final price and any applicable payment terms for ${course.title}.`),
+        ...decisionChecklist.slice(1)
+      ]
+    : decisionChecklist;
 
   return (
     <section className="flex min-w-0 flex-col gap-8 pb-8 sm:gap-10">
@@ -336,7 +355,9 @@ export default function CompareClient() {
           {leftCourse.title} vs {rightCourse.title}
         </h1>
         <p className="max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg">
-          Compare current payment commitments, practical differences, and uncertainty before using provider checkout for final confirmation.
+          {hasListedSaylor
+            ? "Compare verified access terms, practical differences, and uncertainty before checking the provider pages."
+            : "Compare current payment commitments, practical differences, and uncertainty before using provider checkout for final confirmation."}
         </p>
       </header>
 
@@ -415,7 +436,11 @@ export default function CompareClient() {
             Current verified pricing
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            Published economic paths are shown in USD with any starting-price qualifier preserved. Qualified amounts are not treated as exact checkout commitments; trials and market terms may also change the amount due today.
+            {hasListedSaylor
+              ? hasOtherCourse
+                ? "Free non-credit access is shown with enrollment and exam requirements. Any other published payment paths retain their USD terms and qualifiers."
+                : "Free non-credit access is shown with the enrollment and exam requirements for each course."
+              : "Published economic paths are shown in USD with any starting-price qualifier preserved. Qualified amounts are not treated as exact checkout commitments; trials and market terms may also change the amount due today."}
           </p>
         </div>
         <div className="mt-5 grid gap-4 lg:grid-cols-2">
@@ -484,7 +509,11 @@ export default function CompareClient() {
             Verify current terms, then act
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            Provider pages are the final source for checkout totals, taxes, eligibility, regional terms, and availability.
+            {hasListedSaylor
+              ? hasOtherCourse
+                ? "Check Saylor’s enrollment and exam terms separately from any checkout, taxes, and regional terms for the other course."
+                : "Provider pages are the final source for free access, enrollment, and certificate exam terms."
+              : "Provider pages are the final source for checkout totals, taxes, eligibility, regional terms, and availability."}
           </p>
         </div>
 
@@ -500,7 +529,7 @@ export default function CompareClient() {
         <div className="mt-5 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5">
           <h3 className="text-lg font-semibold text-slate-900">Before you choose</h3>
           <div className="mt-4 grid gap-3 md:grid-cols-2">
-            {decisionChecklist.map((item) => (
+            {checklist.map((item) => (
               <div key={item} className="flex gap-3 rounded-xl border border-slate-100 bg-white p-3.5 text-sm text-slate-700">
                 <span aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 rounded-md border border-slate-300 bg-white" />
                 <span>{item}</span>

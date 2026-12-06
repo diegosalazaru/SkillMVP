@@ -207,18 +207,21 @@ export const getCourseSnapshot = (course: Course): CourseSnapshot => {
     startingPoint: levelVerified
       ? `${course.level} level`
       : "Starting level not verified",
-    pricing:
-      pricingOptions.length > 0
+    pricing: course.saylorListing
+      ? [course.priceText, course.saylorListing.access]
+      : pricingOptions.length > 0
         ? pricingOptions.map(formatPricingOption)
         : ["Actionable source-backed pricing not verified"],
     workload: isDurationPending(course)
       ? "Workload not verified"
       : course.durationText,
-    credential: credentialVerified
-      ? (course.credential?.text ?? "Credential context not verified")
-      : course.certificate === true && isFieldVerified(course, "certificate")
-        ? "Certificate shown; credential context not verified"
-        : "Credential context not verified",
+    credential: course.saylorListing
+      ? "Non-credit course certificate after passing the final exam"
+      : credentialVerified
+        ? (course.credential?.text ?? "Credential context not verified")
+        : course.certificate === true && isFieldVerified(course, "certificate")
+          ? "Certificate shown; credential context not verified"
+          : "Credential context not verified",
     learningFocus: learningFocusVerified
       ? summarizeSnapshotBullets(course.syllabusBullets, "Learning focus not verified")
       : "Learning focus not verified",
@@ -490,6 +493,7 @@ export const buildComparisonRows = (left: Course, right: Course): ComparisonRow[
   const pricingHasQualifiedAmount =
     leftPricingOptions.some(isQualifiedPricingOption) ||
     rightPricingOptions.some(isQualifiedPricingOption);
+  const hasListedSaylor = Boolean(left.saylorListing || right.saylorListing);
   const pricingRow: RawComparisonRow = {
     label: "Verified pricing",
     left: formatCoursePricing(left),
@@ -506,13 +510,17 @@ export const buildComparisonRows = (left: Course, right: Course): ComparisonRow[
           left.priceAmount === right.priceAmount &&
           left.currency === right.currency &&
           left.priceInterval === right.priceInterval,
-    sameInterpretation:
-      "Verified amount, cadence, payment model, and scope match for the displayed paths.",
-    differentInterpretation:
-      "The verified commitments differ in amount, cadence, payment model, scope, or available paths.",
+    sameInterpretation: hasListedSaylor
+      ? "The listed access price matches; check each course’s enrollment and exam requirements separately."
+      : "Verified amount, cadence, payment model, and scope match for the displayed paths.",
+    differentInterpretation: hasListedSaylor
+      ? "The displayed costs differ. Free non-credit access is not a paid checkout commitment."
+      : "The verified commitments differ in amount, cadence, payment model, scope, or available paths.",
     uncertainInterpretation: pricingHasQualifiedAmount
       ? "A provider-published starting price is available, but exact-price sameness or difference is not verified."
-      : "Actionable source-backed pricing is unavailable for one or both options."
+      : hasListedSaylor
+        ? "Free access is verified for Saylor; the displayed paths do not support an exact comparison."
+        : "Actionable source-backed pricing is unavailable for one or both options."
   };
 
   const rows: RawComparisonRow[] = bothHaveDecisionDataV2
@@ -751,17 +759,23 @@ export const buildComparisonRows = (left: Course, right: Course): ComparisonRow[
 };
 
 export const getPendingDataRisks = (items: Course[]) => {
+  const saylorCourses = items.filter((course) => course.saylorListing);
+  const otherCourses = items.filter((course) => !course.saylorListing);
+  const unverifiedPricing = otherCourses.filter((course) => getActionablePricingOptions(course).length === 0);
   const observedDates = Array.from(
     new Set(
-      items.flatMap((course) =>
+      otherCourses.flatMap((course) =>
         getActionablePricingOptions(course).map((option) => option.observedAt)
       )
     )
   ).sort();
   const risks = [
-    items.some((course) => getActionablePricingOptions(course).length === 0)
-      ? "Pricing: an actionable current amount or access path is not verified for one or both courses."
+    unverifiedPricing.length > 0
+      ? saylorCourses.length > 0
+        ? `Pricing: an actionable current amount or access path is not verified for ${unverifiedPricing.map(({title}) => title).join(" and ")}.`
+        : "Pricing: an actionable current amount or access path is not verified for one or both courses."
       : null,
+    ...saylorCourses.map(({title}) => `Free non-credit access for ${title}: confirm the provider’s enrollment and final exam requirements.`),
     items.some(hasStartingAtPricing)
       ? "Exact price: a provider-published starting price is not a verified final checkout amount."
       : null,
@@ -783,25 +797,32 @@ export const getPendingDataRisks = (items: Course[]) => {
     )
       ? "Course details: verify any incomplete prerequisites or learning topics on the provider pages."
       : null,
-    items.every((course) => getActionablePricingOptions(course).length > 0) &&
-    observedDates.length > 0
-      ? `Pricing was checked ${observedDates.join(" and ")}; region, taxes, eligibility, and checkout terms may vary.`
+    otherCourses.every((course) => getActionablePricingOptions(course).length > 0) && observedDates.length > 0
+      ? saylorCourses.length > 0
+        ? `The other course’s pricing was checked ${observedDates.join(" and ")}; region, taxes, eligibility, and checkout terms may vary.`
+        : `Pricing was checked ${observedDates.join(" and ")}; region, taxes, eligibility, and checkout terms may vary.`
       : null,
-    "Provider details can change; confirm final checkout terms and availability before enrolling."
+    otherCourses.length === 0 && saylorCourses.length > 0
+      ? "Provider details can change; confirm free access and enrollment terms before starting."
+      : "Provider details can change; confirm final checkout terms and availability before enrolling."
   ].filter((risk): risk is string => risk !== null);
 
   return risks;
 };
 
 export const getVerifyBeforeEnrollingItems = (course: Course) => [
-  getActionablePricingOptions(course).length === 0
-    ? "Confirm exact price, trial terms, and subscription renewal before enrolling."
-    : hasStartingAtPricing(course)
-      ? `Confirm the final checkout amount; ${formatCoursePricing(course)} was observed ${getActionablePricingOptions(course)[0]?.observedAt ?? "on the provider page"}.`
-      : `Confirm the final checkout amount; pricing was observed ${getActionablePricingOptions(course)[0]?.observedAt ?? "on the provider page"}.`,
-  course.certificate
-    ? "Check certificate terms, eligibility, and whether payment is required."
-    : "Verify whether a certificate is available and under what terms.",
+  course.saylorListing
+    ? course.saylorListing.access
+    : getActionablePricingOptions(course).length === 0
+      ? "Confirm exact price, trial terms, and subscription renewal before enrolling."
+      : hasStartingAtPricing(course)
+        ? `Confirm the final checkout amount; ${formatCoursePricing(course)} was observed ${getActionablePricingOptions(course)[0]?.observedAt ?? "on the provider page"}.`
+        : `Confirm the final checkout amount; pricing was observed ${getActionablePricingOptions(course)[0]?.observedAt ?? "on the provider page"}.`,
+  course.saylorListing
+    ? "Review the official syllabus for non-credit certificate and exam rules."
+    : course.certificate
+      ? "Check certificate terms, eligibility, and whether payment is required."
+      : "Verify whether a certificate is available and under what terms.",
   isDurationPending(course)
     ? "Check duration and weekly workload before committing."
     : `Confirm the listed duration still matches the provider page: ${course.durationText}.`,
