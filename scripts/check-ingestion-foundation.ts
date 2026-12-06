@@ -207,6 +207,70 @@ const input = {
   ]
 };
 
+// Stage only the exact manually reviewed source facts. Keep the fixture as historical
+// evidence: its original observation date must not be refreshed by rerunning this check.
+const saylor = JSON.parse(readFileSync("docs/issue-135-saylor-manual-pilot.json", "utf8"));
+const saylorAsOf = { asOf: "2026-12-06" };
+const saylorInput = ingestCandidateInput(saylor);
+const reviewedSaylor = validateCandidateBatch(saylorInput, saylorAsOf).batch;
+const saylorReport = buildBatchReport(reviewedSaylor, saylorAsOf);
+assert.deepEqual(
+  [saylorReport.candidatesReceived, saylorReport.reviewReady, saylorReport.quarantined, saylorReport.promoted],
+  [2, 2, 0, 0],
+  "Both exact Saylor observations must reach review only."
+);
+assert.deepEqual(validateCandidateBatch(reviewedSaylor, saylorAsOf).batch, reviewedSaylor);
+const expectedSaylor = [
+  ["BUS402", "https://learn.saylor.org/course/bus402", "84751", "project-management", 52],
+  ["CS105", "https://learn.saylor.org/course/cs105", "94217", "python", 41]
+] as const;
+for (const [i, [code, url, syllabusId, skill, hours]] of expectedSaylor.entries()) {
+  const candidate = reviewedSaylor.candidates[i];
+  const course = CourseSchema.parse(candidate.course);
+  const syllabus = "https://learn.saylor.org/mod/page/view.php?id=" + syllabusId;
+  assert.equal(candidate.proposedCourseId, "saylor-university-" + code.toLowerCase());
+  assert.equal(candidate.candidateId, "saylor-university-manual:" + code);
+  assert.deepEqual(candidate.sourceIdentity, {
+    sourceId: "saylor-university-manual", providerCourseId: code
+  });
+  assert.equal(candidate.canonicalSourceUrl, url);
+  assert.equal(course.skillSlug, skill);
+  assert.equal(course.durationHours, null);
+  assert.equal(course.language, "unknown");
+  assert.equal(course.rating, null);
+  assert.equal(course.reviewCount, null);
+  assert.deepEqual(candidate.sourceMetadata.workloadEstimate, { hours, sourceUrl: syllabus });
+  assert.deepEqual(candidate.sourceMetadata.attribution, {
+    creator: "Saylor University", sourceUrl: url, syllabusUrl: syllabus,
+    termsUrl: "https://www.saylor.org/TermsOfUse",
+    license: "CC BY 3.0 Unported", licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
+    changes: "Selected and normalized first-party listing facts only; no source media, third-party content, or final exams reproduced."
+  });
+  assert.equal(candidate.sourceMetadata.sourceType, "official_provider_page");
+  const [free] = candidate.pricingEvidence;
+  assert.ok(free && typeof free === "object");
+  assert.equal(candidate.pricingEvidence.length, 1);
+  assert.ok("amount" in free && free.amount === 0);
+  assert.ok("model" in free && free.model === "free");
+  assert.ok("actionUrl" in free && free.actionUrl === url);
+  assert.ok("evidenceUrls" in free);
+  assert.deepEqual(free.evidenceUrls, [syllabus, url]);
+  assert.ok("conditions" in free && typeof free.conditions === "string" && /enrollment/i.test(free.conditions));
+  assert.equal(candidate.humanReview, null);
+  assert.equal(candidate.machineDecision, null);
+}
+const noSaylorPrice = structuredClone(saylorInput);
+noSaylorPrice.candidates[0].pricingEvidence = [];
+assert.ok(validateCandidateBatch(noSaylorPrice, saylorAsOf).batch.candidates[0].exceptionCodes.includes("pricing_unactionable"));
+const mislinkedSaylor = structuredClone(saylorInput);
+mislinkedSaylor.candidates[0].canonicalSourceUrl = "https://learn.saylor.org/course/cs105";
+assert.ok(validateCandidateBatch(mislinkedSaylor, saylorAsOf).batch.candidates[0].exceptionCodes.includes("source_identity_conflict"));
+const duplicateSaylor = structuredClone(saylorInput);
+duplicateSaylor.candidates.push(structuredClone(duplicateSaylor.candidates[0]));
+assert.equal(buildBatchReport(duplicateSaylor, saylorAsOf).exceptionCounts.duplicate_identity, 2);
+assert.equal(buildBatchReport(saylorInput, { asOf: "2027-07-01" }).exceptionCounts.stale_commercial_evidence, 2);
+console.log("[check:ingestion-foundation] Saylor manual fixture PASS — 2 review-ready, 0 promoted; absent price, stale evidence, mismatched source and duplicate identity quarantined.");
+
 const taskTemp = mkdtempSync(join(tmpdir(), "skillmvp-ingestion-"));
 const stagingPath = join(taskTemp, "staging.json");
 const catalogPath = join(taskTemp, "courses.json");
