@@ -19,6 +19,89 @@ export const powerBiGuideSlug = "pl-300-microsoft-learn-vs-datacamp";
 
 export const blogPosts: BlogPost[] = [
   {
+    "slug": "ai-901-vs-ai-900",
+    "title": "AI-901 vs. AI-900: What to Study for Azure AI Fundamentals",
+    "description": "AI-900 is retired. See what Microsoft’s AI-901 exam tests, what you can practice without Azure, and what to check before paying for prep.",
+    "intro": "If you want the Azure AI Fundamentals credential, prepare for AI-901. Microsoft retired AI-900 on June 30, 2026. If you only need AI literacy, start with the concepts and a browser exercise; you don’t have to book an exam or provision Azure to find out what you need next.",
+    "sections": [
+      {
+        "heading": "What changed for exam candidates?",
+        "points": [
+          "The credential name is still Azure AI Fundamentals, but AI-901 is the exam Microsoft now lists. An old AI-900 course may still explain useful ideas, but use the current AI-901 objectives to decide what to keep.",
+          "In the published objectives, 40–45% covers AI concepts and capabilities and 55–60% covers implementing AI solutions with Microsoft Foundry. Microsoft expects some familiarity with Python and Azure resources. If you have only used chat apps, work through basic Python syntax and Azure concepts before attempting the implementation exercises."
+        ]
+      },
+      {
+        "heading": "Start with a no-subscription practice route",
+        "points": [
+          "Open Microsoft’s AI concepts path and pick one task to explain in your own words. For example, describe when a team needs to extract text from a document rather than generate a new answer. Then use the local browser exercises to try a matching task.",
+          "These exercises use a model that runs in your browser and don't require an Azure subscription. They teach the underlying concepts through simplified interfaces; they are not practice deploying or configuring a real Foundry project."
+        ]
+      },
+      {
+        "heading": "When Foundry practice and paid prep make sense",
+        "points": [
+          "If the credential is your goal, use the separate Azure applications and agents path to work on the implementation objectives. Microsoft's Foundry lab instructions require an Azure subscription to run those exercises. Check your permissions and any resource or model charges before starting; reading the instructions does not include Azure capacity.",
+          "Use Microsoft’s exam page for the current study guide and its sign-in link to the practice assessment. If you're considering paid training, check whether it maps to AI-901, provides guided Foundry practice, and explicitly includes lab access or a voucher. Course completion does not earn the credential; check the separate exam fee for your region."
+        ]
+      }
+    ],
+    "commonMistakes": [
+      "Buying AI-900 prep because the credential name still matches.",
+      "Treating local browser exercises as a substitute for Azure implementation practice.",
+      "Assuming a course price includes cloud usage or the exam."
+    ],
+    "internalLinks": [
+      {
+        "href": "/skills/ai",
+        "label": "Browse AI courses if you only need the underlying skills"
+      },
+      {
+        "href": "/skills/python",
+        "label": "Compare beginner Python courses before the implementation labs"
+      },
+      {
+        "href": "/blog/what-to-compare-before-paying-for-a-course",
+        "label": "Check what a paid course includes before enrolling"
+      }
+    ],
+    "checklist": [
+      "I know whether my goal is AI literacy or the Microsoft credential.",
+      "I mapped my study plan to the current AI-901 objectives.",
+      "I checked Azure access and costs separately from any course or exam fee."
+    ],
+    "sources": [
+      {
+        "href": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-900",
+        "label": "Microsoft: AI-900 retirement"
+      },
+      {
+        "href": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/",
+        "label": "Microsoft: Azure AI Fundamentals credential requirements"
+      },
+      {
+        "href": "https://learn.microsoft.com/en-us/credentials/certifications/exams/ai-901/",
+        "label": "Microsoft: AI-901 objectives, assessment and exam fee"
+      },
+      {
+        "href": "https://learn.microsoft.com/en-us/training/paths/ai-concepts/",
+        "label": "Microsoft Learn: AI concepts for technical learners"
+      },
+      {
+        "href": "https://microsoftlearning.github.io/mslearn-ai-concepts/",
+        "label": "Microsoft Learning: local browser exercises without an Azure subscription"
+      },
+      {
+        "href": "https://learn.microsoft.com/en-us/training/paths/get-started-ai-apps-agents/",
+        "label": "Microsoft Learn: AI applications and agents on Azure"
+      },
+      {
+        "href": "https://microsoftlearning.github.io/mslearn-ai-fundamentals/",
+        "label": "Microsoft Learning: Foundry practice and subscription requirements"
+      }
+    ]
+  },
+  {
     "slug": "az-400-vs-az-401",
     "title": "AZ-400 vs. AZ-401: Which DevOps exam should you prepare for?",
     "description": "Microsoft is retiring AZ-400 on February 1, 2027. Compare prerequisites, what you can reuse from AZ-400 training, and when it makes sense to switch to AZ-401.",
