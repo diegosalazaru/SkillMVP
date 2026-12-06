@@ -107,7 +107,9 @@ export const blogPosts: BlogPost[] = [
         heading: "Start free if you can organize your own practice",
         points: [
           "Use Microsoft’s study guide as a checklist: prepare data, model it, build and analyze reports, and manage and secure Power BI assets. Check the objectives for your exam date.",
-          "Try one project before you pay: import a public dataset, clean it in Power Query, build a model and a few DAX measures, then explain what your report shows. Note which steps you cannot complete without help.",
+          "Try one project before you pay. Open Microsoft’s public PL-300 lab directory and use the exercises on data cleaning, DAX and report design as a checklist. In Power BI Desktop on Windows, clean a public dataset in Power Query, build one measure and explain what your report shows.",
+          "Check the setup before assuming you can run every lab locally. The written instructions are public, but some Power BI Service exercises need a work or school account, and individual labs can have extra setup. Public instructions don’t include a hosted lab, a Service license or the exam.",
+          "If you can repeat the workflow without the instructions, keep studying with the free route and focus on the steps that still trip you up. If the concepts are the problem, guided exercises may help. If access or setup is the problem, check what the paid track actually provides before subscribing.",
           "Use Microsoft’s practice assessment to decide what to revisit. Microsoft points to a newer assessment that requires sign-in."
         ]
       },
@@ -139,6 +141,8 @@ export const blogPosts: BlogPost[] = [
     sources: [
       { href: "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300", label: "Microsoft’s official PL-300 study guide" },
       { href: "https://learn.microsoft.com/en-us/credentials/certifications/exams/pl-300/", label: "Microsoft PL-300 exam and regional pricing" },
+      { href: "https://microsoftlearning.github.io/PL-300-Microsoft-Power-BI-Data-Analyst/", label: "Microsoft’s public PL-300 lab exercises" },
+      { href: "https://microsoftlearning.github.io/PL-300-Microsoft-Power-BI-Data-Analyst/Instructions/Labs/00-setup.html", label: "Microsoft’s Windows lab setup and account requirements" },
       { href: "https://www.datacamp.com/tracks/data-analyst-in-power-bi", label: "DataCamp’s Power BI track" },
       { href: "https://support.datacamp.com/en-us/articles/17598906-microsoft-s-pl-300-certification-through-datacamp", label: "DataCamp’s exam voucher rules" },
       { href: "https://support.datacamp.com/en-us/articles/17598779-understanding-datacamp-s-billing-options-and-installment-payments", label: "DataCamp’s billing options" }
