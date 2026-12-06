@@ -278,9 +278,9 @@ export const blogPosts: BlogPost[] = [
     slug: "free-vs-paid-courses-what-really-changes",
     title: "Free vs. Paid Online Courses: When Is It Worth Paying?",
     description:
-      "Compare free and paid online courses by certificate options, graded projects, and total subscription cost. See when paying is worth it for your goal.",
+      "Is a free certificate of completion enough? Compare it with a paid verified certificate and an exam-based certification before spending money on an online course.",
     intro:
-      "Free and paid courses can both be useful, but they solve different problems. The right choice depends on your objective, timeline, and whether you need verified proof of completion.",
+      "Pay only if the paid option adds something you need, such as graded work or a specific credential. A statement of completion shows you finished a course. A verified course certificate can show you passed its assessments. An exam-based certification requires a separate exam. Check what the issuer actually awards before choosing.",
     sections: [
       {
         heading: "1) What free options do well",
@@ -299,7 +299,16 @@ export const blogPosts: BlogPost[] = [
         ]
       },
       {
-        heading: "3) Decision criteria that matter most",
+        heading: "3) Free certificate of completion vs. paid verified certificate",
+        points: [
+          "Completion record: The Open University’s OpenLearn offers a free Statement of Participation after you complete an enrolled course. It documents completion but does not count as formal credit toward a qualification.",
+          "Verified course certificate: On edX courses with both tracks, free audit access does not award a certificate. Learners in the paid verified track qualify for one by earning a passing score before the course ends. Paying alone does not earn it.",
+          "Exam-based certification: Microsoft Learn training can prepare you for the Power BI Data Analyst Associate certification, but finishing the training does not award the credential. You need to pass the PL-300 exam. Check the exam registration and fee separately from the training.",
+          "If someone else needs the credential, ask which issuer and type they accept. Price alone tells you neither what was assessed nor whether the result meets their requirement."
+        ]
+      },
+      {
+        heading: "4) Decision criteria that matter most",
         points: [
           "Choose based on level fit, expected duration, and language support before looking at promotions.",
           "Compare total cost over expected completion time, especially for subscriptions.",
@@ -307,10 +316,10 @@ export const blogPosts: BlogPost[] = [
         ]
       },
       {
-        heading: "4) Example decision paths",
+        heading: "5) Example decision paths",
         points: [
           "If you are exploring a new field, begin with a free course and then upgrade only if you need deeper projects or certification.",
-          "If you need proof for your resume this quarter, a paid course with clear certificate details may be safer.",
+          "If you want to show what you learned, choose the evidence that suits your goal: a project you can share, a record of completion, or an assessed credential someone has actually requested.",
           "If time is limited, prioritize the option with clear duration and realistic weekly pacing."
         ]
       }
@@ -331,8 +340,13 @@ export const blogPosts: BlogPost[] = [
     checklist: [
       "I know whether my goal is exploration, portfolio output, or certification.",
       "I compared total cost and completion timeline, not just free vs paid labels.",
-      "I confirmed certificate requirements before deciding.",
+      "I checked who issues the credential, what I must complete or pass, and whether the recipient accepts it.",
       "I picked a course whose level and language match my current needs."
+    ],
+    sources: [
+      { href: "https://www.open.edu/openlearn/get-started/frequently-asked-questions/understanding-statements-participation", label: "OpenLearn: Statements of Participation" },
+      { href: "https://support.edx.org/hc/en-us/articles/360013426573-What-are-the-differences-between-audit-free-and-verified-paid-courses", label: "edX: free audit and paid verified tracks" },
+      { href: "https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/", label: "Microsoft: Power BI Data Analyst Associate certification and exam" }
     ]
   }
 ];
