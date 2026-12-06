@@ -8451,5 +8451,2365 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "changes": "Selected and normalized factual learning path fields."
     }
+  },
+  {
+    "courseId": "microsoft-learn-00143dd6a3b9aebd5864ea5d",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/govern-ai-ready-infrastructure/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-06",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:govern-ai-ready-infrastructure",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-00143dd6a3b9aebd5864ea5d-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/govern-ai-ready-infrastructure/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/govern-ai-ready-infrastructure/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/govern-ai-ready-infrastructure/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/govern-ai-ready-infrastructure/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/govern-ai-ready-infrastructure/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/govern-ai-ready-infrastructure/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/govern-ai-ready-infrastructure/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-06T09:03:58.838Z",
+      "candidateDigest": "7e370d0b2f6741bff6b4b2e4400053567025500dc2e13cd82c4a65f6207c772c",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-06T09-03-58-838Z-5d941480-c534-446e-ab3b-1f1ceb81e435",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.wwl.govern-ai-ready-infrastructure"
+      },
+      "discoveredAt": "2026-12-06",
+      "observedAt": "2026-12-06",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/govern-ai-ready-infrastructure/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/govern-ai-ready-infrastructure/index.yml"
+        ],
+        "observedAt": "2026-12-06"
+      }
+    },
+    "sourceCategory": "cloud-computing",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "9c24d559a86874385e9f11a37ac93660271191731114ec85df0c2eaba39103b5",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/govern-ai-ready-infrastructure/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-205a31414b539e53dc54d3b8",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-non-relational-data/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-06",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:azure-data-fundamentals-explore-non-relational-data",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-205a31414b539e53dc54d3b8-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-non-relational-data/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-non-relational-data/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/azure-data-fundamentals-explore-non-relational-data/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/azure-data-fundamentals-explore-non-relational-data/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-non-relational-data/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-non-relational-data/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-non-relational-data/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-06T09:03:58.838Z",
+      "candidateDigest": "b27b4879f935b0651f9b07f1e37cbde20d53ad168bbfa2e9d1e955371e9e9d8f",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-06T09-03-58-838Z-5d941480-c534-446e-ab3b-1f1ceb81e435",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.wwl.azure-data-fundamentals-explore-non-relational-data"
+      },
+      "discoveredAt": "2026-12-06",
+      "observedAt": "2026-12-06",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-non-relational-data/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/azure-data-fundamentals-explore-non-relational-data/index.yml"
+        ],
+        "observedAt": "2026-12-06"
+      }
+    },
+    "sourceCategory": "data-analysis",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "6da9afa9a6914304016580436d4f4f0e5243e8b1a4ee1d8790e3336fbd5133d9",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/azure-data-fundamentals-explore-non-relational-data/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-27ebda28bafe90529cf82548",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/write-advanced-transact-sql-queries/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-06",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:write-advanced-transact-sql-queries",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-27ebda28bafe90529cf82548-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/write-advanced-transact-sql-queries/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/write-advanced-transact-sql-queries/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/write-advanced-transact-sql-queries/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/write-advanced-transact-sql-queries/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/write-advanced-transact-sql-queries/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/write-advanced-transact-sql-queries/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/write-advanced-transact-sql-queries/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-06T09:03:58.838Z",
+      "candidateDigest": "a78717acb613f9676f36ffa2e033ebb23638ccf4e3a50ee72dce401c2a29dcd6",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-06T09-03-58-838Z-5d941480-c534-446e-ab3b-1f1ceb81e435",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.wwl.write-advanced-transact-sql-queries"
+      },
+      "discoveredAt": "2026-12-06",
+      "observedAt": "2026-12-06",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/write-advanced-transact-sql-queries/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/write-advanced-transact-sql-queries/index.yml"
+        ],
+        "observedAt": "2026-12-06"
+      }
+    },
+    "sourceCategory": "data-analysis",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "338e81546e931cf7114dcde17d47d6eaaab5f0cae8525f9c7fa0a93393891b1f",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/write-advanced-transact-sql-queries/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-3a32dcc3d4d0eeb8054e9ec8",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/ai-concepts/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-06",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:ai-concepts",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-3a32dcc3d4d0eeb8054e9ec8-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/ai-concepts/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/ai-concepts/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/ai-concepts/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/ai-concepts/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/ai-concepts/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/ai-concepts/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/ai-concepts/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-06T09:03:58.838Z",
+      "candidateDigest": "fd10621106bc1296cf392f229e412fe23483d14032497db6e3f314c957dfed34",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-06T09-03-58-838Z-5d941480-c534-446e-ab3b-1f1ceb81e435",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.ai-technical-concepts"
+      },
+      "discoveredAt": "2026-12-06",
+      "observedAt": "2026-12-06",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/ai-concepts/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/ai-concepts/index.yml"
+        ],
+        "observedAt": "2026-12-06"
+      }
+    },
+    "sourceCategory": "ai",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "71b45e36bfd8750fa64b9beb916ad46b0360919929bc1c3f8bcbefc62d019bcb",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/ai-concepts/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-3d98ad93e125f05d8f9ebfe1",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/operationalize-ai-responsibly/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-06",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:operationalize-ai-responsibly",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-3d98ad93e125f05d8f9ebfe1-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/operationalize-ai-responsibly/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/operationalize-ai-responsibly/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/operationalize-ai-responsibly/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/operationalize-ai-responsibly/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/operationalize-ai-responsibly/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/operationalize-ai-responsibly/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/operationalize-ai-responsibly/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-06T09:03:58.838Z",
+      "candidateDigest": "641a78a3507b9dbb3f30eda232d862eaab02e5dd1cd7b5716637d20946686178",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-06T09-03-58-838Z-5d941480-c534-446e-ab3b-1f1ceb81e435",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.azure.operationalize-ai-responsibly"
+      },
+      "discoveredAt": "2026-12-06",
+      "observedAt": "2026-12-06",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/operationalize-ai-responsibly/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/operationalize-ai-responsibly/index.yml"
+        ],
+        "observedAt": "2026-12-06"
+      }
+    },
+    "sourceCategory": "ai",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "a0b1afea40419f0c610480d13146cb3e7fc00425ad8c842da9057a3cdb6299a0",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/operationalize-ai-responsibly/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-652fe47399ff1d1ac505bc05",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/get-started-ai-apps-agents/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-06",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:get-started-ai-apps-agents",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-652fe47399ff1d1ac505bc05-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/get-started-ai-apps-agents/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/get-started-ai-apps-agents/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/get-started-ai-apps-agents/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/get-started-ai-apps-agents/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/get-started-ai-apps-agents/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/get-started-ai-apps-agents/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/get-started-ai-apps-agents/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-06T09:03:58.838Z",
+      "candidateDigest": "4e0b91ca00230e577ae25ea061effedb801e5f0c0da503ab471a70d389bae943",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-06T09-03-58-838Z-5d941480-c534-446e-ab3b-1f1ceb81e435",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.wwl.get-started-ai-apps-agents"
+      },
+      "discoveredAt": "2026-12-06",
+      "observedAt": "2026-12-06",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/get-started-ai-apps-agents/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/get-started-ai-apps-agents/index.yml"
+        ],
+        "observedAt": "2026-12-06"
+      }
+    },
+    "sourceCategory": "ai",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "537680a0923419fae30f310b0abc6b0405a6f8d4265eb262f884076fb8b549f0",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/get-started-ai-apps-agents/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-70ba8aba4043c53faa42bd16",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/monitor-maintain-azure-virtual-desktop-infrastructure/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-06",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:monitor-maintain-azure-virtual-desktop-infrastructure",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-70ba8aba4043c53faa42bd16-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/monitor-maintain-azure-virtual-desktop-infrastructure/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/monitor-maintain-azure-virtual-desktop-infrastructure/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/monitor-maintain-azure-virtual-desktop-infrastructure/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/monitor-maintain-azure-virtual-desktop-infrastructure/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/monitor-maintain-azure-virtual-desktop-infrastructure/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/monitor-maintain-azure-virtual-desktop-infrastructure/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/monitor-maintain-azure-virtual-desktop-infrastructure/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-06T09:03:58.838Z",
+      "candidateDigest": "b910b11a40aa9159a2bef9e04f2c7e33f61cac81d412466b794cd09f46b7223f",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-06T09-03-58-838Z-5d941480-c534-446e-ab3b-1f1ceb81e435",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.wwl.monitor-maintain-azure-virtual-desktop-infrastructure"
+      },
+      "discoveredAt": "2026-12-06",
+      "observedAt": "2026-12-06",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/monitor-maintain-azure-virtual-desktop-infrastructure/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/monitor-maintain-azure-virtual-desktop-infrastructure/index.yml"
+        ],
+        "observedAt": "2026-12-06"
+      }
+    },
+    "sourceCategory": "cloud-computing",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "089468b90e4cbc2fa9088718bf7ee61931c5824203390de82b4fdb785436e475",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/monitor-maintain-azure-virtual-desktop-infrastructure/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-7380cc3f44ccdb3b31c3bdec",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-relational-data/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-06",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:azure-data-fundamentals-explore-relational-data",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-7380cc3f44ccdb3b31c3bdec-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-relational-data/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-relational-data/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/azure-data-fundamentals-explore-relational-data/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/azure-data-fundamentals-explore-relational-data/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-relational-data/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-relational-data/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-relational-data/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-06T09:03:58.838Z",
+      "candidateDigest": "b68fd332b22754628802051c3c86707ad5d384e5a91ee9fe046b9d55d36636e8",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-06T09-03-58-838Z-5d941480-c534-446e-ab3b-1f1ceb81e435",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.wwl.azure-data-fundamentals-explore-relational-data"
+      },
+      "discoveredAt": "2026-12-06",
+      "observedAt": "2026-12-06",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-relational-data/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/azure-data-fundamentals-explore-relational-data/index.yml"
+        ],
+        "observedAt": "2026-12-06"
+      }
+    },
+    "sourceCategory": "data-analysis",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "8d516a21cca35f4073bec9955f0fd1740943fcd451b08a963e016894072405d8",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/azure-data-fundamentals-explore-relational-data/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-90153c791bae62a713ca3cfb",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/manage-virtualization-containers-hybrid-environment/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-06",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:manage-virtualization-containers-hybrid-environment",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-90153c791bae62a713ca3cfb-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/manage-virtualization-containers-hybrid-environment/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/manage-virtualization-containers-hybrid-environment/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/manage-virtualization-containers-hybrid-environment/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/manage-virtualization-containers-hybrid-environment/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/manage-virtualization-containers-hybrid-environment/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/manage-virtualization-containers-hybrid-environment/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/manage-virtualization-containers-hybrid-environment/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-06T09:03:58.838Z",
+      "candidateDigest": "303a27d6545d2221fc9b1d062691082f7b373c61a5b3dabea64a440679dfd457",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-06T09-03-58-838Z-5d941480-c534-446e-ab3b-1f1ceb81e435",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.wwl.manage-virtualization-containers-hybrid-environment"
+      },
+      "discoveredAt": "2026-12-06",
+      "observedAt": "2026-12-06",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/manage-virtualization-containers-hybrid-environment/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/manage-virtualization-containers-hybrid-environment/index.yml"
+        ],
+        "observedAt": "2026-12-06"
+      }
+    },
+    "sourceCategory": "cloud-computing",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "4a0b287ba9c297bd76dce27cf49096be6515c90a2753725ebcd672252fb2870f",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/manage-virtualization-containers-hybrid-environment/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-92ecb05dd8043111b5708367",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-data-warehouse-analytics/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-06",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:azure-data-fundamentals-explore-data-warehouse-analytics",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-92ecb05dd8043111b5708367-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-data-warehouse-analytics/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-data-warehouse-analytics/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/azure-data-fundamentals-explore-data-warehouse-analytics/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/azure-data-fundamentals-explore-data-warehouse-analytics/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-data-warehouse-analytics/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-data-warehouse-analytics/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-data-warehouse-analytics/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-06T09:03:58.838Z",
+      "candidateDigest": "5df96ac8a7c620fae74a9cca169ec94a2e825df1868fad153aeef625869e5c54",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-06T09-03-58-838Z-5d941480-c534-446e-ab3b-1f1ceb81e435",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.wwl.azure-data-fundamentals-explore-data-warehouse-analytics"
+      },
+      "discoveredAt": "2026-12-06",
+      "observedAt": "2026-12-06",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-data-warehouse-analytics/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/azure-data-fundamentals-explore-data-warehouse-analytics/index.yml"
+        ],
+        "observedAt": "2026-12-06"
+      }
+    },
+    "sourceCategory": "data-analysis",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "1eb92b813da677e2608e9f14614cea6179f2c5cba1033f9f62e72f5b115271f7",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/azure-data-fundamentals-explore-data-warehouse-analytics/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-958e12c1621c2c4c905cc4a8",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/design-implement-microsoft-azure-networking-solutions-az-700/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-06",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:design-implement-microsoft-azure-networking-solutions-az-700",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-958e12c1621c2c4c905cc4a8-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/design-implement-microsoft-azure-networking-solutions-az-700/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/design-implement-microsoft-azure-networking-solutions-az-700/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/design-implement-microsoft-azure-networking-solutions-az-700/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/design-implement-microsoft-azure-networking-solutions-az-700/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/design-implement-microsoft-azure-networking-solutions-az-700/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/design-implement-microsoft-azure-networking-solutions-az-700/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/design-implement-microsoft-azure-networking-solutions-az-700/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-06T09:03:58.838Z",
+      "candidateDigest": "d9fd06f5559ff4b3156467da021b6fa3000f9aa4691e609f88d1f89b59de61e7",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-06T09-03-58-838Z-5d941480-c534-446e-ab3b-1f1ceb81e435",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.wwl.designing-implementing-microsoft-azure-networking-solutions-az-700"
+      },
+      "discoveredAt": "2026-12-06",
+      "observedAt": "2026-12-06",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/design-implement-microsoft-azure-networking-solutions-az-700/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/design-implement-microsoft-azure-networking-solutions-az-700/index.yml"
+        ],
+        "observedAt": "2026-12-06"
+      }
+    },
+    "sourceCategory": "cloud-computing",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "7d348aee1d77f46a1c92357d74f030cde206726c25f1e713ad9a5da0e39fd7c6",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/design-implement-microsoft-azure-networking-solutions-az-700/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-97b451fd992ac435986b7ed9",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/evaluate-generative-ai-apps/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-06",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:evaluate-generative-ai-apps",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-97b451fd992ac435986b7ed9-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/evaluate-generative-ai-apps/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/evaluate-generative-ai-apps/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/evaluate-generative-ai-apps/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/evaluate-generative-ai-apps/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/evaluate-generative-ai-apps/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/evaluate-generative-ai-apps/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/evaluate-generative-ai-apps/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-06T09:03:58.838Z",
+      "candidateDigest": "3b275960468ca438a1402243c00fa689290fea4653f9e2056295aff7077e780c",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-06T09-03-58-838Z-5d941480-c534-446e-ab3b-1f1ceb81e435",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.azure-evaluate-generative-ai-apps"
+      },
+      "discoveredAt": "2026-12-06",
+      "observedAt": "2026-12-06",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/evaluate-generative-ai-apps/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/evaluate-generative-ai-apps/index.yml"
+        ],
+        "observedAt": "2026-12-06"
+      }
+    },
+    "sourceCategory": "ai",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "fbc662f0e132492e78c2870a1c6183d52b92020b41390e02d2858d209eb9e3b8",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/evaluate-generative-ai-apps/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-9d657e78b4f9fca75c71506e",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/deploy-cloud-native-applications-to-azure-container-apps/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-06",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:deploy-cloud-native-applications-to-azure-container-apps",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-9d657e78b4f9fca75c71506e-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/deploy-cloud-native-applications-to-azure-container-apps/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/deploy-cloud-native-applications-to-azure-container-apps/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/deploy-cloud-native-applications-to-azure-container-apps/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/deploy-cloud-native-applications-to-azure-container-apps/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/deploy-cloud-native-applications-to-azure-container-apps/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/deploy-cloud-native-applications-to-azure-container-apps/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/deploy-cloud-native-applications-to-azure-container-apps/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-06T09:03:58.838Z",
+      "candidateDigest": "755aa13e94386181932da8567b50564e13ae7a7bfe1783519355de1fb3ead365",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-06T09-03-58-838Z-5d941480-c534-446e-ab3b-1f1ceb81e435",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.wwl.deploy-cloud-native-applications-to-azure-container-apps"
+      },
+      "discoveredAt": "2026-12-06",
+      "observedAt": "2026-12-06",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/deploy-cloud-native-applications-to-azure-container-apps/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/deploy-cloud-native-applications-to-azure-container-apps/index.yml"
+        ],
+        "observedAt": "2026-12-06"
+      }
+    },
+    "sourceCategory": "cloud-computing",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "974273f460987a0eb6be6b0fa49d3b82f56f8fc4dae42b289910b5b6d0548e5d",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/deploy-cloud-native-applications-to-azure-container-apps/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-9f8f8ef77425ddf17c9a6654",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/build-operate-machine-learning-solutions-azure-databricks/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-06",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:build-operate-machine-learning-solutions-azure-databricks",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-9f8f8ef77425ddf17c9a6654-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/build-operate-machine-learning-solutions-azure-databricks/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/build-operate-machine-learning-solutions-azure-databricks/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/build-operate-machine-learning-solutions-azure-databricks/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/build-operate-machine-learning-solutions-azure-databricks/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/build-operate-machine-learning-solutions-azure-databricks/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/build-operate-machine-learning-solutions-azure-databricks/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/build-operate-machine-learning-solutions-azure-databricks/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-06T09:03:58.838Z",
+      "candidateDigest": "3bcd241bed978d05690942f9226729bfd4ef4f5f18ab4d682d9d85079f0b1329",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-06T09-03-58-838Z-5d941480-c534-446e-ab3b-1f1ceb81e435",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.wwl.build-operate-machine-learning-solutions-azure-databricks"
+      },
+      "discoveredAt": "2026-12-06",
+      "observedAt": "2026-12-06",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/build-operate-machine-learning-solutions-azure-databricks/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/build-operate-machine-learning-solutions-azure-databricks/index.yml"
+        ],
+        "observedAt": "2026-12-06"
+      }
+    },
+    "sourceCategory": "machine-learning",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "ef6cdb903375adaab9b8675cd7625b80d3dd673403ef6a7b0150e990af5d5e59",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/build-operate-machine-learning-solutions-azure-databricks/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-aee7a21598fb128bbb74db14",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/prepare-ai-ready-analytics-data/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-06",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:prepare-ai-ready-analytics-data",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-aee7a21598fb128bbb74db14-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/prepare-ai-ready-analytics-data/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/prepare-ai-ready-analytics-data/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/prepare-ai-ready-analytics-data/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/prepare-ai-ready-analytics-data/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/prepare-ai-ready-analytics-data/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/prepare-ai-ready-analytics-data/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/prepare-ai-ready-analytics-data/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-06T09:03:58.838Z",
+      "candidateDigest": "1bd953190b11978ae742347d1bdfcde1ea6fbe6321cd9a14e9a886b96f9ea100",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-06T09-03-58-838Z-5d941480-c534-446e-ab3b-1f1ceb81e435",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.wwl.prepare-ai-ready-analytics-data"
+      },
+      "discoveredAt": "2026-12-06",
+      "observedAt": "2026-12-06",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/prepare-ai-ready-analytics-data/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/prepare-ai-ready-analytics-data/index.yml"
+        ],
+        "observedAt": "2026-12-06"
+      }
+    },
+    "sourceCategory": "data-analysis",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "2abcaffcb125e77d9f44d18889347d245605c634e6391482e71884092864f84e",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/prepare-ai-ready-analytics-data/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-c31411183c4440c20aed7096",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/responsible-use-of-artificial-intelligence-in-education/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-06",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:responsible-use-of-artificial-intelligence-in-education",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-c31411183c4440c20aed7096-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/responsible-use-of-artificial-intelligence-in-education/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/responsible-use-of-artificial-intelligence-in-education/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/responsible-use-of-artificial-intelligence-in-education/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/responsible-use-of-artificial-intelligence-in-education/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/responsible-use-of-artificial-intelligence-in-education/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/responsible-use-of-artificial-intelligence-in-education/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/responsible-use-of-artificial-intelligence-in-education/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-06T09:03:58.838Z",
+      "candidateDigest": "cce2b84919eed12ea6ee3ae43bb98c40679f342b4b542c42ec9b0996faeac120",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-06T09-03-58-838Z-5d941480-c534-446e-ab3b-1f1ceb81e435",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.philanthropies.responsible-use-of-artificial-intelligence-in-education"
+      },
+      "discoveredAt": "2026-12-06",
+      "observedAt": "2026-12-06",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/responsible-use-of-artificial-intelligence-in-education/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/responsible-use-of-artificial-intelligence-in-education/index.yml"
+        ],
+        "observedAt": "2026-12-06"
+      }
+    },
+    "sourceCategory": "ai",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "e70a72378034b305004c129fbdc89a4cf0ef0f349b8d459e25efe40691dba2a7",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/responsible-use-of-artificial-intelligence-in-education/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-c70fe41f603dccb4f7ca8070",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/deploy-configure-azure-monitor/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-06",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:deploy-configure-azure-monitor",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-c70fe41f603dccb4f7ca8070-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/deploy-configure-azure-monitor/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/deploy-configure-azure-monitor/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/deploy-configure-azure-monitor/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/deploy-configure-azure-monitor/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/deploy-configure-azure-monitor/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/deploy-configure-azure-monitor/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/deploy-configure-azure-monitor/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-06T09:03:58.838Z",
+      "candidateDigest": "fafd38d9d431c5470ba672940c881bb09e2810fdf090e0761cdbe0ef8a8c167d",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-06T09-03-58-838Z-5d941480-c534-446e-ab3b-1f1ceb81e435",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.wwl.deploy-configure-azure-monitor"
+      },
+      "discoveredAt": "2026-12-06",
+      "observedAt": "2026-12-06",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/deploy-configure-azure-monitor/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/deploy-configure-azure-monitor/index.yml"
+        ],
+        "observedAt": "2026-12-06"
+      }
+    },
+    "sourceCategory": "cloud-computing",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "cd52534052be023e7a3faf050f783df3c7d0fd00e5106f0fef943df6228cab2d",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/deploy-configure-azure-monitor/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-d38e07e573117b875a532bba",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/microsoft-learn-azure-database-for-postgresql/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-06",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:microsoft-learn-azure-database-for-postgresql",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-d38e07e573117b875a532bba-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/microsoft-learn-azure-database-for-postgresql/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/microsoft-learn-azure-database-for-postgresql/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/microsoft-learn-azure-database-for-postgresql/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/microsoft-learn-azure-database-for-postgresql/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/microsoft-learn-azure-database-for-postgresql/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/microsoft-learn-azure-database-for-postgresql/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/microsoft-learn-azure-database-for-postgresql/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-06T09:03:58.838Z",
+      "candidateDigest": "fa5b064b96b811571089ee78351974dad533ca3f4dbb8642ccc56d94350f41b2",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-06T09-03-58-838Z-5d941480-c534-446e-ab3b-1f1ceb81e435",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.wwl.microsoft-learn-azure-database-for-postgresql"
+      },
+      "discoveredAt": "2026-12-06",
+      "observedAt": "2026-12-06",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/microsoft-learn-azure-database-for-postgresql/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/microsoft-learn-azure-database-for-postgresql/index.yml"
+        ],
+        "observedAt": "2026-12-06"
+      }
+    },
+    "sourceCategory": "cloud-computing",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "c0ef40fd83a93fce594e7877396dc490422520918280974b7aeb3cf581622478",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/microsoft-learn-azure-database-for-postgresql/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-da460835bcc43a13755fce96",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/fundamentals-bicep/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-06",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:fundamentals-bicep",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-da460835bcc43a13755fce96-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/fundamentals-bicep/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/fundamentals-bicep/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/fundamentals-bicep/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/fundamentals-bicep/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/fundamentals-bicep/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/fundamentals-bicep/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/fundamentals-bicep/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-06T09:03:58.838Z",
+      "candidateDigest": "2ac2a2930e4458e8a0c16f5bf4ce34cc357c83035367df9c27c050f09e56f3b4",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-06T09-03-58-838Z-5d941480-c534-446e-ab3b-1f1ceb81e435",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.bicep-deploy-manage"
+      },
+      "discoveredAt": "2026-12-06",
+      "observedAt": "2026-12-06",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/fundamentals-bicep/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/fundamentals-bicep/index.yml"
+        ],
+        "observedAt": "2026-12-06"
+      }
+    },
+    "sourceCategory": "cloud-computing",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "f6ffbfce93274d05982b7efe9064f96a06a3b7746642a03b76b846057b49f4a1",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/fundamentals-bicep/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-ddd6c687c69a10c46fe48bc4",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-core-data-concepts/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-06",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:azure-data-fundamentals-explore-core-data-concepts",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-ddd6c687c69a10c46fe48bc4-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-core-data-concepts/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-core-data-concepts/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/azure-data-fundamentals-explore-core-data-concepts/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/azure-data-fundamentals-explore-core-data-concepts/index.yml",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-core-data-concepts/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-core-data-concepts/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-core-data-concepts/",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-06T09:03:58.838Z",
+      "candidateDigest": "756518a32ae24d3d4fe344c0c90f205e48b58064447fdaa537141d1a7e958724",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-06T09-03-58-838Z-5d941480-c534-446e-ab3b-1f1ceb81e435",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.wwl.azure-data-fundamentals-explore-core-data-concepts"
+      },
+      "discoveredAt": "2026-12-06",
+      "observedAt": "2026-12-06",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-core-data-concepts/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/azure-data-fundamentals-explore-core-data-concepts/index.yml"
+        ],
+        "observedAt": "2026-12-06"
+      }
+    },
+    "sourceCategory": "data-analysis",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "0b6548dbb87c1985fbb3a21be56d7a356d44c8c43de15f368c6f6a50c1e5cbff",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/azure-data-fundamentals-explore-core-data-concepts/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
   }
 ]
