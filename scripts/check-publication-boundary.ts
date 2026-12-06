@@ -10,6 +10,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { SaylorCourseDisclosure } from "../app/courses/[courseId]/SaylorCourseDisclosure";
 import saylorFixture from "../docs/issue-135-saylor-manual-pilot.json";
 import saylorExtension from "../docs/issue-135-saylor-manual-extension.json";
+import saylorDataTopics from "../docs/issue-135-saylor-manual-data-topics.json";
 import { CourseSchema } from "../src/lib/schema/course";
 import { resolveSaylorListing } from "../src/lib/saylor-listing";
 import { ingestCandidateInput, markCandidatesReviewed } from "./lib/candidate-pipeline";
@@ -338,7 +339,7 @@ for (const item of courses.filter(({platform}) => platform === ACADEMY_PLATFORM)
 }
 
 const saylorDate = "2026-12-06";
-const saylorReviewed = [saylorFixture, saylorExtension].flatMap((fixture) => {
+const saylorReviewed = [saylorFixture, saylorExtension, saylorDataTopics].flatMap((fixture) => {
   const reviewed = markCandidatesReviewed(ingestCandidateInput(fixture), {
     asOf: saylorDate,
     reviewedAt: saylorDate,
@@ -347,7 +348,7 @@ const saylorReviewed = [saylorFixture, saylorExtension].flatMap((fixture) => {
   });
   return reviewed.candidates.map((record) => ({record, batchId: reviewed.batchId}));
 });
-assert.equal(saylorReviewed.length, 4, "Only the four scoped origins are in the synthetic proof.");
+assert.equal(saylorReviewed.length, 6, "Only the six scoped origins are in the synthetic proof.");
 for (const {record, batchId} of saylorReviewed) {
   const course = CourseSchema.parse(record.course);
   const proof = {
@@ -380,7 +381,12 @@ for (const {record, batchId} of saylorReviewed) {
   assert.ok(html.includes('href="' + credit.noticesUrl + '"'));
   assert.equal(html.includes("online-proctored final exam"), course.id.endsWith("bus402"));
   assert.equal(html.includes("optional college-credit pathway"), course.id.endsWith("bus402"));
-  const expectedUnits = course.id.endsWith("cs205") ? 4.8 : course.id.endsWith("prdv006") ? 1.1 : undefined;
+  const expectedUnits = ({
+    "saylor-university-cs205": 4.8,
+    "saylor-university-prdv006": 1.1,
+    "saylor-university-cs250": 6.7,
+    "saylor-university-cs403": 2.9
+  } as Record<string, number | undefined>)[course.id];
   if (expectedUnits !== undefined) {
     const certified = `${expectedUnits} continuing education units (CEUs)`;
     assert.ok(credit.access.includes(certified));

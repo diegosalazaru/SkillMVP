@@ -36,6 +36,20 @@ const scopes = {
     continuingEducationUnits: 4.8,
     access: completionWithContinuingEducation(4.8)
   },
+  "saylor-university-cs250": {
+    nativeId: "CS250", title: "Python for Data Science", skill: "data-science", level: "unknown",
+    syllabus: "https://learn.saylor.org/mod/page/view.php?id=37867",
+    priceCondition: completionPriceCondition,
+    continuingEducationUnits: 6.7,
+    access: completionWithContinuingEducation(6.7)
+  },
+  "saylor-university-cs403": {
+    nativeId: "CS403", title: "Introduction to Modern Database Systems", skill: "data-analysis", level: "unknown",
+    syllabus: "https://learn.saylor.org/mod/page/view.php?id=81486",
+    priceCondition: completionPriceCondition,
+    continuingEducationUnits: 2.9,
+    access: completionWithContinuingEducation(2.9)
+  },
   "saylor-university-prdv006": {
     nativeId: "PRDV006", title: "Spreadsheets II: Formatting and Functions", skill: "data-analysis", level: "unknown",
     syllabus: "https://learn.saylor.org/mod/page/view.php?id=82823",

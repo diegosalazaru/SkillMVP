@@ -352,18 +352,18 @@ const dataAnalysisCourses = getCoursesForSkill("data-analysis");
 const pythonCourses = getCoursesForSkill("python");
 const analysisFilters = getSkillFilterOptions(dataAnalysisCourses);
 const pythonFilters = getSkillFilterOptions(pythonCourses);
-const hasAdmittedSaylorSpreadsheet = dataAnalysisCourses.some(({ id, saylorListing }) =>
-  id === "saylor-university-prdv006" &&
-  saylorListing?.sourceUrl === "https://learn.saylor.org/course/prdv006"
+const hasAdmittedSaylorDataAnalysis = dataAnalysisCourses.some(({ id, saylorListing }) =>
+  (id === "saylor-university-prdv006" && saylorListing?.sourceUrl === "https://learn.saylor.org/course/prdv006") ||
+  (id === "saylor-university-cs403" && saylorListing?.sourceUrl === "https://learn.saylor.org/course/cs403")
 );
 assert.deepEqual(analysisFilters.platforms, [
   "All",
   "Coursera",
   "LinkedIn Learning",
   "Microsoft Learn",
-  ...(hasAdmittedSaylorSpreadsheet ? ["Saylor University"] : []),
+  ...(hasAdmittedSaylorDataAnalysis ? ["Saylor University"] : []),
   "data.europa academy"
-], "Only the exact admitted Saylor spreadsheet listing can expand the expected provider list.");
+], "Only the exact admitted Saylor spreadsheet or database listing can expand the expected provider list.");
 const hasAdmittedSaylorPython = pythonCourses.some(({ id, saylorListing }) =>
   id === "saylor-university-cs105" &&
   saylorListing?.sourceUrl === "https://learn.saylor.org/course/cs105"
