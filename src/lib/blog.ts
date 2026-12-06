@@ -19,6 +19,89 @@ export const powerBiGuideSlug = "pl-300-microsoft-learn-vs-datacamp";
 
 export const blogPosts: BlogPost[] = [
   {
+    "slug": "dp-600-vs-dp-700",
+    "title": "DP-600 vs. DP-700: Which Microsoft Fabric exam should you study for?",
+    "description": "Choose DP-600 for Fabric analytics and semantic models or DP-700 for data ingestion and operations. Try both on one delivery dataset before booking an exam.",
+    "intro": "Start with DP-600 (Fabric Analytics Engineer Associate) if your job is to make reporting metrics trustworthy and reusable. Start with DP-700 (Fabric Data Engineer Associate) if your job is to get data into Fabric reliably and keep those loads running. Both involve data preparation. The better first exam depends on which part of the work you need to own.",
+    "sections": [
+      {
+        "heading": "DP-700: Get raw deliveries into a table you can trust",
+        "points": [
+          "Imagine that each depot sends a daily CSV with a delivery ID, depot, promised time, and actual delivery time. One file arrives late and another repeats a delivery. Your task is to get to one row per delivery in a Fabric lakehouse table without adding duplicates when a file is rerun. Keep a record of each load so someone can see when it failed or when a depot’s file is missing.",
+          "That is the DP-700 side of the exercise: choose how to load and transform data, decide when the pipeline runs, and make failures visible. Start with Microsoft Learn’s Ingest data with Microsoft Fabric path for loading and orchestration. Use the official DP-700 study guide for the separate monitoring, troubleshooting, security, and optimization objectives."
+        ]
+      },
+      {
+        "heading": "DP-600: Turn the same table into a consistent report metric",
+        "points": [
+          "Use that same table to define an on-time delivery rate. Count completed deliveries with an actual time at or before their promised time, and divide by completed deliveries with both timestamps. Use the same DAX measure in a depot view and an overall view. Check the overall rate from the underlying counts instead of averaging the individual depot percentages.",
+          "That is the DP-600 side of the exercise: turn a business rule into a reusable metric in a semantic model, the shared layer that defines relationships and calculations for reports. Start with the semantic-model path if you already know basic Power BI reporting, DAX, and dimensional modeling. The official DP-600 study guide also covers preparing data and maintaining and securing analytics assets."
+        ]
+      },
+      {
+        "heading": "Pick the first gap, not the higher exam number",
+        "points": [
+          "The exams overlap in data preparation, workspace security, and governance. DP-600 includes ingestion and transformation; DP-700 includes monitoring semantic model refresh. A useful tie-breaker is the failure you need to fix first: missing or duplicated records point toward DP-700; two reports disagreeing about the same metric point toward DP-600.",
+          "Compare the two free Microsoft Learn paths below as targeted starting points, not full exam courses. Course completion does not earn either credential. Booking the exam is separate; use the official credential page to check current regional pricing. Hands-on Fabric practice also needs appropriate workspace access. Check Microsoft’s trial eligibility and your organization’s settings before assuming you can run exercises in Fabric."
+        ]
+      }
+    ],
+    "commonMistakes": [
+      "Assuming DP-700 comes after DP-600 because the exam number is higher.",
+      "Treating DP-600 as only report design or DP-700 as only copying files.",
+      "Buying a course or booking an exam before checking which objectives and hands-on practice you still need."
+    ],
+    "internalLinks": [
+      {
+        "href": "/compare?ids=microsoft-learn-8cd25f528710ccb5952cd4d1,microsoft-learn-ab61d466e07f80e0952f07ef",
+        "label": "Compare the Fabric ingestion and semantic-model learning paths"
+      },
+      {
+        "href": "/blog/dp-900-vs-pl-300",
+        "label": "Compare beginner cloud data concepts with Power BI report-building"
+      }
+    ],
+    "checklist": [
+      "I can say whether I need to own the data load or the reporting metric first.",
+      "I checked the full study guide and chose which gap to practice.",
+      "I checked Fabric workspace access and exam booking separately."
+    ],
+    "sources": [
+      {
+        "href": "https://learn.microsoft.com/en-us/credentials/certifications/fabric-analytics-engineer-associate/",
+        "label": "Microsoft: Fabric Analytics Engineer Associate credential (DP-600)"
+      },
+      {
+        "href": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600",
+        "label": "Microsoft: DP-600 study guide"
+      },
+      {
+        "href": "https://learn.microsoft.com/en-us/credentials/certifications/fabric-data-engineer-associate/",
+        "label": "Microsoft: Fabric Data Engineer Associate credential (DP-700)"
+      },
+      {
+        "href": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700",
+        "label": "Microsoft: DP-700 study guide"
+      },
+      {
+        "href": "https://learn.microsoft.com/en-us/training/paths/design-manage-semantic-models-fabric/",
+        "label": "Microsoft Learn: Design and manage semantic models in Microsoft Fabric"
+      },
+      {
+        "href": "https://learn.microsoft.com/en-us/training/paths/ingest-data-with-microsoft-fabric/",
+        "label": "Microsoft Learn: Ingest data with Microsoft Fabric"
+      },
+      {
+        "href": "https://learn.microsoft.com/en-us/training/support/faq",
+        "label": "Microsoft Learn: Free training and account FAQ"
+      },
+      {
+        "href": "https://learn.microsoft.com/en-us/fabric/fundamentals/fabric-trial",
+        "label": "Microsoft: Fabric trial and workspace access"
+      }
+    ]
+  },
+  {
     "slug": "google-vs-ibm-data-analyst-certificate",
     "title": "Google vs. IBM Data Analyst Certificate: Which Coursera Program Fits?",
     "description": "Compare the Google and IBM beginner data analytics certificates by tools, project work, and what you want to produce. Try a short returns-rate exercise before choosing.",
@@ -189,6 +272,10 @@ export const blogPosts: BlogPost[] = [
       {
         "href": "/blog/pl-300-microsoft-learn-vs-datacamp",
         "label": "Compare Microsoft Learn and DataCamp for PL-300 preparation"
+      },
+      {
+        "href": "/blog/dp-600-vs-dp-700",
+        "label": "Already working in Fabric? Compare the DP-600 and DP-700 paths"
       },
       {
         "href": "/skills/data-analysis",
