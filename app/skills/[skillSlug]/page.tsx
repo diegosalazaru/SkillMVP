@@ -23,6 +23,19 @@ const dataAnalysisCopy = {
   intro: "Compare free data visualisation training from data.europa academy and free Power BI training from Microsoft Learn with Coursera professional certificates and the data analyst path on LinkedIn Learning. Check content, time and cost before choosing."
 };
 
+const ai901Training = [
+  {
+    id: "microsoft-learn-3a32dcc3d4d0eeb8054e9ec8",
+    title: "AI concepts for developers and technology professionals",
+    url: "https://learn.microsoft.com/en-us/training/paths/ai-concepts/"
+  },
+  {
+    id: "microsoft-learn-652fe47399ff1d1ac505bc05",
+    title: "Get started with AI applications and agents on Azure",
+    url: "https://learn.microsoft.com/en-us/training/paths/get-started-ai-apps-agents/"
+  }
+];
+
 const getDataAnalysisCopy = (skillSlug: string, courses: ReturnType<typeof getCoursesForSkill>) => {
   if (skillSlug !== "data-analysis") return undefined;
   const hasFreeExample = (
@@ -104,7 +117,12 @@ export default function SkillPage({ params }: SkillPageProps) {
       "title" in course.verifiedFields && course.verifiedFields.title === true &&
       course.title.startsWith("AZ-104:"))
       ? { slug: "az-400-vs-az-401", prompt: "Planning a Microsoft DevOps credential?" }
-      : undefined;
+      : skill.slug === "ai" && ai901Training.every(({ id, title, url }) => skillCourses.some((course) =>
+        course.id === id && course.title === title && course.externalUrl === url &&
+        course.platform === "Microsoft Learn" && course.verifiedFields?.platform === true &&
+        "title" in course.verifiedFields && course.verifiedFields.title === true))
+        ? { slug: "ai-901-vs-ai-900", prompt: "Planning to take the Microsoft AI-901 exam?" }
+        : undefined;
   const guide = guideTopic ? getBlogPost(guideTopic.slug) : undefined;
   return (
     <SkillClient
@@ -112,7 +130,12 @@ export default function SkillPage({ params }: SkillPageProps) {
       decisionReadyPairs={decisionReadyPairs}
       decisionIntro={decisionIntro}
       editorialGuide={guide && guideTopic
-        ? { href: `/blog/${guide.slug}`, label: guide.title, prompt: guideTopic.prompt }
+        ? {
+          href: `/blog/${guide.slug}`,
+          label: guide.title,
+          prompt: guideTopic.prompt,
+          afterResults: skill.slug === "ai"
+        }
         : undefined}
     />
   );

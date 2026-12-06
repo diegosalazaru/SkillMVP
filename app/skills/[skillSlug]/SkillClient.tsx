@@ -38,7 +38,7 @@ type SkillClientProps = {
   skillSlug: string;
   decisionReadyPairs: DecisionReadyPair[];
   decisionIntro?: string;
-  editorialGuide?: { href: string; label: string; prompt: string };
+  editorialGuide?: { href: string; label: string; prompt: string; afterResults?: boolean };
 };
 
 export default function SkillClient({ skillSlug: rawSkillSlug, ...props }: SkillClientProps) {
@@ -101,6 +101,13 @@ function SkillContent({
   ).length;
   const hasActiveFilters = Object.values(filters).some((value) => value !== "All");
 
+  const guideLink = editorialGuide ? (
+    <p className="text-sm text-slate-700">
+      {editorialGuide.prompt}{" "}
+      <Link href={editorialGuide.href} className="font-medium text-blue-700 underline">{editorialGuide.label}</Link>
+    </p>
+  ) : null;
+
   return (
     <section className="flex flex-col gap-8 sm:gap-10">
       <div className="rounded-[1.75rem] border border-slate-200/80 bg-white/90 p-5 shadow-[0_24px_70px_-50px_rgba(15,23,42,0.45)] sm:p-8 lg:p-10">
@@ -139,12 +146,7 @@ function SkillContent({
         />
       ) : null}
 
-      {editorialGuide ? (
-        <p className="text-sm text-slate-700">
-          {editorialGuide.prompt}{" "}
-          <Link href={editorialGuide.href} className="font-medium text-blue-700 underline">{editorialGuide.label}</Link>
-        </p>
-      ) : null}
+      {!editorialGuide?.afterResults ? guideLink : null}
 
       <Filters
         value={filters}
@@ -198,6 +200,8 @@ function SkillContent({
           ))}
         </div>
       )}
+
+      {editorialGuide?.afterResults ? guideLink : null}
 
       {skillExists ? (
         <details className="group rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_14px_36px_-30px_rgba(15,23,42,0.4)] sm:p-6">
