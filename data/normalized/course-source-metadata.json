@@ -11387,5 +11387,301 @@
       "continuingEducationUnits": 1.1,
       "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=82823"
     }
+  },
+  {
+    "courseId": "saylor-university-cs250",
+    "sourceUrl": "https://learn.saylor.org/course/cs250",
+    "sourceType": "official_provider_page",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-06",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": false,
+      "certificate": true,
+      "duration": false,
+      "language": false,
+      "rating": false,
+      "reviewCount": false
+    },
+    "notes": "Manual, staging-only candidate. Completion certificate requires at least 70% on the final exam. No academic credit, professional certification, proctoring requirement or endorsement is established by this fixture.",
+    "ingestionCandidateId": "saylor-university-manual:CS250",
+    "pricingEvidence": [
+      {
+        "id": "saylor-university-cs250-free",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Self-paced training and non-credit course certificate path",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.saylor.org/course/cs250",
+        "evidenceUrls": [
+          "https://learn.saylor.org/mod/page/view.php?id=37867",
+          "https://learn.saylor.org/course/cs250"
+        ],
+        "observedAt": "2026-12-06",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free for full course access and the final exam for a completion certificate; an account and confirmed enrollment are required for full access."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://learn.saylor.org/course/cs250",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.saylor.org/course/cs250",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.saylor.org/course/cs250",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.saylor.org/course/cs250",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=37867",
+        "observedAt": "2026-12-06",
+        "note": "Course-specific syllabus fees and full-access terms."
+      },
+      {
+        "field": "certificate",
+        "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=37867",
+        "observedAt": "2026-12-06",
+        "note": "Non-credit course certificate after a passing final exam; not a professional certification."
+      },
+      {
+        "field": "documentedFit",
+        "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=37867",
+        "observedAt": "2026-12-06",
+        "note": "Original paraphrase of scope and starting point; evidence for review only."
+      },
+      {
+        "field": "continuingEducationUnits",
+        "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=37867",
+        "observedAt": "2026-12-06",
+        "note": "The official syllabus lists units displayed on the course completion certificate; not college credit or professional certification."
+      }
+    ],
+    "humanReview": {
+      "reviewedAt": "2026-12-06",
+      "note": "Manual release review for exactly CS250 and CS403 only. Exact official course/syllabus fetched HTTP 200 on 2026-12-06. Free full access after login/enrollment; 70% free final for completion certificate. 6.7 and 2.9 CEUs respectively, not college credit or professional certification. Scoped CC BY 3.0 authored material only, no third-party, final exam or media reused. Existing gates and records unchanged.",
+      "candidateDigest": "3643af5436417d945be4dd0c7752e41d5f7cfc4c26391b4e840c902162053fb2"
+    },
+    "ingestion": {
+      "batchId": "saylor-manual-data-topics-2026-12-06",
+      "platform": "Saylor University",
+      "provider": "Saylor University",
+      "sourceIdentity": {
+        "sourceId": "saylor-university-manual",
+        "providerCourseId": "CS250"
+      },
+      "discoveredAt": "2026-12-06",
+      "observedAt": "2026-12-06",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.saylor.org/course/cs250",
+          "https://learn.saylor.org/mod/page/view.php?id=37867"
+        ],
+        "observedAt": "2026-12-06"
+      }
+    },
+    "attribution": {
+      "creator": "Saylor University",
+      "sourceUrl": "https://learn.saylor.org/course/cs250",
+      "syllabusUrl": "https://learn.saylor.org/mod/page/view.php?id=37867",
+      "termsUrl": "https://www.saylor.org/TermsOfUse",
+      "license": "CC BY 3.0 Unported",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "changes": "Selected and normalized first-party listing facts only; no source media, third-party content, or final exams reproduced."
+    },
+    "documentedFit": {
+      "scope": "Practice applying Python to data preparation, visualization, statistics and modeling, including pandas and scikit-learn.",
+      "startingPoint": "The course reviews introductory Python and then applies programming to data science; it is not primarily a general Python course.",
+      "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=37867"
+    },
+    "listingEvidence": {
+      "observedOn": "2026-12-06",
+      "course": {
+        "url": "https://learn.saylor.org/course/cs250",
+        "httpStatus": 200,
+        "sha256": "db384a0331944b250d7f55708e1be45816ea95d16c3f94d03e7dbb8854d379a4"
+      },
+      "syllabus": {
+        "url": "https://learn.saylor.org/mod/page/view.php?id=37867",
+        "httpStatus": 200,
+        "sha256": "d9f21295ee31fc37c3e644af7ff393b0989ef3707a4bde6c53e0b122a9a53531"
+      },
+      "nonCreditCompletionReference": "https://support.saylor.org/hc/en-us/articles/23586212781844-FAQ-General"
+    },
+    "completionCertificate": {
+      "continuingEducationUnits": 6.7,
+      "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=37867"
+    }
+  },
+  {
+    "courseId": "saylor-university-cs403",
+    "sourceUrl": "https://learn.saylor.org/course/cs403",
+    "sourceType": "official_provider_page",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-06",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": false,
+      "certificate": true,
+      "duration": false,
+      "language": false,
+      "rating": false,
+      "reviewCount": false
+    },
+    "notes": "Manual, staging-only candidate. Completion certificate requires at least 70% on the final exam. No academic credit, professional certification, proctoring requirement or endorsement is established by this fixture.",
+    "ingestionCandidateId": "saylor-university-manual:CS403",
+    "pricingEvidence": [
+      {
+        "id": "saylor-university-cs403-free",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Self-paced training and non-credit course certificate path",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.saylor.org/course/cs403",
+        "evidenceUrls": [
+          "https://learn.saylor.org/mod/page/view.php?id=81486",
+          "https://learn.saylor.org/course/cs403"
+        ],
+        "observedAt": "2026-12-06",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free for full course access and the final exam for a completion certificate; an account and confirmed enrollment are required for full access."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://learn.saylor.org/course/cs403",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.saylor.org/course/cs403",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.saylor.org/course/cs403",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.saylor.org/course/cs403",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=81486",
+        "observedAt": "2026-12-06",
+        "note": "Course-specific syllabus fees and full-access terms."
+      },
+      {
+        "field": "certificate",
+        "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=81486",
+        "observedAt": "2026-12-06",
+        "note": "Non-credit course certificate after a passing final exam; not a professional certification."
+      },
+      {
+        "field": "documentedFit",
+        "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=81486",
+        "observedAt": "2026-12-06",
+        "note": "Original paraphrase of scope and starting point; evidence for review only."
+      },
+      {
+        "field": "continuingEducationUnits",
+        "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=81486",
+        "observedAt": "2026-12-06",
+        "note": "The official syllabus lists units displayed on the course completion certificate; not college credit or professional certification."
+      }
+    ],
+    "humanReview": {
+      "reviewedAt": "2026-12-06",
+      "note": "Manual release review for exactly CS250 and CS403 only. Exact official course/syllabus fetched HTTP 200 on 2026-12-06. Free full access after login/enrollment; 70% free final for completion certificate. 6.7 and 2.9 CEUs respectively, not college credit or professional certification. Scoped CC BY 3.0 authored material only, no third-party, final exam or media reused. Existing gates and records unchanged.",
+      "candidateDigest": "20117fd8fa6385f933cdbc367d4e62edc6301d48b546dd58fe28ede0611abc67"
+    },
+    "ingestion": {
+      "batchId": "saylor-manual-data-topics-2026-12-06",
+      "platform": "Saylor University",
+      "provider": "Saylor University",
+      "sourceIdentity": {
+        "sourceId": "saylor-university-manual",
+        "providerCourseId": "CS403"
+      },
+      "discoveredAt": "2026-12-06",
+      "observedAt": "2026-12-06",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.saylor.org/course/cs403",
+          "https://learn.saylor.org/mod/page/view.php?id=81486"
+        ],
+        "observedAt": "2026-12-06"
+      }
+    },
+    "attribution": {
+      "creator": "Saylor University",
+      "sourceUrl": "https://learn.saylor.org/course/cs403",
+      "syllabusUrl": "https://learn.saylor.org/mod/page/view.php?id=81486",
+      "termsUrl": "https://www.saylor.org/TermsOfUse",
+      "license": "CC BY 3.0 Unported",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "changes": "Selected and normalized first-party listing facts only; no source media, third-party content, or final exams reproduced."
+    },
+    "documentedFit": {
+      "scope": "Learn database models and relational design alongside an introduction to SQL, rather than a Transact-SQL-specific track.",
+      "startingPoint": "Start with database concepts and relational design before the section on introductory SQL.",
+      "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=81486"
+    },
+    "listingEvidence": {
+      "observedOn": "2026-12-06",
+      "course": {
+        "url": "https://learn.saylor.org/course/cs403",
+        "httpStatus": 200,
+        "sha256": "591f675157de24a28a913870a1db12afb5fc24108f7e8401ad2cfcc41bec0ba8"
+      },
+      "syllabus": {
+        "url": "https://learn.saylor.org/mod/page/view.php?id=81486",
+        "httpStatus": 200,
+        "sha256": "1cef982be2b57f877343ce6f1fd0912f0016318eca47be067129e3e7f083d62c"
+      },
+      "nonCreditCompletionReference": "https://support.saylor.org/hc/en-us/articles/23586212781844-FAQ-General"
+    },
+    "completionCertificate": {
+      "continuingEducationUnits": 2.9,
+      "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=81486"
+    }
   }
 ]
