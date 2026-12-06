@@ -9,6 +9,7 @@ import {
   formatPricingOption,
   formatSourcePricingAmount,
   getActionablePricingOptions,
+  getAcademyTrainingAccess,
   getCourseSnapshot,
   getDecisionSummary,
   getPendingDataRisks,
@@ -47,6 +48,7 @@ const pricingModelLabels = {
 
 const PricingCommitmentCard = ({ course }: { course: Course }) => {
   const pricingOptions = getActionablePricingOptions(course);
+  const trainingAccess = getAcademyTrainingAccess(course);
 
   return (
     <article className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
@@ -57,6 +59,14 @@ const PricingCommitmentCard = ({ course }: { course: Course }) => {
           <p className="mt-2">{course.saylorListing.access}</p>
           <a className="mt-2 inline-block font-semibold text-blue-700 underline" href={course.saylorListing.syllabusUrl}>
             Official syllabus and exam terms
+          </a>
+        </div>
+      ) : trainingAccess ? (
+        <div className="mt-4 rounded-xl border border-blue-100 bg-blue-50/60 p-4 text-sm text-slate-800">
+          <p className="font-semibold">{trainingAccess.label}</p>
+          <p className="mt-2">{trainingAccess.note}</p>
+          <a className="mt-2 inline-block font-semibold text-blue-700 underline" href={course.externalUrl}>
+            Official Academy course
           </a>
         </div>
       ) : pricingOptions.length > 0 ? (
@@ -336,11 +346,14 @@ export default function CompareClient() {
   const pendingRisks = getPendingDataRisks(pair);
   const hasListedSaylor = pair.some((course) => course.saylorListing);
   const hasOtherCourse = pair.some((course) => !course.saylorListing);
-  const checklist = hasListedSaylor
+  const hasAcademyAccess = pair.some((course) => getAcademyTrainingAccess(course));
+  const checklist = hasListedSaylor || hasAcademyAccess
     ? [
         ...pair.map((course) => course.saylorListing
           ? `I checked free enrollment and the non-credit certificate exam for ${course.title}.`
-          : `I checked the final price and any applicable payment terms for ${course.title}.`),
+          : getAcademyTrainingAccess(course)
+            ? `I checked Academy training access and whether separate credential terms apply to ${course.title}.`
+            : `I checked the final price and any applicable payment terms for ${course.title}.`),
         ...decisionChecklist.slice(1)
       ]
     : decisionChecklist;
@@ -355,7 +368,7 @@ export default function CompareClient() {
           {leftCourse.title} vs {rightCourse.title}
         </h1>
         <p className="max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg">
-          {hasListedSaylor
+          {hasListedSaylor || hasAcademyAccess
             ? "Compare verified access terms, practical differences, and uncertainty before checking the provider pages."
             : "Compare current payment commitments, practical differences, and uncertainty before using provider checkout for final confirmation."}
         </p>
@@ -433,10 +446,12 @@ export default function CompareClient() {
             Pricing commitments
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-950">
-            Current verified pricing
+            {hasAcademyAccess ? "Current training access and pricing" : "Current verified pricing"}
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            {hasListedSaylor
+            {hasAcademyAccess
+              ? "Free Academy materials are shown separately from credential terms and any published payment paths. Any starting-price qualifiers, taxes, and market terms still apply to the other option."
+              : hasListedSaylor
               ? hasOtherCourse
                 ? "Free non-credit access is shown with enrollment and exam requirements. Any other published payment paths retain their USD terms and qualifiers."
                 : "Free non-credit access is shown with the enrollment and exam requirements for each course."
@@ -509,7 +524,9 @@ export default function CompareClient() {
             Verify current terms, then act
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            {hasListedSaylor
+            {hasAcademyAccess
+              ? "Confirm Academy training access and any separate credential terms. If an option requires payment, check taxes, eligibility, and regional terms at provider checkout."
+              : hasListedSaylor
               ? hasOtherCourse
                 ? "Check Saylor’s enrollment and exam terms separately from any checkout, taxes, and regional terms for the other course."
                 : "Provider pages are the final source for free access, enrollment, and certificate exam terms."
