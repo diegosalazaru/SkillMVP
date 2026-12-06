@@ -417,7 +417,7 @@ export const blogPosts: BlogPost[] = [
         points: [
           "Microsoft Learn training has no course fee; the exam price depends on where you take it. Check the local exam fee separately.",
           "DataCamp’s annual plan is billed upfront: its displayed monthly equivalent is not a monthly installment. If you choose an actual monthly plan, use the number of months you expect to need, and check currency and taxes at checkout.",
-          "If the local exam fee is E and your total DataCamp cost is C, the Microsoft Learn route costs E for the exam. With a valid 50% voucher the paid route costs C + 0.5 × E, against C + E without one. The voucher route costs less only if C is below half the exam fee, comparing in the same currency and including any conversion costs."
+          "Let E be the full local exam fee and C your total DataCamp cost. If you have no separate exam voucher, free Microsoft Learn prep plus the exam costs E. DataCamp plus the exam costs C + 0.5 × E if its 50% voucher is valid and applied, or C + E without it. With the DataCamp voucher, that route costs less than this baseline only if C is below half the full exam fee. If you already have a separate valid PL-300 voucher, compare what you would actually pay for each route in the same currency, including any conversion costs. Don’t assume buying training saves you money."
         ]
       }
     ],
