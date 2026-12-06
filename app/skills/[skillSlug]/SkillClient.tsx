@@ -1,6 +1,6 @@
 "use client";
 
-import { createElement, useEffect, useMemo, useState } from "react";
+import { createElement, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { CourseCard } from "@/components/CourseCard";
 import { SkillDecisionGuide } from "@/components/SkillDecisionGuide";
@@ -55,6 +55,11 @@ function SkillContent({
 }: SkillClientProps) {
   const { selectedIds, clear } = useCompareSelection();
   const [filters, setFilters] = useState(defaultSkillFilters);
+  const filterSummary = useRef<HTMLParagraphElement>(null);
+  const resetFilters = () => {
+    setFilters(defaultSkillFilters);
+    filterSummary.current?.focus();
+  };
   const skillCourses = useMemo(() => getCoursesForSkill(skillSlug), [skillSlug]);
   const skillExists = skillCourses.length > 0;
   const alternatives = useMemo(() => getSkillAlternatives(), []);
@@ -156,7 +161,7 @@ function SkillContent({
 
       {skillExists ? (
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 pb-4 text-sm text-slate-600">
-          <p>
+          <p ref={filterSummary} tabIndex={-1} role="status">
             <span className="font-semibold text-slate-900">{filteredCourses.length}</span> of{" "}
             {skillCourses.length} courses shown{hasActiveFilters ? " with current filters" : ""}.
           </p>
@@ -191,7 +196,11 @@ function SkillContent({
         </div>
       ) : filteredCourses.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-slate-600">
-          No courses match these filters. Try adjusting your search or clearing filters.
+          <p>No courses match these filters.</p>
+          <button type="button" onClick={resetFilters}
+            className="mt-4 min-h-11 rounded-lg border border-blue-200 px-4 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50">
+            Clear filters
+          </button>
         </div>
       ) : (
         <div className="grid items-stretch gap-6 lg:grid-cols-2">
