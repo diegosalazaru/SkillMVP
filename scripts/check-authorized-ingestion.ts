@@ -270,14 +270,19 @@ const testMicrosoftBatchSelection = async () => {
   const canary = microsoftBatchPaths("canary");
   const second = microsoftBatchPaths("batch-2");
   const third = microsoftBatchPaths("batch-3");
+  const fourth = microsoftBatchPaths("batch-4");
   assert.equal(readMicrosoftBatch(), "canary");
   assert.equal(readMicrosoftBatch("batch-3"), "batch-3");
-  assert.throws(() => readMicrosoftBatch("batch-4"), /Unknown Microsoft batch/);
+  assert.equal(readMicrosoftBatch("batch-4"), "batch-4");
+  assert.throws(() => readMicrosoftBatch("batch-5"), /Unknown Microsoft batch/);
   assert.equal(canary.length, 22);
   assert.equal(second.length, 20);
   assert.equal(third.length, 20);
   assert.equal(new Set([...canary, ...second, ...third]).size, 62);
   assert.equal(new Set([...second, ...third].map(microsoftExpectedUid)).size, 40);
+  assert.equal(fourth.length, 20);
+  assert.equal(new Set([...canary, ...second, ...third, ...fourth]).size, 82);
+  assert.equal(new Set([...second, ...third, ...fourth].map(microsoftExpectedUid)).size, 60);
   let requests = 0;
   const observed = await fetchMicrosoftLearnPaths({
     limit: 50, batch: "batch-2",
@@ -319,8 +324,9 @@ const testMicrosoftBatchSelection = async () => {
   };
   const existing = makeFixture([...canary, ...second], "fixture-existing-batches");
   const newest = makeFixture(third, "fixture-batch-3");
-  const catalog = [...existing.catalog, ...newest.catalog];
-  const metadata = [...existing.metadata, ...newest.metadata];
+  const fourthFixture = makeFixture(fourth, "fixture-batch-4");
+  const catalog = [...existing.catalog, ...newest.catalog, ...fourthFixture.catalog];
+  const metadata = [...existing.metadata, ...newest.metadata, ...fourthFixture.metadata];
   const firstSet = selectAcceptedMicrosoftRecords(catalog, metadata);
   const secondSet = selectAcceptedMicrosoftRecords(catalog, metadata, "batch-2");
   const thirdSet = selectAcceptedMicrosoftRecords(catalog, metadata, "batch-3");
@@ -365,6 +371,41 @@ const testMicrosoftBatchSelection = async () => {
     accepted: thirdSet, observations: [], revision: MICROSOFT_REVISION,
     now: new Date("2026-12-04T10:00:00Z"), previous: priorSecond
   }), /different accepted set/);
+  const fourthSet = selectAcceptedMicrosoftRecords(catalog, metadata, "batch-4");
+  assert.deepEqual(fourthSet.map((r) => r.slug).sort(), [...fourth].sort());
+  const fourthObservations = await fetchMicrosoftLearnPaths({
+    limit: 20, batch: "batch-4",
+    fetchImpl: (async (input, config) => {
+      assert.equal(config?.redirect, "manual");
+      const slug = fourth.find((s) => String(input).includes("/" + s + "/"))!;
+      assert.ok(slug);
+      if (config?.method === "HEAD") return new Response(null, {status: 200});
+      const uid = microsoftExpectedUid(slug)!;
+      return new Response("### YamlMime:LearningPath\nuid: " + uid + "\ntitle: Fixture\nlevels:\n- beginner");
+    }) as typeof fetch
+  });
+  assert.equal(fourthObservations.response.count, 20);
+  assert.equal(fourthObservations.attempts, 40);
+  assert.deepEqual(fourthObservations.response.results.map((r) => r.slug), fourth);
+  await assert.rejects(() => fetchMicrosoftLearnPaths({
+    limit: 19, batch: "batch-4", fetchImpl: disallowFetch
+  }), /Invalid pilot limit/);
+  for (const invalid of [fourth.slice(1), [third[0], ...fourth.slice(1)], [fourth[1], ...fourth.slice(1)]]) {
+    await assert.rejects(() => fetchMicrosoftLearnPaths({
+      limit: 20, batch: "batch-4", acceptedSlugs: invalid, fetchImpl: disallowFetch
+    }), /Invalid bounded/);
+  }
+  const fourthMember = fourthSet[0];
+  const fourthBlockedMetadata = metadata.map((row) => row.courseId === fourthMember.courseId
+    ? {...row, publicationStatus: "source_blocked"} : row);
+  await assert.rejects(() => refreshAcceptedMicrosoftRecords({
+    rawCatalog: catalog, rawMetadata: fourthBlockedMetadata, batch: "batch-4", fetchImpl: disallowFetch
+  }), /requires the exact published snapshot/);
+  const fourthMissingMetadata = metadata.filter((row) => row.courseId !== fourthMember.courseId);
+  await assert.rejects(() => refreshAcceptedMicrosoftRecords({
+    rawCatalog: catalog, rawMetadata: fourthMissingMetadata, batch: "batch-4", fetchImpl: disallowFetch
+  }), /requires the exact published snapshot/);
+  assert.deepEqual(selectAcceptedMicrosoftRecords(catalog, fourthBlockedMetadata, "batch-3"), thirdSet);
   const member = secondSet[0];
   const missingCatalog = catalog.filter((c) => c.id !== member.courseId);
   const missingMetadata = metadata.filter((m) => m.courseId !== member.courseId);
@@ -482,10 +523,10 @@ const testMicrosoftAcceptedRefresh = async () => {
   assert.equal(asked, 2);
 };
 
-const testMicrosoftExactBatchCliPause = (root: string) => {
+const testMicrosoftExactBatchCliPause = (root: string, batchId: "batch-3" | "batch-4") => {
   prepareCliFixture(root);
   const before = protectedBytes(root);
-  const batch = microsoftBatchPaths("batch-3");
+  const batch = microsoftBatchPaths(batchId);
   const bySlug = Object.fromEntries(batch.map((slug) => [slug, microsoftExpectedUid(slug)]));
   const preload = join(root, "mock-microsoft-partial.mjs");
   writeFileSync(preload, [
@@ -508,7 +549,7 @@ const testMicrosoftExactBatchCliPause = (root: string) => {
     "};"
   ].join("\n"));
   const run = runCli(root, [
-    "--source", "microsoft-learn-github", "--microsoft-batch", "batch-3", "--live", "--limit", "20"
+    "--source", "microsoft-learn-github", "--microsoft-batch", batchId, "--live", "--limit", "20"
   ], { SKILLMVP_MS_LEARN_GITHUB_PILOT_AUTHORIZED: "1" }, preload);
   assert.equal(run.status, 0, run.stderr);
   const report = JSON.parse(run.stdout);
@@ -518,7 +559,7 @@ const testMicrosoftExactBatchCliPause = (root: string) => {
   assert.equal(report.observedTotal, 19);
   assert.equal(report.published, 0);
   assert.equal(report.productionTargetsChanged, false);
-  const isolated = join(root, "data", "staging", "issue-135-microsoft-learn-batch-3");
+  const isolated = join(root, "data", "staging", "issue-135-microsoft-learn-" + batchId);
   assert.equal(readJson<{promoted: number}>(join(isolated, "runs", report.runId, "promotion-receipt.json")).promoted, 0);
   assert.equal(existsSync(join(isolated, "source-state.json")), false);
   assert.deepEqual(readFileSync(join(isolated, "accepted", "courses.json")), before.catalog);
@@ -533,7 +574,8 @@ const main = async () => {
   await testMicrosoftSource();
   const taskTemp = mkdtempSync(join(tmpdir(), "skillmvp-authorized-ingestion-"));
   try {
-    testMicrosoftExactBatchCliPause(join(taskTemp, "microsoft-exact-batch"));
+    testMicrosoftExactBatchCliPause(join(taskTemp, "microsoft-exact-batch-3"), "batch-3");
+    testMicrosoftExactBatchCliPause(join(taskTemp, "microsoft-exact-batch-4"), "batch-4");
     const atomicRoot = join(taskTemp, "atomic-boundary");
     const protectedDirectory = join(atomicRoot, "protected");
     const protectedPath = join(protectedDirectory, "evidence.json");
