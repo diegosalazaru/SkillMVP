@@ -88,25 +88,49 @@ const BATCH_3_PATHS = {
   "get-started-querying-with-transact-sql": { skill: "data-analysis", uid: "learn.wwl.get-started-querying-with-transact-sql" },
   "create-machine-learn-models": { skill: "machine-learning", uid: "learn.wwl.create-machine-learn-models" }
 } as const;
+const BATCH_4_PATHS = {
+  "azure-data-fundamentals-explore-core-data-concepts": { skill: "data-analysis", uid: "learn.wwl.azure-data-fundamentals-explore-core-data-concepts" },
+  "azure-data-fundamentals-explore-relational-data": { skill: "data-analysis", uid: "learn.wwl.azure-data-fundamentals-explore-relational-data" },
+  "azure-data-fundamentals-explore-non-relational-data": { skill: "data-analysis", uid: "learn.wwl.azure-data-fundamentals-explore-non-relational-data" },
+  "azure-data-fundamentals-explore-data-warehouse-analytics": { skill: "data-analysis", uid: "learn.wwl.azure-data-fundamentals-explore-data-warehouse-analytics" },
+  "prepare-ai-ready-analytics-data": { skill: "data-analysis", uid: "learn.wwl.prepare-ai-ready-analytics-data" },
+  "write-advanced-transact-sql-queries": { skill: "data-analysis", uid: "learn.wwl.write-advanced-transact-sql-queries" },
+  "ai-concepts": { skill: "ai", uid: "learn.ai-technical-concepts" },
+  "get-started-ai-apps-agents": { skill: "ai", uid: "learn.wwl.get-started-ai-apps-agents" },
+  "operationalize-ai-responsibly": { skill: "ai", uid: "learn.azure.operationalize-ai-responsibly" },
+  "responsible-use-of-artificial-intelligence-in-education": { skill: "ai", uid: "learn.philanthropies.responsible-use-of-artificial-intelligence-in-education" },
+  "evaluate-generative-ai-apps": { skill: "ai", uid: "learn.azure-evaluate-generative-ai-apps" },
+  "build-operate-machine-learning-solutions-azure-databricks": { skill: "machine-learning", uid: "learn.wwl.build-operate-machine-learning-solutions-azure-databricks" },
+  "fundamentals-bicep": { skill: "cloud-computing", uid: "learn.bicep-deploy-manage" },
+  "deploy-cloud-native-applications-to-azure-container-apps": { skill: "cloud-computing", uid: "learn.wwl.deploy-cloud-native-applications-to-azure-container-apps" },
+  "deploy-configure-azure-monitor": { skill: "cloud-computing", uid: "learn.wwl.deploy-configure-azure-monitor" },
+  "design-implement-microsoft-azure-networking-solutions-az-700": { skill: "cloud-computing", uid: "learn.wwl.designing-implementing-microsoft-azure-networking-solutions-az-700" },
+  "microsoft-learn-azure-database-for-postgresql": { skill: "cloud-computing", uid: "learn.wwl.microsoft-learn-azure-database-for-postgresql" },
+  "govern-ai-ready-infrastructure": { skill: "cloud-computing", uid: "learn.wwl.govern-ai-ready-infrastructure" },
+  "manage-virtualization-containers-hybrid-environment": { skill: "cloud-computing", uid: "learn.wwl.manage-virtualization-containers-hybrid-environment" },
+  "monitor-maintain-azure-virtual-desktop-infrastructure": { skill: "cloud-computing", uid: "learn.wwl.monitor-maintain-azure-virtual-desktop-infrastructure" }
+} as const;
 const EXACT_BATCH_PATHS = {
   "batch-2": BATCH_2_PATHS,
-  "batch-3": BATCH_3_PATHS
+  "batch-3": BATCH_3_PATHS,
+  "batch-4": BATCH_4_PATHS
 } as const;
 export type MicrosoftBatch = "canary" | keyof typeof EXACT_BATCH_PATHS;
-export type MicrosoftPathSlug = keyof typeof CANARY_PATHS | keyof typeof BATCH_2_PATHS | keyof typeof BATCH_3_PATHS;
+export type MicrosoftPathSlug = keyof typeof CANARY_PATHS | keyof typeof BATCH_2_PATHS | keyof typeof BATCH_3_PATHS | keyof typeof BATCH_4_PATHS;
 type Slug = MicrosoftPathSlug;
 export const readMicrosoftBatch = (value: string = "canary"): MicrosoftBatch => {
-  if (value !== "canary" && value !== "batch-2" && value !== "batch-3") {
+  if (value !== "canary" && value !== "batch-2" && value !== "batch-3" && value !== "batch-4") {
     throw new Error("Unknown Microsoft batch.");
   }
   return value;
 };
 export const isMicrosoftPathSlug = (slug: string): slug is Slug =>
-  Object.hasOwn(CANARY_PATHS, slug) || Object.hasOwn(BATCH_2_PATHS, slug) || Object.hasOwn(BATCH_3_PATHS, slug);
+  Object.hasOwn(CANARY_PATHS, slug) || Object.hasOwn(BATCH_2_PATHS, slug) || Object.hasOwn(BATCH_3_PATHS, slug) || Object.hasOwn(BATCH_4_PATHS, slug);
 export const microsoftBatchForSlug = (slug: Slug): MicrosoftBatch => {
   if (Object.hasOwn(CANARY_PATHS, slug)) return "canary";
   if (Object.hasOwn(BATCH_2_PATHS, slug)) return "batch-2";
   if (Object.hasOwn(BATCH_3_PATHS, slug)) return "batch-3";
+  if (Object.hasOwn(BATCH_4_PATHS, slug)) return "batch-4";
   throw new Error("Unknown Microsoft learning path.");
 };
 type ExactPath = { uid: string; skill: string };
