@@ -1,3 +1,4 @@
+import React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { courses } from "@/lib/catalog-adapter";
@@ -7,6 +8,7 @@ import { getAcademyAttribution } from "@/lib/data-europa-academy-attribution";
 import { getMicrosoftLearnAttribution } from "@/lib/microsoft-learn-attribution";
 import sourceMetadata from "../../../data/normalized/course-source-metadata.json";
 import CourseDetailClient from "./CourseDetailClient";
+import { SaylorCourseDisclosure } from "./SaylorCourseDisclosure";
 
 type CoursePageProps = {
   params: {
@@ -53,6 +55,7 @@ export default function CourseDetailPage({ params }: CoursePageProps) {
   return (
     <>
       <CourseDetailClient courseId={course.id} />
+      {course.saylorListing && <SaylorCourseDisclosure listing={course.saylorListing} />}
       {attribution && (
         <aside aria-label="Source attribution" className="mt-6 border-t border-slate-200 pt-4 text-sm text-slate-600">
           <h2 className="font-semibold text-slate-900">Source attribution</h2>
