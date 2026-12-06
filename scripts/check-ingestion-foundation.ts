@@ -283,10 +283,10 @@ assert.deepEqual(
 );
 assert.deepEqual(validateCandidateBatch(saylorExtensionValidated, saylorAsOf).batch, saylorExtensionValidated);
 const expectedSaylorExtension = [
-  ["CS205", "https://learn.saylor.org/course/cs205", "70297", "ai"],
-  ["PRDV006", "https://learn.saylor.org/course/prdv006", "82823", "data-analysis"]
+  ["CS205", "https://learn.saylor.org/course/cs205", "70297", "ai", 4.8],
+  ["PRDV006", "https://learn.saylor.org/course/prdv006", "82823", "data-analysis", 1.1]
 ] as const;
-for (const [i, [code, url, syllabusId, skill]] of expectedSaylorExtension.entries()) {
+for (const [i, [code, url, syllabusId, skill, units]] of expectedSaylorExtension.entries()) {
   const candidate = saylorExtensionValidated.candidates[i];
   const course = CourseSchema.parse(candidate.course);
   const syllabus = "https://learn.saylor.org/mod/page/view.php?id=" + syllabusId;
@@ -304,6 +304,8 @@ for (const [i, [code, url, syllabusId, skill]] of expectedSaylorExtension.entrie
   assert.equal(candidate.sourceMetadata.verifiedFields.language, false);
   assert.equal(candidate.sourceMetadata.verifiedFields.duration, false);
   assert.ok(candidate.fieldEvidence.some(({ field, sourceUrl }) => field === "documentedFit" && sourceUrl === syllabus));
+  assert.deepEqual(candidate.sourceMetadata.completionCertificate, {continuingEducationUnits: units, sourceUrl: syllabus});
+  assert.ok(candidate.fieldEvidence.some(({field, sourceUrl}) => field === "continuingEducationUnits" && sourceUrl === syllabus));
   assert.equal(candidate.humanReview, null);
   assert.equal(candidate.machineDecision, null);
 }

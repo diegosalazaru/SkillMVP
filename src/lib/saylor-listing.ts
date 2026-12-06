@@ -13,6 +13,8 @@ const changes = "Selected and normalized first-party listing facts only; no sour
 
 const completionPriceCondition = "Free for full course access and the final exam for a completion certificate; an account and confirmed enrollment are required for full access.";
 const completionAccess = "Create an account and enroll for full access. Earn the free non-credit course certificate by scoring at least 70% on the final exam.";
+const completionWithContinuingEducation = (units: number) =>
+  `${completionAccess} The certificate lists ${units} continuing education units (CEUs); these do not establish college credit or professional certification.`;
 
 const scopes = {
   "saylor-university-bus402": {
@@ -31,13 +33,15 @@ const scopes = {
     nativeId: "CS205", title: "Building with Artificial Intelligence", skill: "ai", level: "unknown",
     syllabus: "https://learn.saylor.org/mod/page/view.php?id=70297",
     priceCondition: completionPriceCondition,
-    access: completionAccess
+    continuingEducationUnits: 4.8,
+    access: completionWithContinuingEducation(4.8)
   },
   "saylor-university-prdv006": {
     nativeId: "PRDV006", title: "Spreadsheets II: Formatting and Functions", skill: "data-analysis", level: "unknown",
     syllabus: "https://learn.saylor.org/mod/page/view.php?id=82823",
     priceCondition: completionPriceCondition,
-    access: completionAccess
+    continuingEducationUnits: 1.1,
+    access: completionWithContinuingEducation(1.1)
   }
 } as const;
 
@@ -165,6 +169,16 @@ export const resolveSaylorListing = (
     price.accessContext !== "public_provider_page" || price.referenceMarket !== null ||
     price.conditions !== scope.priceCondition || ![scope.syllabus, canonical].every((url) => price.evidenceUrls.includes(url))
   ) return false;
+
+  if ("continuingEducationUnits" in scope) {
+    const completion = z.object({
+      continuingEducationUnits: z.literal(scope.continuingEducationUnits),
+      sourceUrl: z.literal(scope.syllabus)
+    }).safeParse(data.completionCertificate);
+    if (!completion.success || !data.fieldEvidence?.some((fact) =>
+      fact.field === "continuingEducationUnits" && fact.sourceUrl === scope.syllabus &&
+      fact.observedAt === lastVerifiedAt)) return false;
+  }
 
   return { ...credit.data, noticesUrl: credit.data.termsUrl, access: scope.access };
 };

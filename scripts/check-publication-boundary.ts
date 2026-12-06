@@ -380,6 +380,22 @@ for (const {record, batchId} of saylorReviewed) {
   assert.ok(html.includes('href="' + credit.noticesUrl + '"'));
   assert.equal(html.includes("online-proctored final exam"), course.id.endsWith("bus402"));
   assert.equal(html.includes("optional college-credit pathway"), course.id.endsWith("bus402"));
+  const expectedUnits = course.id.endsWith("cs205") ? 4.8 : course.id.endsWith("prdv006") ? 1.1 : undefined;
+  if (expectedUnits !== undefined) {
+    const certified = `${expectedUnits} continuing education units (CEUs)`;
+    assert.ok(credit.access.includes(certified));
+    assert.ok(html.includes(certified));
+    assert.match(html, /do not establish college credit or professional certification/);
+    const ceuEvidence = {continuingEducationUnits: expectedUnits, sourceUrl: credit.syllabusUrl};
+    const withoutUnits = {...proof, completionCertificate: undefined};
+    const wrongUnits = {...proof, completionCertificate: {...ceuEvidence, continuingEducationUnits: 3}};
+    assert.equal(resolveSaylorListing(course, [course], [withoutUnits]), false);
+    assert.equal(resolveSaylorListing(course, [course], [wrongUnits]), false);
+    const withoutUnitEvidence = {...proof, fieldEvidence: proof.fieldEvidence.filter(({field}) => field !== "continuingEducationUnits")};
+    assert.equal(resolveSaylorListing(course, [course], [withoutUnitEvidence]), false);
+  } else {
+    assert.doesNotMatch(html, /continuing education units/);
+  }
   assert.doesNotMatch(html, /paid certificate/i);
   assert.equal(resolveSaylorListing(course, [course], []), false);
   assert.equal(resolveSaylorListing(course, [course, course], [proof]), false);

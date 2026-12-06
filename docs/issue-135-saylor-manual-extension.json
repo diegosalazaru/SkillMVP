@@ -74,6 +74,12 @@
           "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=70297",
           "observedAt": "2026-12-06",
           "note": "Original paraphrase of scope and starting point; evidence for review only."
+        },
+        {
+          "field": "continuingEducationUnits",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=70297",
+          "observedAt": "2026-12-06",
+          "note": "The official syllabus lists units displayed on the course completion certificate; not college credit or professional certification."
         }
       ],
       "pricingEvidence": [
@@ -155,6 +161,10 @@
             "sha256": "3c3273ad517e0bb6ecb11b046f41f47c0f7a7944efa3efafa7d696ac95439a70"
           },
           "nonCreditCompletionReference": "https://support.saylor.org/hc/en-us/articles/23586212781844-FAQ-General"
+        },
+        "completionCertificate": {
+          "continuingEducationUnits": 4.8,
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=70297"
         }
       }
     },
@@ -230,6 +240,12 @@
           "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=82823",
           "observedAt": "2026-12-06",
           "note": "Original paraphrase of scope and starting point; evidence for review only."
+        },
+        {
+          "field": "continuingEducationUnits",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=82823",
+          "observedAt": "2026-12-06",
+          "note": "The official syllabus lists units displayed on the course completion certificate; not college credit or professional certification."
         }
       ],
       "pricingEvidence": [
@@ -311,6 +327,10 @@
             "sha256": "c0b46688efa4bb606dc08a14317b06838cb3cee72dc4cbec4c124fe68880d0f1"
           },
           "nonCreditCompletionReference": "https://support.saylor.org/hc/en-us/articles/23586212781844-FAQ-General"
+        },
+        "completionCertificate": {
+          "continuingEducationUnits": 1.1,
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=82823"
         }
       }
     }
