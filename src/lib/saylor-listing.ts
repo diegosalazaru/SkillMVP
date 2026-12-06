@@ -11,6 +11,9 @@ const termsUrl = "https://www.saylor.org/TermsOfUse";
 const licenseUrl = "https://creativecommons.org/licenses/by/3.0/";
 const changes = "Selected and normalized first-party listing facts only; no source media, third-party content, or final exams reproduced.";
 
+const completionPriceCondition = "Free for full course access and the final exam for a completion certificate; an account and confirmed enrollment are required for full access.";
+const completionAccess = "Create an account and enroll for full access. Earn the free non-credit course certificate by scoring at least 70% on the final exam.";
+
 const scopes = {
   "saylor-university-bus402": {
     nativeId: "BUS402", title: "Project Management", skill: "project-management", level: "unknown",
@@ -23,6 +26,18 @@ const scopes = {
     syllabus: "https://learn.saylor.org/mod/page/view.php?id=94217",
     priceCondition: "Free for full course access and the final exam for a completion certificate; an account and confirmed enrollment are required for full access.",
     access: "Create an account and enroll for full access. Earn the free non-credit course certificate by scoring at least 70% on the final exam."
+  },
+  "saylor-university-cs205": {
+    nativeId: "CS205", title: "Building with Artificial Intelligence", skill: "ai", level: "unknown",
+    syllabus: "https://learn.saylor.org/mod/page/view.php?id=70297",
+    priceCondition: completionPriceCondition,
+    access: completionAccess
+  },
+  "saylor-university-prdv006": {
+    nativeId: "PRDV006", title: "Spreadsheets II: Formatting and Functions", skill: "data-analysis", level: "unknown",
+    syllabus: "https://learn.saylor.org/mod/page/view.php?id=82823",
+    priceCondition: completionPriceCondition,
+    access: completionAccess
   }
 } as const;
 
