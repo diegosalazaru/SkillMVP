@@ -10811,5 +10811,285 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "changes": "Selected and normalized factual learning path fields."
     }
+  },
+  {
+    "courseId": "saylor-university-bus402",
+    "sourceUrl": "https://learn.saylor.org/course/bus402",
+    "sourceType": "official_provider_page",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-06",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": false,
+      "certificate": true,
+      "duration": false,
+      "language": false,
+      "rating": false,
+      "reviewCount": false
+    },
+    "notes": "Fixed manual listing backed by the named Saylor course and syllabus. Its final exam requires 70% for a non-credit course certificate. No optional academic credit, affiliation, or endorsement is established.",
+    "ingestionCandidateId": "saylor-university-manual:BUS402",
+    "pricingEvidence": [
+      {
+        "id": "saylor-university-bus402-free",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Self-paced training and non-credit course certificate path",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.saylor.org/course/bus402",
+        "evidenceUrls": [
+          "https://learn.saylor.org/mod/page/view.php?id=84751",
+          "https://learn.saylor.org/course/bus402"
+        ],
+        "observedAt": "2026-12-06",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free for full course access and the non-credit certificate exam; enrollment and online proctoring required. The optional college-credit path is not represented."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://learn.saylor.org/course/bus402",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.saylor.org/course/bus402",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.saylor.org/course/bus402",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.saylor.org/course/bus402",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=84751",
+        "observedAt": "2026-12-06",
+        "note": "Course-specific syllabus fees and full-access terms."
+      },
+      {
+        "field": "certificate",
+        "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=84751",
+        "observedAt": "2026-12-06",
+        "note": "Non-credit course certificate after a passing final exam; not a professional certification."
+      },
+      {
+        "field": "workloadEstimate",
+        "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=84751",
+        "observedAt": "2026-12-06",
+        "note": "Provider estimate for an average learner, not an exact duration."
+      }
+    ],
+    "humanReview": {
+      "reviewedAt": "2026-12-06",
+      "note": "Direct anonymous official course and syllabus HTML rechecked at 11:03 UTC on Dec 6: exact ID, free access, account/enrollment, 70% final and non-credit certificate, BUS402 proctoring, source-specific CC BY 3.0 footer. No population of unknown fields.",
+      "candidateDigest": "626c4c37a3448d6439a572b99f678b7253cf6e1c6d7d3c543b8f91cd9ec33d62"
+    },
+    "ingestion": {
+      "batchId": "saylor-reviewed-listing-2026-12-06",
+      "platform": "Saylor University",
+      "provider": "Saylor University",
+      "sourceIdentity": {
+        "sourceId": "saylor-university-manual",
+        "providerCourseId": "BUS402"
+      },
+      "discoveredAt": "2026-12-06",
+      "observedAt": "2026-12-06",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.saylor.org/course/bus402",
+          "https://learn.saylor.org/mod/page/view.php?id=84751"
+        ],
+        "observedAt": "2026-12-06"
+      }
+    },
+    "workloadEstimate": {
+      "hours": 52,
+      "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=84751"
+    },
+    "attribution": {
+      "creator": "Saylor University",
+      "sourceUrl": "https://learn.saylor.org/course/bus402",
+      "syllabusUrl": "https://learn.saylor.org/mod/page/view.php?id=84751",
+      "termsUrl": "https://www.saylor.org/TermsOfUse",
+      "license": "CC BY 3.0 Unported",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "changes": "Selected and normalized first-party listing facts only; no source media, third-party content, or final exams reproduced."
+    },
+    "listingEvidence": {
+      "observedAt": "2026-12-06T11:03:51Z",
+      "course": {
+        "url": "https://learn.saylor.org/course/bus402",
+        "httpStatus": 200,
+        "sha256": "31e2c987abc4f63918fea1461a11a0f6407b93d489817a5523f39ff1d6ec78c6"
+      },
+      "syllabus": {
+        "url": "https://learn.saylor.org/mod/page/view.php?id=84751",
+        "httpStatus": 200,
+        "sha256": "688f2767b47f0cdc092135af5d25d65814ddd3359d3bdeadc466e7249736a6df"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+    }
+  },
+  {
+    "courseId": "saylor-university-cs105",
+    "sourceUrl": "https://learn.saylor.org/course/cs105",
+    "sourceType": "official_provider_page",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-06",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": true,
+      "duration": false,
+      "language": false,
+      "rating": false,
+      "reviewCount": false
+    },
+    "notes": "Fixed manual listing backed by the named Saylor course and syllabus. Its final exam requires 70% for a non-credit course certificate. No optional academic credit, affiliation, or endorsement is established.",
+    "ingestionCandidateId": "saylor-university-manual:CS105",
+    "pricingEvidence": [
+      {
+        "id": "saylor-university-cs105-free",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Self-paced training and non-credit course certificate path",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.saylor.org/course/cs105",
+        "evidenceUrls": [
+          "https://learn.saylor.org/mod/page/view.php?id=94217",
+          "https://learn.saylor.org/course/cs105"
+        ],
+        "observedAt": "2026-12-06",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free for full course access and the final exam for a completion certificate; an account and confirmed enrollment are required for full access."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://learn.saylor.org/course/cs105",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.saylor.org/course/cs105",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.saylor.org/course/cs105",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.saylor.org/course/cs105",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=94217",
+        "observedAt": "2026-12-06",
+        "note": "Course-specific syllabus fees and full-access terms."
+      },
+      {
+        "field": "certificate",
+        "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=94217",
+        "observedAt": "2026-12-06",
+        "note": "Non-credit course certificate after a passing final exam; not a professional certification."
+      },
+      {
+        "field": "workloadEstimate",
+        "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=94217",
+        "observedAt": "2026-12-06",
+        "note": "Provider estimate for an average learner, not an exact duration."
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://learn.saylor.org/course/cs105",
+        "observedAt": "2026-12-06",
+        "note": "Course explicitly targets learners with little or no previous programming experience."
+      }
+    ],
+    "humanReview": {
+      "reviewedAt": "2026-12-06",
+      "note": "Direct anonymous official course and syllabus HTML rechecked at 11:03 UTC on Dec 6: exact ID, free access, account/enrollment, 70% final and non-credit certificate, BUS402 proctoring, source-specific CC BY 3.0 footer. No population of unknown fields.",
+      "candidateDigest": "48021dd5af55f7483fa4d219c92982e15ced72a10595012f2285d411829414a2"
+    },
+    "ingestion": {
+      "batchId": "saylor-reviewed-listing-2026-12-06",
+      "platform": "Saylor University",
+      "provider": "Saylor University",
+      "sourceIdentity": {
+        "sourceId": "saylor-university-manual",
+        "providerCourseId": "CS105"
+      },
+      "discoveredAt": "2026-12-06",
+      "observedAt": "2026-12-06",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.saylor.org/course/cs105",
+          "https://learn.saylor.org/mod/page/view.php?id=94217"
+        ],
+        "observedAt": "2026-12-06"
+      }
+    },
+    "workloadEstimate": {
+      "hours": 41,
+      "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=94217"
+    },
+    "attribution": {
+      "creator": "Saylor University",
+      "sourceUrl": "https://learn.saylor.org/course/cs105",
+      "syllabusUrl": "https://learn.saylor.org/mod/page/view.php?id=94217",
+      "termsUrl": "https://www.saylor.org/TermsOfUse",
+      "license": "CC BY 3.0 Unported",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "changes": "Selected and normalized first-party listing facts only; no source media, third-party content, or final exams reproduced."
+    },
+    "listingEvidence": {
+      "observedAt": "2026-12-06T11:03:51Z",
+      "course": {
+        "url": "https://learn.saylor.org/course/cs105",
+        "httpStatus": 200,
+        "sha256": "b03e3028a21b081b01e6c327ac070b80634da3595859e4e7fe0dd198ea9cb9d5"
+      },
+      "syllabus": {
+        "url": "https://learn.saylor.org/mod/page/view.php?id=94217",
+        "httpStatus": 200,
+        "sha256": "b71fb2bd20fe7f6109ba66eb0ea290c0d85868d27c0c49f2145164c65c803891"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+    }
   }
 ]
