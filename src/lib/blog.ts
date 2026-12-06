@@ -19,6 +19,77 @@ export const powerBiGuideSlug = "pl-300-microsoft-learn-vs-datacamp";
 
 export const blogPosts: BlogPost[] = [
   {
+    "slug": "google-data-analytics-vs-microsoft-learn",
+    "title": "Google Data Analytics Certificate vs. Microsoft Learn: Where to Start",
+    "description": "Compare Google’s beginner certificate with Microsoft Learn’s Power BI and Fabric introduction. Try a four-row orders exercise to see what you need to learn first.",
+    "intro": "Start with Google’s Data Analytics Professional Certificate if you want a structured beginner program that takes you from a business question to a case study. Start with Microsoft Learn’s Get started with Microsoft data analytics if you already work with data and need a short introduction to Power BI and Fabric. The Microsoft path can help you start preparing for PL-300, but it does not award that certification.",
+    "sections": [
+      {
+        "heading": "What each option helps you practice",
+        "points": [
+          "The Google program on Coursera covers the broader analysis workflow: framing questions, preparing and cleaning data, analyzing it, and explaining findings. Spreadsheets, SQL, and Tableau are among the tools covered. The program includes a case study and leads to a Google certificate when you meet its completion requirements.",
+          "Microsoft Learn’s four-module path introduces the analytics process, Power BI reports, and how Fabric fits into an analytics workflow. Microsoft lists no prerequisites, even though it labels the path intermediate. It’s a way to get oriented, not a substitute for a full beginner curriculum or hands-on PL-300 preparation."
+        ]
+      },
+      {
+        "heading": "Try one dataset before choosing",
+        "points": [
+          "Put four rows in a spreadsheet: order A01, North, 40; another identical A01 row; order A02, North, 15; and order A03, no region, 20. Assume the repeated A01 row is an accidental duplicate. Remove that copy and keep A03 under “Unknown” rather than guessing its region. You should get North 55, Unknown 20, and a total of 75.",
+          "Was it harder to decide which rows counted and explain why? Start with the broader Google curriculum. If the cleanup was easy, sketch a report with a region filter. North alone should show 55, and clearing the filter should restore 75, with Unknown still visible. If turning the analysis into a report is your sticking point, start with the Microsoft Learn path. You can try this on paper or in a spreadsheet; a paid lab is not required for the exercise."
+        ]
+      },
+      {
+        "heading": "Check what enrollment includes",
+        "points": [
+          "If you want the Google certificate, check the exact Coursera offer for access, billing, and completion requirements. “Enroll for free” on the program page does not mean you can earn the certificate for free.",
+          "If you want the Microsoft Power BI Data Analyst Associate credential, check PL-300 separately. The learning path, access to features for practical exercises, and the exam are separate. If you only need to build a report at work, try the relevant lessons before committing to either credential."
+        ]
+      }
+    ],
+    "commonMistakes": [
+      "Comparing a full certificate program with a short introduction as if they were equivalent.",
+      "Dropping orders with an unknown region and reporting an understated total.",
+      "Assuming a course includes a certification exam or the tools required for every exercise."
+    ],
+    "internalLinks": [
+      {
+        "href": "/compare?ids=google-data-analytics-google,data-analytics-microsoft-learn",
+        "label": "Compare Google Data Analytics and Microsoft Learn side by side"
+      },
+      {
+        "href": "/skills/data-analysis",
+        "label": "Browse other data analysis courses"
+      },
+      {
+        "href": "/blog/pl-300-microsoft-learn-vs-datacamp",
+        "label": "See what dedicated PL-300 preparation involves"
+      }
+    ],
+    "checklist": [
+      "I know whether I need broad analysis practice or a Power BI introduction.",
+      "I can explain both my cleanup choices and which orders the report counts.",
+      "I checked what the exact course offer includes before enrolling."
+    ],
+    "sources": [
+      {
+        "href": "https://www.coursera.org/professional-certificates/google-data-analytics",
+        "label": "Coursera: Google Data Analytics Professional Certificate curriculum and enrollment"
+      },
+      {
+        "href": "https://grow.google/certificates/data-analytics/",
+        "label": "Google: Data Analytics Certificate and case study"
+      },
+      {
+        "href": "https://learn.microsoft.com/en-us/training/paths/data-analytics-microsoft/",
+        "label": "Microsoft Learn: Get started with Microsoft data analytics"
+      },
+      {
+        "href": "https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/",
+        "label": "Microsoft: Power BI Data Analyst Associate and PL-300"
+      }
+    ]
+  },
+  {
     "slug": "dp-900-vs-pl-300",
     "title": "DP-900 vs. PL-300: Azure Data Fundamentals or Power BI?",
     "description": "Choose DP-900 for cloud data fundamentals or PL-300 for building and governing Power BI reports. Try both kinds of work before paying for an exam.",
