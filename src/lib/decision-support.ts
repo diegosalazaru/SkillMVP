@@ -334,7 +334,9 @@ export const getCourseDecisionSummary = (course: Course) => {
     isDurationPending(course)
       ? "Workload is pending verification."
       : `Provider-described workload: ${course.durationText}.`,
-    pricingOptions.length === 0
+    course.saylorListing
+      ? course.priceText + "."
+      : pricingOptions.length === 0
       ? "Actionable pricing is pending verification."
       : hasQualifiedPrice
         ? `Provider-published qualified pricing: ${formatCoursePricing(course)}.`
@@ -343,7 +345,9 @@ export const getCourseDecisionSummary = (course: Course) => {
 
   const pending = [
     course.rating == null ? "Rating/review count is not available in Skills Compare." : null,
-    pricingOptions.length === 0
+    course.saylorListing
+      ? null
+      : pricingOptions.length === 0
       ? "Exact price or subscription terms must be verified on the provider page."
       : hasQualifiedPrice
         ? "The published starting price is not an exact checkout amount; confirm final provider terms."
