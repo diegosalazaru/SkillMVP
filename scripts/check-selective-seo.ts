@@ -354,7 +354,15 @@ const analysisFilters = getSkillFilterOptions(dataAnalysisCourses);
 const pythonFilters = getSkillFilterOptions(pythonCourses);
 assert.deepEqual(analysisFilters.platforms,
   ["All", "Coursera", "LinkedIn Learning", "Microsoft Learn", "data.europa academy"]);
-assert.deepEqual(pythonFilters.platforms, ["All", "Microsoft Learn"]);
+const hasAdmittedSaylorPython = pythonCourses.some(({ id, saylorListing }) =>
+  id === "saylor-university-cs105" &&
+  saylorListing?.sourceUrl === "https://learn.saylor.org/course/cs105"
+);
+assert.deepEqual(pythonFilters.platforms, [
+  "All",
+  "Microsoft Learn",
+  ...(hasAdmittedSaylorPython ? ["Saylor University"] : [])
+], "Only the exact admitted Saylor Python listing can expand the expected provider list.");
 assert.deepEqual(pythonFilters.prices, [{value: "All", label: "All"}, {value:"free", label:"Free"}]);
 for (const [options, available] of [[analysisFilters, dataAnalysisCourses], [pythonFilters, pythonCourses]] as const) {
   assert.deepEqual(options.levels, ["All", ...[...new Set(available.map(({level}) => level))].sort()]);
