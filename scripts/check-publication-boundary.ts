@@ -9,6 +9,7 @@ import CourseDetailPage from "../app/courses/[courseId]/page";
 import { renderToStaticMarkup } from "react-dom/server";
 import { SaylorCourseDisclosure } from "../app/courses/[courseId]/SaylorCourseDisclosure";
 import saylorFixture from "../docs/issue-135-saylor-manual-pilot.json";
+import saylorExtension from "../docs/issue-135-saylor-manual-extension.json";
 import { CourseSchema } from "../src/lib/schema/course";
 import { resolveSaylorListing } from "../src/lib/saylor-listing";
 import { ingestCandidateInput, markCandidatesReviewed } from "./lib/candidate-pipeline";
@@ -337,13 +338,17 @@ for (const item of courses.filter(({platform}) => platform === ACADEMY_PLATFORM)
 }
 
 const saylorDate = "2026-12-06";
-const saylorReviewed = markCandidatesReviewed(ingestCandidateInput(saylorFixture), {
-  asOf: saylorDate,
-  reviewedAt: saylorDate,
-  candidateIds: saylorFixture.candidates.map(({candidateId}) => candidateId),
-  note: "Synthetic policy regression only; not a publication decision."
+const saylorReviewed = [saylorFixture, saylorExtension].flatMap((fixture) => {
+  const reviewed = markCandidatesReviewed(ingestCandidateInput(fixture), {
+    asOf: saylorDate,
+    reviewedAt: saylorDate,
+    candidateIds: fixture.candidates.map(({candidateId}) => candidateId),
+    note: "Synthetic policy regression only; not a publication decision."
+  });
+  return reviewed.candidates.map((record) => ({record, batchId: reviewed.batchId}));
 });
-for (const record of saylorReviewed.candidates) {
+assert.equal(saylorReviewed.length, 4, "Only the four scoped origins are in the synthetic proof.");
+for (const {record, batchId} of saylorReviewed) {
   const course = CourseSchema.parse(record.course);
   const proof = {
     ...record.sourceMetadata,
@@ -352,7 +357,7 @@ for (const record of saylorReviewed.candidates) {
     pricingEvidence: record.pricingEvidence,
     fieldEvidence: record.fieldEvidence,
     ingestion: {
-      batchId: saylorReviewed.batchId,
+      batchId,
       sourceIdentity: record.sourceIdentity,
       platform: record.platform,
       provider: record.provider,
@@ -375,6 +380,22 @@ for (const record of saylorReviewed.candidates) {
   assert.ok(html.includes('href="' + credit.noticesUrl + '"'));
   assert.equal(html.includes("online-proctored final exam"), course.id.endsWith("bus402"));
   assert.equal(html.includes("optional college-credit pathway"), course.id.endsWith("bus402"));
+  const expectedUnits = course.id.endsWith("cs205") ? 4.8 : course.id.endsWith("prdv006") ? 1.1 : undefined;
+  if (expectedUnits !== undefined) {
+    const certified = `${expectedUnits} continuing education units (CEUs)`;
+    assert.ok(credit.access.includes(certified));
+    assert.ok(html.includes(certified));
+    assert.match(html, /do not establish college credit or professional certification/);
+    const ceuEvidence = {continuingEducationUnits: expectedUnits, sourceUrl: credit.syllabusUrl};
+    const withoutUnits = {...proof, completionCertificate: undefined};
+    const wrongUnits = {...proof, completionCertificate: {...ceuEvidence, continuingEducationUnits: 3}};
+    assert.equal(resolveSaylorListing(course, [course], [withoutUnits]), false);
+    assert.equal(resolveSaylorListing(course, [course], [wrongUnits]), false);
+    const withoutUnitEvidence = {...proof, fieldEvidence: proof.fieldEvidence.filter(({field}) => field !== "continuingEducationUnits")};
+    assert.equal(resolveSaylorListing(course, [course], [withoutUnitEvidence]), false);
+  } else {
+    assert.doesNotMatch(html, /continuing education units/);
+  }
   assert.doesNotMatch(html, /paid certificate/i);
   assert.equal(resolveSaylorListing(course, [course], []), false);
   assert.equal(resolveSaylorListing(course, [course, course], [proof]), false);
@@ -402,6 +423,8 @@ for (const record of saylorReviewed.candidates) {
     { url: course.url + "/" }
   ]) assert.equal(resolveSaylorListing({...course, ...changes}, [course], [proof]), false);
 
+  const unapproved = {...course, id:"saylor-university-unreviewed", url:"https://learn.saylor.org/course/unreviewed"};
+  assert.equal(resolveSaylorListing(unapproved, [unapproved], [{...proof, courseId:unapproved.id, sourceUrl:unapproved.url}]), false);
   const courseAlias = {...course, id:"ordinary-saylor-alias", platform:"Coursera"};
   assert.equal(resolveSaylorListing(courseAlias, [courseAlias], []), false);
   const metadataOnly = {

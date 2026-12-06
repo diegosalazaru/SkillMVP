@@ -1,0 +1,338 @@
+{
+  "batchId": "saylor-manual-extension-2026-12-06",
+  "receivedAt": "2026-12-06T12:02:28Z",
+  "candidates": [
+    {
+      "candidateId": "saylor-university-manual:CS205",
+      "proposedCourseId": "saylor-university-cs205",
+      "sourceIdentity": {
+        "sourceId": "saylor-university-manual",
+        "providerCourseId": "CS205"
+      },
+      "platform": "Saylor University",
+      "provider": "Saylor University",
+      "canonicalSourceUrl": "https://learn.saylor.org/course/cs205",
+      "discoveredAt": "2026-12-06",
+      "observedAt": "2026-12-06",
+      "course": {
+        "id": "saylor-university-cs205",
+        "title": "Building with Artificial Intelligence",
+        "platform": "Saylor University",
+        "url": "https://learn.saylor.org/course/cs205",
+        "skillSlug": "ai",
+        "level": "unknown",
+        "durationHours": null,
+        "language": "unknown",
+        "priceModel": "free",
+        "priceAmount": 0,
+        "currency": "USD",
+        "priceInterval": null,
+        "rating": null,
+        "reviewCount": null,
+        "certificate": true,
+        "lastUpdatedAt": null,
+        "shortDescription": null,
+        "syllabusBullets": [],
+        "prerequisitesBullets": [],
+        "source": "manual"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "sourceUrl": "https://learn.saylor.org/course/cs205",
+          "observedAt": "2026-12-06"
+        },
+        {
+          "field": "platform",
+          "sourceUrl": "https://learn.saylor.org/course/cs205",
+          "observedAt": "2026-12-06"
+        },
+        {
+          "field": "sourceUrl",
+          "sourceUrl": "https://learn.saylor.org/course/cs205",
+          "observedAt": "2026-12-06"
+        },
+        {
+          "field": "availability",
+          "sourceUrl": "https://learn.saylor.org/course/cs205",
+          "observedAt": "2026-12-06"
+        },
+        {
+          "field": "pricingOptions",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=70297",
+          "observedAt": "2026-12-06",
+          "note": "Course-specific syllabus fees and full-access terms."
+        },
+        {
+          "field": "certificate",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=70297",
+          "observedAt": "2026-12-06",
+          "note": "Non-credit course certificate after a passing final exam; not a professional certification."
+        },
+        {
+          "field": "documentedFit",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=70297",
+          "observedAt": "2026-12-06",
+          "note": "Original paraphrase of scope and starting point; evidence for review only."
+        },
+        {
+          "field": "continuingEducationUnits",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=70297",
+          "observedAt": "2026-12-06",
+          "note": "The official syllabus lists units displayed on the course completion certificate; not college credit or professional certification."
+        }
+      ],
+      "pricingEvidence": [
+        {
+          "id": "saylor-university-cs205-free",
+          "model": "free",
+          "amount": 0,
+          "currency": "USD",
+          "normalizedUsdAmount": 0,
+          "qualifier": "exact",
+          "cadence": "other",
+          "scope": "Self-paced training and non-credit course certificate path",
+          "normalizationBasis": "provider_published_usd",
+          "actionUrl": "https://learn.saylor.org/course/cs205",
+          "evidenceUrls": [
+            "https://learn.saylor.org/mod/page/view.php?id=70297",
+            "https://learn.saylor.org/course/cs205"
+          ],
+          "observedAt": "2026-12-06",
+          "referenceMarket": null,
+          "accessContext": "public_provider_page",
+          "conditions": "Free for full course access and the final exam for a completion certificate; an account and confirmed enrollment are required for full access."
+        }
+      ],
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.saylor.org/course/cs205",
+          "https://learn.saylor.org/mod/page/view.php?id=70297"
+        ],
+        "observedAt": "2026-12-06"
+      },
+      "sourceMetadata": {
+        "courseId": "saylor-university-cs205",
+        "sourceUrl": "https://learn.saylor.org/course/cs205",
+        "sourceType": "official_provider_page",
+        "verificationStatus": "partially_verified",
+        "publicationStatus": "published",
+        "lastVerifiedAt": "2026-12-06",
+        "verifiedFields": {
+          "title": true,
+          "platform": true,
+          "sourceUrl": true,
+          "availability": true,
+          "price": true,
+          "pricingOptions": true,
+          "level": false,
+          "certificate": true,
+          "duration": false,
+          "language": false,
+          "rating": false,
+          "reviewCount": false
+        },
+        "attribution": {
+          "creator": "Saylor University",
+          "sourceUrl": "https://learn.saylor.org/course/cs205",
+          "syllabusUrl": "https://learn.saylor.org/mod/page/view.php?id=70297",
+          "termsUrl": "https://www.saylor.org/TermsOfUse",
+          "license": "CC BY 3.0 Unported",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "changes": "Selected and normalized first-party listing facts only; no source media, third-party content, or final exams reproduced."
+        },
+        "notes": "Manual, staging-only candidate. Completion certificate requires at least 70% on the final exam. No academic credit, professional certification, proctoring requirement or endorsement is established by this fixture.",
+        "documentedFit": {
+          "scope": "Programmers who can use libraries and want to study AI search, machine learning, and language processing across toolchains. It is not a vendor exam preparation course.",
+          "startingPoint": "Programming in a modern language and applying libraries are required.",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=70297"
+        },
+        "listingEvidence": {
+          "observedOn": "2026-12-06",
+          "course": {
+            "url": "https://learn.saylor.org/course/cs205",
+            "httpStatus": 200,
+            "sha256": "e68ba0339cb16b1cc31e81cd05ae49a9cfad86ec1f6885193c72af9f56065617"
+          },
+          "syllabus": {
+            "url": "https://learn.saylor.org/mod/page/view.php?id=70297",
+            "httpStatus": 200,
+            "sha256": "3c3273ad517e0bb6ecb11b046f41f47c0f7a7944efa3efafa7d696ac95439a70"
+          },
+          "nonCreditCompletionReference": "https://support.saylor.org/hc/en-us/articles/23586212781844-FAQ-General"
+        },
+        "completionCertificate": {
+          "continuingEducationUnits": 4.8,
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=70297"
+        }
+      }
+    },
+    {
+      "candidateId": "saylor-university-manual:PRDV006",
+      "proposedCourseId": "saylor-university-prdv006",
+      "sourceIdentity": {
+        "sourceId": "saylor-university-manual",
+        "providerCourseId": "PRDV006"
+      },
+      "platform": "Saylor University",
+      "provider": "Saylor University",
+      "canonicalSourceUrl": "https://learn.saylor.org/course/prdv006",
+      "discoveredAt": "2026-12-06",
+      "observedAt": "2026-12-06",
+      "course": {
+        "id": "saylor-university-prdv006",
+        "title": "Spreadsheets II: Formatting and Functions",
+        "platform": "Saylor University",
+        "url": "https://learn.saylor.org/course/prdv006",
+        "skillSlug": "data-analysis",
+        "level": "unknown",
+        "durationHours": null,
+        "language": "unknown",
+        "priceModel": "free",
+        "priceAmount": 0,
+        "currency": "USD",
+        "priceInterval": null,
+        "rating": null,
+        "reviewCount": null,
+        "certificate": true,
+        "lastUpdatedAt": null,
+        "shortDescription": null,
+        "syllabusBullets": [],
+        "prerequisitesBullets": [],
+        "source": "manual"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "sourceUrl": "https://learn.saylor.org/course/prdv006",
+          "observedAt": "2026-12-06"
+        },
+        {
+          "field": "platform",
+          "sourceUrl": "https://learn.saylor.org/course/prdv006",
+          "observedAt": "2026-12-06"
+        },
+        {
+          "field": "sourceUrl",
+          "sourceUrl": "https://learn.saylor.org/course/prdv006",
+          "observedAt": "2026-12-06"
+        },
+        {
+          "field": "availability",
+          "sourceUrl": "https://learn.saylor.org/course/prdv006",
+          "observedAt": "2026-12-06"
+        },
+        {
+          "field": "pricingOptions",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=82823",
+          "observedAt": "2026-12-06",
+          "note": "Course-specific syllabus fees and full-access terms."
+        },
+        {
+          "field": "certificate",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=82823",
+          "observedAt": "2026-12-06",
+          "note": "Non-credit course certificate after a passing final exam; not a professional certification."
+        },
+        {
+          "field": "documentedFit",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=82823",
+          "observedAt": "2026-12-06",
+          "note": "Original paraphrase of scope and starting point; evidence for review only."
+        },
+        {
+          "field": "continuingEducationUnits",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=82823",
+          "observedAt": "2026-12-06",
+          "note": "The official syllabus lists units displayed on the course completion certificate; not college credit or professional certification."
+        }
+      ],
+      "pricingEvidence": [
+        {
+          "id": "saylor-university-prdv006-free",
+          "model": "free",
+          "amount": 0,
+          "currency": "USD",
+          "normalizedUsdAmount": 0,
+          "qualifier": "exact",
+          "cadence": "other",
+          "scope": "Self-paced training and non-credit course certificate path",
+          "normalizationBasis": "provider_published_usd",
+          "actionUrl": "https://learn.saylor.org/course/prdv006",
+          "evidenceUrls": [
+            "https://learn.saylor.org/mod/page/view.php?id=82823",
+            "https://learn.saylor.org/course/prdv006"
+          ],
+          "observedAt": "2026-12-06",
+          "referenceMarket": null,
+          "accessContext": "public_provider_page",
+          "conditions": "Free for full course access and the final exam for a completion certificate; an account and confirmed enrollment are required for full access."
+        }
+      ],
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.saylor.org/course/prdv006",
+          "https://learn.saylor.org/mod/page/view.php?id=82823"
+        ],
+        "observedAt": "2026-12-06"
+      },
+      "sourceMetadata": {
+        "courseId": "saylor-university-prdv006",
+        "sourceUrl": "https://learn.saylor.org/course/prdv006",
+        "sourceType": "official_provider_page",
+        "verificationStatus": "partially_verified",
+        "publicationStatus": "published",
+        "lastVerifiedAt": "2026-12-06",
+        "verifiedFields": {
+          "title": true,
+          "platform": true,
+          "sourceUrl": true,
+          "availability": true,
+          "price": true,
+          "pricingOptions": true,
+          "level": false,
+          "certificate": true,
+          "duration": false,
+          "language": false,
+          "rating": false,
+          "reviewCount": false
+        },
+        "attribution": {
+          "creator": "Saylor University",
+          "sourceUrl": "https://learn.saylor.org/course/prdv006",
+          "syllabusUrl": "https://learn.saylor.org/mod/page/view.php?id=82823",
+          "termsUrl": "https://www.saylor.org/TermsOfUse",
+          "license": "CC BY 3.0 Unported",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "changes": "Selected and normalized first-party listing facts only; no source media, third-party content, or final exams reproduced."
+        },
+        "notes": "Manual, staging-only candidate. Completion certificate requires at least 70% on the final exam. No academic credit, professional certification, proctoring requirement or endorsement is established by this fixture.",
+        "documentedFit": {
+          "scope": "Spreadsheet users learning to improve formulas, formatting, and multi-sheet summaries; distinct from dashboard or analytics-certificate paths.",
+          "startingPoint": "It builds on basic spreadsheet navigation, formatting, formulas, and functions; taking the earlier course is not required.",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=82823"
+        },
+        "listingEvidence": {
+          "observedOn": "2026-12-06",
+          "course": {
+            "url": "https://learn.saylor.org/course/prdv006",
+            "httpStatus": 200,
+            "sha256": "5c6b83c69c051f4f49aa9fa2e1b4a09d3307ec3b78765c0649686c4e741b91e7"
+          },
+          "syllabus": {
+            "url": "https://learn.saylor.org/mod/page/view.php?id=82823",
+            "httpStatus": 200,
+            "sha256": "c0b46688efa4bb606dc08a14317b06838cb3cee72dc4cbec4c124fe68880d0f1"
+          },
+          "nonCreditCompletionReference": "https://support.saylor.org/hc/en-us/articles/23586212781844-FAQ-General"
+        },
+        "completionCertificate": {
+          "continuingEducationUnits": 1.1,
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=82823"
+        }
+      }
+    }
+  ]
+}
