@@ -1,5 +1,8 @@
 import type { Course } from "@/types/course";
 import {
+  ACADEMY_ID_PREFIX, ACADEMY_PLATFORM, ACADEMY_SCOPE, academyCourseUrl
+} from "@/lib/data-europa-academy-source";
+import {
   isActionablePricingOption,
   isQualifiedPricingOption
 } from "@/lib/pricing-contract";
@@ -62,6 +65,25 @@ export const getActionablePricingOptions = (course: Course) =>
     ? (course.pricingOptions ?? []).filter(isActionablePricingOption)
     : [];
 
+const academyTrainingAccess = {
+  label: "Free access to Academy training materials",
+  note: "Certificate and exam terms are not verified; free access does not establish a credential."
+} as const;
+
+// Only accepted Academy listings reach Compare. The source-backed access claim is
+// display-only; it must not become a structured price or decision-grade evidence.
+export const getAcademyTrainingAccess = (course: Course) => {
+  const nativeId = course.id.slice(ACADEMY_ID_PREFIX.length);
+  if (course.saylorListing || course.platform !== ACADEMY_PLATFORM ||
+      !course.id.startsWith(ACADEMY_ID_PREFIX) || !Object.hasOwn(ACADEMY_SCOPE, nativeId) ||
+      course.externalUrl !== academyCourseUrl(nativeId as keyof typeof ACADEMY_SCOPE) ||
+      !isFieldVerified(course, "price") || !isFieldVerified(course, "pricingOptions") ||
+      course.priceModel !== "free" || course.priceAmount !== 0 ||
+      course.priceInterval != null || course.certificate != null || course.credential != null ||
+      (course.pricingOptions?.length ?? 0) > 0) return null;
+  return academyTrainingAccess;
+};
+
 export const hasStartingAtPricing = (course: Course) =>
   getActionablePricingOptions(course).some(isQualifiedPricingOption);
 
@@ -122,7 +144,7 @@ export const formatCoursePricing = (course: Course) => {
 
   return pricingOptions.length > 0
     ? pricingOptions.map(formatPricingOption).join("; ")
-    : course.priceText;
+    : getAcademyTrainingAccess(course)?.label ?? course.priceText;
 };
 
 const equalPricingOptions = (left: PricingOption[], right: PricingOption[]) =>
@@ -184,6 +206,7 @@ export const getCourseSnapshot = (course: Course): CourseSnapshot => {
   const credentialVerified =
     isFieldVerified(course, "credential") && course.credential != null;
 
+  const trainingAccess = getAcademyTrainingAccess(course);
   const offeringType = offeringVerified
     ? formatOfferingType(course)
     : "Offering type not verified";
@@ -211,7 +234,9 @@ export const getCourseSnapshot = (course: Course): CourseSnapshot => {
       ? [course.priceText, course.saylorListing.access]
       : pricingOptions.length > 0
         ? pricingOptions.map(formatPricingOption)
-        : ["Actionable source-backed pricing not verified"],
+        : trainingAccess
+          ? [trainingAccess.label, trainingAccess.note]
+          : ["Actionable source-backed pricing not verified"],
     workload: isDurationPending(course)
       ? "Workload not verified"
       : course.durationText,
@@ -291,6 +316,7 @@ export const getPairDecisionReadiness = (left: Course, right: Course) => {
 
 export const getCourseFitBullets = (course: Course) => {
   const pricingOptions = getActionablePricingOptions(course);
+  const trainingAccess = getAcademyTrainingAccess(course);
   const bullets = [
     course.level === "Unknown"
       ? "You are comfortable verifying the intended learner level."
@@ -303,7 +329,9 @@ export const getCourseFitBullets = (course: Course) => {
     isDurationPending(course)
       ? "You are comfortable verifying duration and workload before committing."
       : `You can assess the provider-described workload: ${course.durationText}.`,
-    pricingOptions.length === 0
+    trainingAccess
+      ? "You want free training materials and can check any separate credential terms."
+      : pricingOptions.length === 0
       ? "You are comfortable confirming final price or subscription terms on the provider page."
       : hasStartingAtPricing(course)
         ? `You can evaluate the provider-published qualified price: ${formatCoursePricing(course)}, then confirm the final checkout amount.`
@@ -325,6 +353,7 @@ export const getCourseFitBullets = (course: Course) => {
 export const getCourseDecisionSummary = (course: Course) => {
   const pricingOptions = getActionablePricingOptions(course);
   const hasQualifiedPrice = hasStartingAtPricing(course);
+  const trainingAccess = getAcademyTrainingAccess(course);
   const known = [
     `Platform: ${course.platform}.`,
     course.level === "Unknown" || !isFieldVerified(course, "level")
@@ -339,6 +368,8 @@ export const getCourseDecisionSummary = (course: Course) => {
       : `Provider-described workload: ${course.durationText}.`,
     course.saylorListing
       ? course.priceText + "."
+      : trainingAccess
+      ? trainingAccess.label + "."
       : pricingOptions.length === 0
       ? "Actionable pricing is pending verification."
       : hasQualifiedPrice
@@ -350,6 +381,8 @@ export const getCourseDecisionSummary = (course: Course) => {
     course.rating == null ? "Rating/review count is not available in Skills Compare." : null,
     course.saylorListing
       ? null
+      : trainingAccess
+      ? trainingAccess.note
       : pricingOptions.length === 0
       ? "Exact price or subscription terms must be verified on the provider page."
       : hasQualifiedPrice
@@ -367,11 +400,14 @@ export const getCourseDecisionSummary = (course: Course) => {
 
 export const getPendingDataImpact = (course: Course) => {
   const pricingOptions = getActionablePricingOptions(course);
+  const trainingAccess = getAcademyTrainingAccess(course);
   const impacts = [
     course.rating == null
       ? "Rating/review count unavailable: Skills Compare cannot show social proof for this course yet."
       : null,
-    pricingOptions.length === 0
+    trainingAccess
+      ? trainingAccess.note
+      : pricingOptions.length === 0
       ? "Exact price pending: confirm total cost, trial terms, and subscription renewal before enrolling."
       : hasStartingAtPricing(course)
         ? "Starting price published: confirm the final market and checkout amount before enrolling."
@@ -393,6 +429,7 @@ export const getDecisionSummary = (left: Course, right: Course) => {
   const rows = buildComparisonRows(left, right);
   const priorityLabels = [
     "Verified pricing",
+    "Training access and pricing",
     "Workload",
     "Duration",
     "Starting point",
@@ -494,15 +531,16 @@ export const buildComparisonRows = (left: Course, right: Course): ComparisonRow[
     leftPricingOptions.some(isQualifiedPricingOption) ||
     rightPricingOptions.some(isQualifiedPricingOption);
   const hasListedSaylor = Boolean(left.saylorListing || right.saylorListing);
+  const hasAcademyAccess = Boolean(getAcademyTrainingAccess(left) || getAcademyTrainingAccess(right));
   const pricingRow: RawComparisonRow = {
-    label: "Verified pricing",
+    label: hasAcademyAccess ? "Training access and pricing" : "Verified pricing",
     left: formatCoursePricing(left),
     right: formatCoursePricing(right),
     comparable:
-      (leftPricingOptions.length > 0 &&
+      !hasAcademyAccess && ((leftPricingOptions.length > 0 &&
         rightPricingOptions.length > 0 &&
         !pricingHasQualifiedAmount) ||
-      (!isExactPricePending(left) && !isExactPricePending(right)),
+      (!isExactPricePending(left) && !isExactPricePending(right))),
     equal:
       leftPricingOptions.length > 0 && rightPricingOptions.length > 0
         ? equalPricingOptions(leftPricingOptions, rightPricingOptions)
@@ -516,7 +554,9 @@ export const buildComparisonRows = (left: Course, right: Course): ComparisonRow[
     differentInterpretation: hasListedSaylor
       ? "The displayed costs differ. Free non-credit access is not a paid checkout commitment."
       : "The verified commitments differ in amount, cadence, payment model, scope, or available paths.",
-    uncertainInterpretation: pricingHasQualifiedAmount
+    uncertainInterpretation: hasAcademyAccess
+      ? "Academy training access is verified; comparable certificate or exam costs are not established."
+      : pricingHasQualifiedAmount
       ? "A provider-published starting price is available, but exact-price sameness or difference is not verified."
       : hasListedSaylor
         ? "Free access is verified for Saylor; the displayed paths do not support an exact comparison."
@@ -760,7 +800,8 @@ export const buildComparisonRows = (left: Course, right: Course): ComparisonRow[
 
 export const getPendingDataRisks = (items: Course[]) => {
   const saylorCourses = items.filter((course) => course.saylorListing);
-  const otherCourses = items.filter((course) => !course.saylorListing);
+  const academyCourses = items.filter((course) => getAcademyTrainingAccess(course));
+  const otherCourses = items.filter((course) => !course.saylorListing && !getAcademyTrainingAccess(course));
   const unverifiedPricing = otherCourses.filter((course) => getActionablePricingOptions(course).length === 0);
   const observedDates = Array.from(
     new Set(
@@ -771,10 +812,11 @@ export const getPendingDataRisks = (items: Course[]) => {
   ).sort();
   const risks = [
     unverifiedPricing.length > 0
-      ? saylorCourses.length > 0
+      ? saylorCourses.length > 0 || academyCourses.length > 0
         ? `Pricing: an actionable current amount or access path is not verified for ${unverifiedPricing.map(({title}) => title).join(" and ")}.`
         : "Pricing: an actionable current amount or access path is not verified for one or both courses."
       : null,
+    ...academyCourses.map(({title}) => `Free Academy training materials for ${title}: certificate and exam terms are not verified.`),
     ...saylorCourses.map(({title}) => `Free non-credit access for ${title}: confirm the provider’s enrollment and final exam requirements.`),
     items.some(hasStartingAtPricing)
       ? "Exact price: a provider-published starting price is not a verified final checkout amount."
@@ -798,11 +840,11 @@ export const getPendingDataRisks = (items: Course[]) => {
       ? "Course details: verify any incomplete prerequisites or learning topics on the provider pages."
       : null,
     otherCourses.every((course) => getActionablePricingOptions(course).length > 0) && observedDates.length > 0
-      ? saylorCourses.length > 0
+      ? saylorCourses.length > 0 || academyCourses.length > 0
         ? `The other course’s pricing was checked ${observedDates.join(" and ")}; region, taxes, eligibility, and checkout terms may vary.`
         : `Pricing was checked ${observedDates.join(" and ")}; region, taxes, eligibility, and checkout terms may vary.`
       : null,
-    otherCourses.length === 0 && saylorCourses.length > 0
+    otherCourses.length === 0 && (saylorCourses.length > 0 || academyCourses.length > 0)
       ? "Provider details can change; confirm free access and enrollment terms before starting."
       : "Provider details can change; confirm final checkout terms and availability before enrolling."
   ].filter((risk): risk is string => risk !== null);
@@ -813,7 +855,9 @@ export const getPendingDataRisks = (items: Course[]) => {
 export const getVerifyBeforeEnrollingItems = (course: Course) => [
   course.saylorListing
     ? course.saylorListing.access
-    : getActionablePricingOptions(course).length === 0
+    : getAcademyTrainingAccess(course)
+      ? "Confirm Academy training access and check any separate certificate or exam terms."
+      : getActionablePricingOptions(course).length === 0
       ? "Confirm exact price, trial terms, and subscription renewal before enrolling."
       : hasStartingAtPricing(course)
         ? `Confirm the final checkout amount; ${formatCoursePricing(course)} was observed ${getActionablePricingOptions(course)[0]?.observedAt ?? "on the provider page"}.`

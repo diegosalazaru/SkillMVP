@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 
-import { formatPriceText } from "../src/lib/catalog-adapter";
+import { courses, formatPriceText } from "../src/lib/catalog-adapter";
 import {
   buildComparisonRows,
   formatPricingOption,
   formatSourcePricingAmount,
   getActionablePricingOptions,
+  getAcademyTrainingAccess,
   getCourseDecisionSummary,
   getCourseSnapshot,
   getPairDecisionReadiness,
@@ -270,5 +271,40 @@ const mixedPrices = buildComparisonRows(saylorCourse, exactCourse)[0];
 assert.equal(mixedPrices?.status, "Different");
 assert.match(mixedPrices?.right ?? "", /Certificate access/);
 assert.equal(buildComparisonRows(saylorCourse, startingCourse)[0]?.status, "Insufficient data");
+
+const academyCourses = courses.filter(({platform}) => platform === "data.europa academy");
+assert.equal(academyCourses.length, 4);
+for (const academy of academyCourses) {
+  const access = getAcademyTrainingAccess(academy);
+  assert.ok(access);
+  assert.match(access.label, /Free access to Academy training materials/);
+  assert.match(access.note, /Certificate and exam terms are not verified/);
+  assert.deepEqual(getActionablePricingOptions(academy), []);
+  assert.equal(getPairDecisionReadiness(academy, exactCourse).pricingReady, false);
+  assert.deepEqual(getCourseSnapshot(academy).pricing, [access.label, access.note]);
+  assert.match(getCourseDecisionSummary(academy).known.join(" "), /Free access to Academy training materials/);
+  assert.match(getVerifyBeforeEnrollingItems(academy).join(" "), /separate certificate or exam terms/);
+  assert.doesNotMatch(getVerifyBeforeEnrollingItems(academy).join(" "), /checkout|subscription/);
+  const mixed = buildComparisonRows(academy, exactCourse)[0];
+  assert.equal(mixed.label, "Training access and pricing");
+  assert.equal(mixed.left, access.label);
+  assert.equal(mixed.status, "Insufficient data");
+  assert.match(mixed.right, /Certificate access/);
+  assert.match(mixed.interpretation, /comparable certificate or exam costs are not established/);
+  assert.match(getPendingDataRisks([academy, exactCourse]).join(" "), /other course’s pricing was checked 2026-08-28; region, taxes/);
+  const unknownRisks = getPendingDataRisks([academy, unverifiedCourse]).join(" ");
+  assert.match(unknownRisks, /not verified for Unverified course/);
+  assert.doesNotMatch(unknownRisks, /access path is not verified for one or both/);
+  assert.equal(buildComparisonRows(academy, academy)[0].status, "Insufficient data");
+  assert.equal(buildComparisonRows(academy, saylorCourse)[0].status, "Insufficient data");
+  assert.equal(getAcademyTrainingAccess({...academy, externalUrl:"https://example.test/academy"}), null);
+  assert.equal(getAcademyTrainingAccess({...academy, verifiedFields:{...academy.verifiedFields, price:false}}), null);
+  assert.equal(getAcademyTrainingAccess({...academy, verifiedFields:{...academy.verifiedFields, pricingOptions:false}}), null);
+  assert.equal(getAcademyTrainingAccess({...academy, priceAmount:null}), null);
+  assert.equal(getAcademyTrainingAccess({...academy, certificate:true}), null);
+  assert.equal(getAcademyTrainingAccess({...academy, pricingOptions:[exactPaidOption as PricingOption]}), null);
+}
+assert.equal(getAcademyTrainingAccess(saylorCourse), null);
+assert.equal(getAcademyTrainingAccess({...startingCourse, title:"Synthetic qualified DataCamp path"}), null);
 
 console.log("[check:pricing-contract] Exact, starting-at, free, invalid-zero, and Compare regressions passed.");
