@@ -655,9 +655,9 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "free-vs-paid-courses-what-really-changes",
-    title: "Free vs. Paid Online Courses: When Is It Worth Paying?",
+    title: "Are Paid Online Courses Worth It? Free vs. Paid Compared",
     description:
-      "Is a free certificate of completion enough? Compare it with a paid verified certificate and an exam-based certification before spending money on an online course.",
+      "Compare free and paid online courses by projects, assessments, certificates, and total cost—then decide when paying adds real value.",
     intro:
       "Pay only if the paid option adds something you need, such as graded work or a specific credential. A statement of completion shows you finished a course. A verified course certificate can show you passed its assessments. An exam-based certification requires a separate exam. Check what the issuer actually awards before choosing.",
     sections: [
