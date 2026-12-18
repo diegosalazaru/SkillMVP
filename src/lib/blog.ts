@@ -514,6 +514,7 @@ export const blogPosts: BlogPost[] = [
       "Counting the voucher before checking eligibility and delivery."
     ],
     internalLinks: [
+      { href: "/courses/data-analytics-microsoft-learn", label: "View the free Microsoft Data Analytics learning path" },
       { href: "/skills/data-analysis", label: "Browse free and paid Data Analysis courses" },
       { href: "/blog/free-vs-paid-courses-what-really-changes", label: "When free training is enough" }
     ],
