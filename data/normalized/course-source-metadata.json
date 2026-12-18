@@ -11683,5 +11683,159 @@
       "continuingEducationUnits": 2.9,
       "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=81486"
     }
+  },
+  {
+    "courseId": "saylor-university-bus250",
+    "sourceUrl": "https://learn.saylor.org/course/bus250?section=0",
+    "sourceType": "official_provider_page",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-18",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": false,
+      "certificate": true,
+      "duration": true,
+      "language": false,
+      "rating": false,
+      "reviewCount": false
+    },
+    "notes": "Manual candidate. The free, non-credit completion certificate requires at least 70% on its supervised online final. The optional ACE recommended credit route requires a separate exam; the free certificate is not academic credit or professional certification.",
+    "ingestionCandidateId": "saylor-university-manual:BUS250",
+    "pricingEvidence": [
+      {
+        "id": "saylor-university-bus250-free",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Self-paced training and non-credit course certificate path",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.saylor.org/course/bus250?section=0",
+        "evidenceUrls": [
+          "https://learn.saylor.org/mod/page/view.php?id=82114",
+          "https://learn.saylor.org/course/bus250?section=0"
+        ],
+        "observedAt": "2026-12-18",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Full access requires an account and enrollment. Training and the supervised final for a non-credit completion certificate are free; the optional ACE recommended credit exam is separate."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://learn.saylor.org/course/bus250?section=0",
+        "observedAt": "2026-12-18"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.saylor.org/course/bus250?section=0",
+        "observedAt": "2026-12-18"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.saylor.org/course/bus250?section=0",
+        "observedAt": "2026-12-18"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.saylor.org/course/bus250?section=0",
+        "observedAt": "2026-12-18"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=82114",
+        "observedAt": "2026-12-18",
+        "note": "Course-specific syllabus fees and full-access terms."
+      },
+      {
+        "field": "certificate",
+        "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=82114",
+        "observedAt": "2026-12-18",
+        "note": "Non-credit course certificate after a passing final exam; not a professional certification."
+      },
+      {
+        "field": "documentedFit",
+        "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=82114",
+        "observedAt": "2026-12-18",
+        "note": "Original paraphrase of scope and starting point; evidence for review only."
+      },
+      {
+        "field": "continuingEducationUnits",
+        "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=82114",
+        "observedAt": "2026-12-18",
+        "note": "The official syllabus lists units displayed on the course completion certificate; not college credit or professional certification."
+      },
+      {
+        "field": "duration",
+        "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=82114",
+        "observedAt": "2026-12-18",
+        "note": "Provider estimate for the self-paced course."
+      }
+    ],
+    "humanReview": {
+      "reviewedAt": "2026-12-18",
+      "note": "Diego Salazar Uribe, project owner, explicitly approved this exact BUS250 manual fixture (PR #202, candidate commit 736d464fed4b3017ae285bc8658fd678e85d5b26) on 2026-12-18. Approval is limited to this one listing.",
+      "candidateDigest": "ffc0c54694bcf52c86c6ca5962266875963a40c159e3b5178eb65c94a9e03709"
+    },
+    "ingestion": {
+      "batchId": "saylor-manual-bus250-2026-12-18",
+      "platform": "Saylor University",
+      "provider": "Saylor University",
+      "sourceIdentity": {
+        "sourceId": "saylor-university-manual",
+        "providerCourseId": "BUS250"
+      },
+      "discoveredAt": "2026-12-18",
+      "observedAt": "2026-12-18",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.saylor.org/course/bus250?section=0",
+          "https://learn.saylor.org/mod/page/view.php?id=82114"
+        ],
+        "observedAt": "2026-12-18"
+      }
+    },
+    "attribution": {
+      "creator": "Saylor University",
+      "sourceUrl": "https://learn.saylor.org/course/bus250?section=0",
+      "syllabusUrl": "https://learn.saylor.org/mod/page/view.php?id=82114",
+      "termsUrl": "https://www.saylor.org/TermsOfUse",
+      "license": "CC BY 3.0 Unported",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "changes": "Selected and normalized first-party listing facts only; no source media, third-party content, or final exams reproduced."
+    },
+    "documentedFit": {
+      "scope": "An introduction to business intelligence for decision-making, including data warehousing, analytics, reporting, and governance; not a tool-specific Power BI certification track.",
+      "startingPoint": "Start with business intelligence concepts and data sources before moving into warehousing and analysis.",
+      "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=82114"
+    },
+    "listingEvidence": {
+      "observedOn": "2026-12-18",
+      "course": {
+        "url": "https://learn.saylor.org/course/bus250?section=0",
+        "httpStatus": 200,
+        "sha256": "90c183996a340ec9cd482ef6bc3097ced96639a2a1e3bd2f5813af7aabc5e818"
+      },
+      "syllabus": {
+        "url": "https://learn.saylor.org/mod/page/view.php?id=82114",
+        "httpStatus": 200,
+        "sha256": "6a50f493f8db071dbaf34361190074952b934efee7538eba944aef6e1cb418f9"
+      },
+      "nonCreditCompletionReference": "https://support.saylor.org/hc/en-us/articles/23586212781844-FAQ-General"
+    },
+    "completionCertificate": {
+      "continuingEducationUnits": 4.6,
+      "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=82114"
+    }
   }
 ]

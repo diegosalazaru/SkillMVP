@@ -3501,5 +3501,27 @@
     "syllabusBullets": [],
     "prerequisitesBullets": [],
     "source": "manual"
+  },
+  {
+    "id": "saylor-university-bus250",
+    "title": "Introduction to Business Intelligence and Analytics",
+    "platform": "Saylor University",
+    "url": "https://learn.saylor.org/course/bus250?section=0",
+    "skillSlug": "data-analysis",
+    "level": "unknown",
+    "durationHours": 46,
+    "language": "unknown",
+    "priceModel": "free",
+    "priceAmount": 0,
+    "currency": "USD",
+    "priceInterval": null,
+    "rating": null,
+    "reviewCount": null,
+    "certificate": true,
+    "lastUpdatedAt": null,
+    "shortDescription": null,
+    "syllabusBullets": [],
+    "prerequisitesBullets": [],
+    "source": "manual"
   }
 ]
