@@ -11,6 +11,7 @@ import { SaylorCourseDisclosure } from "../app/courses/[courseId]/SaylorCourseDi
 import saylorFixture from "../docs/issue-135-saylor-manual-pilot.json";
 import saylorExtension from "../docs/issue-135-saylor-manual-extension.json";
 import saylorDataTopics from "../docs/issue-135-saylor-manual-data-topics.json";
+import saylorBus250 from "../docs/issue-135-saylor-manual-bus250.json";
 import { CourseSchema } from "../src/lib/schema/course";
 import { resolveSaylorListing } from "../src/lib/saylor-listing";
 import { ingestCandidateInput, markCandidatesReviewed } from "./lib/candidate-pipeline";
@@ -338,8 +339,8 @@ for (const item of courses.filter(({platform}) => platform === ACADEMY_PLATFORM)
   assert.ok(!decisionGradeManifest.readinessPairs.some((pair) => pair.some((id) => id === item.id)));
 }
 
-const saylorDate = "2026-12-06";
-const saylorReviewed = [saylorFixture, saylorExtension, saylorDataTopics].flatMap((fixture) => {
+const saylorReviewed = [saylorFixture, saylorExtension, saylorDataTopics, saylorBus250].flatMap((fixture) => {
+  const saylorDate = fixture === saylorBus250 ? "2026-12-18" : "2026-12-06";
   const reviewed = markCandidatesReviewed(ingestCandidateInput(fixture), {
     asOf: saylorDate,
     reviewedAt: saylorDate,
@@ -348,7 +349,7 @@ const saylorReviewed = [saylorFixture, saylorExtension, saylorDataTopics].flatMa
   });
   return reviewed.candidates.map((record) => ({record, batchId: reviewed.batchId}));
 });
-assert.equal(saylorReviewed.length, 6, "Only the six scoped origins are in the synthetic proof.");
+assert.equal(saylorReviewed.length, 7, "Only the seven scoped origins are in the synthetic proof.");
 for (const {record, batchId} of saylorReviewed) {
   const course = CourseSchema.parse(record.course);
   const proof = {
@@ -379,9 +380,24 @@ for (const {record, batchId} of saylorReviewed) {
   assert.ok(html.includes('href="' + credit.syllabusUrl + '"'));
   assert.ok(html.includes('href="' + credit.licenseUrl + '"'));
   assert.ok(html.includes('href="' + credit.noticesUrl + '"'));
-  assert.equal(html.includes("online-proctored final exam"), course.id.endsWith("bus402"));
-  assert.equal(html.includes("optional college-credit pathway"), course.id.endsWith("bus402"));
+  const isBus250 = course.id === "saylor-university-bus250";
+  const requiresProctoredDisclosure = isBus250 || course.id.endsWith("bus402");
+  assert.equal(html.includes("online-proctored final exam"), requiresProctoredDisclosure);
+  assert.equal(html.includes("optional college-credit pathway"), requiresProctoredDisclosure);
+  const alternateUrl = isBus250 ? course.url.replace("?section=0", "?section=1") : course.url + "?section=0";
+  assert.equal(resolveSaylorListing({...course, url: alternateUrl}, [course], [proof]), false);
+  assert.equal(resolveSaylorListing(course, [course], [{...proof, sourceUrl: alternateUrl}]), false);
+  assert.equal(resolveSaylorListing({...course, durationHours: isBus250 ? null : 46}, [course], [proof]), false);
+  if (isBus250) {
+    assert.equal(course.durationHours, 46);
+    assert.equal(resolveSaylorListing({...course, url: new URL(course.url).origin + new URL(course.url).pathname}, [course], [proof]), false);
+    const unverifiedDuration = {...proof, verifiedFields: {...proof.verifiedFields, duration: false}};
+    assert.equal(resolveSaylorListing(course, [course], [unverifiedDuration]), false);
+    const withoutDurationEvidence = {...proof, fieldEvidence: proof.fieldEvidence.filter(({field}) => field !== "duration")};
+    assert.equal(resolveSaylorListing(course, [course], [withoutDurationEvidence]), false);
+  }
   const expectedUnits = ({
+    "saylor-university-bus250": 4.6,
     "saylor-university-cs205": 4.8,
     "saylor-university-prdv006": 1.1,
     "saylor-university-cs250": 6.7,
@@ -407,7 +423,7 @@ for (const {record, batchId} of saylorReviewed) {
   assert.equal(resolveSaylorListing(course, [course, course], [proof]), false);
   assert.equal(resolveSaylorListing(course, [course], [proof, proof]), false);
   assert.equal(resolveSaylorListing(course, [course], [proof, {...proof, courseId:"ordinary-alias"}]), false);
-  assert.equal(resolveSaylorListing(course, [course, {...course, id:"alias", url:course.url + "/?utm_source=alias"}], [proof]), false);
+  assert.equal(resolveSaylorListing(course, [course, {...course, id:"alias", url:new URL(course.url).origin + new URL(course.url).pathname + "/?utm_source=alias"}], [proof]), false);
   for (const changes of [
     { humanReview: undefined },
     { attribution: undefined },
