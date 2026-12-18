@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { courses } from "@/lib/catalog-adapter";
 import { isCourseDetailIndexable } from "@/lib/course-detail-seo";
 import { buildPageMetadata } from "@/lib/metadata";
+import { powerBiGuideSlug } from "@/lib/blog";
 import { getAcademyAttribution } from "@/lib/data-europa-academy-attribution";
 import { getMicrosoftLearnAttribution } from "@/lib/microsoft-learn-attribution";
 import sourceMetadata from "../../../data/normalized/course-source-metadata.json";
@@ -55,6 +56,15 @@ export default function CourseDetailPage({ params }: CoursePageProps) {
   return (
     <>
       <CourseDetailClient courseId={course.id} />
+      {course.id === "data-analytics-microsoft-learn" && (
+        <aside aria-label="PL-300 exam preparation" className="mt-6 border-t border-slate-200 pt-4 text-sm text-slate-600">
+          <h2 className="font-semibold text-slate-900">Preparing for PL-300?</h2>
+          <p className="mt-2">
+            This learning path is free training, not the certification exam.{" "}
+            <a className="underline" href={`/blog/${powerBiGuideSlug}`}>Compare free and paid PL-300 prep options</a>.
+          </p>
+        </aside>
+      )}
       {course.saylorListing && <SaylorCourseDisclosure listing={course.saylorListing} />}
       {attribution && (
         <aside aria-label="Source attribution" className="mt-6 border-t border-slate-200 pt-4 text-sm text-slate-600">
