@@ -1,0 +1,5 @@
+# GitHub-hosted Microsoft Learn staging
+
+After independent review and merge, a repository maintainer can open **Actions → Stage Microsoft Learn catalog → Run workflow**, select `main`, and choose an existing batch. This is a manually started, read-only GitHub Actions job, not a catalog release. The job uses the existing authorized public listing connector with a fresh workspace under `data/staging`, checks exact acceptance and hashes of the protected data files, and reports only aggregate counts. No catalog, decision manifest, provider rights, public preview, production ingestion, or schedule changes. The raw report and temporary staging files are not uploaded as artifacts.
+
+Follow-up, not authorized by this draft: protect `main` against direct writes before considering a narrowly scoped writer. Review an explicit owner-approved branch-only Git workflow that hands off PR creation to the independent connector; require the existing review and CI before merge. Do not grant the staging job write permissions or bypass PR gates.
