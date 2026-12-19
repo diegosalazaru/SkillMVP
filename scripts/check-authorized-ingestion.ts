@@ -274,7 +274,17 @@ const testMicrosoftBatchSelection = async () => {
   assert.equal(readMicrosoftBatch(), "canary");
   assert.equal(readMicrosoftBatch("batch-3"), "batch-3");
   assert.equal(readMicrosoftBatch("batch-4"), "batch-4");
-  assert.throws(() => readMicrosoftBatch("batch-5"), /Unknown Microsoft batch/);
+  const fifth = microsoftBatchPaths("batch-5");
+  assert.equal(readMicrosoftBatch("batch-5"), "batch-5");
+  const sixth = microsoftBatchPaths("batch-6");
+  assert.equal(readMicrosoftBatch("batch-6"), "batch-6");
+  assert.throws(() => readMicrosoftBatch("batch-7"), /Unknown Microsoft batch/);
+  assert.equal(sixth.length, 20);
+  assert.equal(new Set([...canary, ...second, ...third, ...fourth, ...fifth, ...sixth]).size, 122);
+  assert.equal(new Set([...second, ...third, ...fourth, ...fifth, ...sixth].map(microsoftExpectedUid)).size, 100);
+  assert.equal(fifth.length, 20);
+  assert.equal(new Set([...canary, ...second, ...third, ...fourth, ...fifth]).size, 102);
+  assert.equal(new Set([...second, ...third, ...fourth, ...fifth].map(microsoftExpectedUid)).size, 80);
   assert.equal(canary.length, 22);
   assert.equal(second.length, 20);
   assert.equal(third.length, 20);
@@ -523,7 +533,7 @@ const testMicrosoftAcceptedRefresh = async () => {
   assert.equal(asked, 2);
 };
 
-const testMicrosoftExactBatchCliPause = (root: string, batchId: "batch-3" | "batch-4") => {
+const testMicrosoftExactBatchCliPause = (root: string, batchId: "batch-3" | "batch-4" | "batch-5" | "batch-6") => {
   prepareCliFixture(root);
   const before = protectedBytes(root);
   const batch = microsoftBatchPaths(batchId);
@@ -576,6 +586,8 @@ const main = async () => {
   try {
     testMicrosoftExactBatchCliPause(join(taskTemp, "microsoft-exact-batch-3"), "batch-3");
     testMicrosoftExactBatchCliPause(join(taskTemp, "microsoft-exact-batch-4"), "batch-4");
+    testMicrosoftExactBatchCliPause(join(taskTemp, "microsoft-exact-batch-5"), "batch-5");
+    testMicrosoftExactBatchCliPause(join(taskTemp, "microsoft-exact-batch-6"), "batch-6");
     const atomicRoot = join(taskTemp, "atomic-boundary");
     const protectedDirectory = join(atomicRoot, "protected");
     const protectedPath = join(protectedDirectory, "evidence.json");

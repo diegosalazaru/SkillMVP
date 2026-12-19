@@ -11387,5 +11387,2815 @@
       "continuingEducationUnits": 1.1,
       "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=82823"
     }
+  },
+  {
+    "courseId": "saylor-university-cs250",
+    "sourceUrl": "https://learn.saylor.org/course/cs250",
+    "sourceType": "official_provider_page",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-06",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": false,
+      "certificate": true,
+      "duration": false,
+      "language": false,
+      "rating": false,
+      "reviewCount": false
+    },
+    "notes": "Manual, staging-only candidate. Completion certificate requires at least 70% on the final exam. No academic credit, professional certification, proctoring requirement or endorsement is established by this fixture.",
+    "ingestionCandidateId": "saylor-university-manual:CS250",
+    "pricingEvidence": [
+      {
+        "id": "saylor-university-cs250-free",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Self-paced training and non-credit course certificate path",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.saylor.org/course/cs250",
+        "evidenceUrls": [
+          "https://learn.saylor.org/mod/page/view.php?id=37867",
+          "https://learn.saylor.org/course/cs250"
+        ],
+        "observedAt": "2026-12-06",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free for full course access and the final exam for a completion certificate; an account and confirmed enrollment are required for full access."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://learn.saylor.org/course/cs250",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.saylor.org/course/cs250",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.saylor.org/course/cs250",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.saylor.org/course/cs250",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=37867",
+        "observedAt": "2026-12-06",
+        "note": "Course-specific syllabus fees and full-access terms."
+      },
+      {
+        "field": "certificate",
+        "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=37867",
+        "observedAt": "2026-12-06",
+        "note": "Non-credit course certificate after a passing final exam; not a professional certification."
+      },
+      {
+        "field": "documentedFit",
+        "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=37867",
+        "observedAt": "2026-12-06",
+        "note": "Original paraphrase of scope and starting point; evidence for review only."
+      },
+      {
+        "field": "continuingEducationUnits",
+        "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=37867",
+        "observedAt": "2026-12-06",
+        "note": "The official syllabus lists units displayed on the course completion certificate; not college credit or professional certification."
+      }
+    ],
+    "humanReview": {
+      "reviewedAt": "2026-12-06",
+      "note": "Manual release review for exactly CS250 and CS403 only. Exact official course/syllabus fetched HTTP 200 on 2026-12-06. Free full access after login/enrollment; 70% free final for completion certificate. 6.7 and 2.9 CEUs respectively, not college credit or professional certification. Scoped CC BY 3.0 authored material only, no third-party, final exam or media reused. Existing gates and records unchanged.",
+      "candidateDigest": "3643af5436417d945be4dd0c7752e41d5f7cfc4c26391b4e840c902162053fb2"
+    },
+    "ingestion": {
+      "batchId": "saylor-manual-data-topics-2026-12-06",
+      "platform": "Saylor University",
+      "provider": "Saylor University",
+      "sourceIdentity": {
+        "sourceId": "saylor-university-manual",
+        "providerCourseId": "CS250"
+      },
+      "discoveredAt": "2026-12-06",
+      "observedAt": "2026-12-06",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.saylor.org/course/cs250",
+          "https://learn.saylor.org/mod/page/view.php?id=37867"
+        ],
+        "observedAt": "2026-12-06"
+      }
+    },
+    "attribution": {
+      "creator": "Saylor University",
+      "sourceUrl": "https://learn.saylor.org/course/cs250",
+      "syllabusUrl": "https://learn.saylor.org/mod/page/view.php?id=37867",
+      "termsUrl": "https://www.saylor.org/TermsOfUse",
+      "license": "CC BY 3.0 Unported",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "changes": "Selected and normalized first-party listing facts only; no source media, third-party content, or final exams reproduced."
+    },
+    "documentedFit": {
+      "scope": "Practice applying Python to data preparation, visualization, statistics and modeling, including pandas and scikit-learn.",
+      "startingPoint": "The course reviews introductory Python and then applies programming to data science; it is not primarily a general Python course.",
+      "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=37867"
+    },
+    "listingEvidence": {
+      "observedOn": "2026-12-06",
+      "course": {
+        "url": "https://learn.saylor.org/course/cs250",
+        "httpStatus": 200,
+        "sha256": "db384a0331944b250d7f55708e1be45816ea95d16c3f94d03e7dbb8854d379a4"
+      },
+      "syllabus": {
+        "url": "https://learn.saylor.org/mod/page/view.php?id=37867",
+        "httpStatus": 200,
+        "sha256": "d9f21295ee31fc37c3e644af7ff393b0989ef3707a4bde6c53e0b122a9a53531"
+      },
+      "nonCreditCompletionReference": "https://support.saylor.org/hc/en-us/articles/23586212781844-FAQ-General"
+    },
+    "completionCertificate": {
+      "continuingEducationUnits": 6.7,
+      "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=37867"
+    }
+  },
+  {
+    "courseId": "saylor-university-cs403",
+    "sourceUrl": "https://learn.saylor.org/course/cs403",
+    "sourceType": "official_provider_page",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-06",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": false,
+      "certificate": true,
+      "duration": false,
+      "language": false,
+      "rating": false,
+      "reviewCount": false
+    },
+    "notes": "Manual, staging-only candidate. Completion certificate requires at least 70% on the final exam. No academic credit, professional certification, proctoring requirement or endorsement is established by this fixture.",
+    "ingestionCandidateId": "saylor-university-manual:CS403",
+    "pricingEvidence": [
+      {
+        "id": "saylor-university-cs403-free",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Self-paced training and non-credit course certificate path",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.saylor.org/course/cs403",
+        "evidenceUrls": [
+          "https://learn.saylor.org/mod/page/view.php?id=81486",
+          "https://learn.saylor.org/course/cs403"
+        ],
+        "observedAt": "2026-12-06",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free for full course access and the final exam for a completion certificate; an account and confirmed enrollment are required for full access."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://learn.saylor.org/course/cs403",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.saylor.org/course/cs403",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.saylor.org/course/cs403",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.saylor.org/course/cs403",
+        "observedAt": "2026-12-06"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=81486",
+        "observedAt": "2026-12-06",
+        "note": "Course-specific syllabus fees and full-access terms."
+      },
+      {
+        "field": "certificate",
+        "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=81486",
+        "observedAt": "2026-12-06",
+        "note": "Non-credit course certificate after a passing final exam; not a professional certification."
+      },
+      {
+        "field": "documentedFit",
+        "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=81486",
+        "observedAt": "2026-12-06",
+        "note": "Original paraphrase of scope and starting point; evidence for review only."
+      },
+      {
+        "field": "continuingEducationUnits",
+        "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=81486",
+        "observedAt": "2026-12-06",
+        "note": "The official syllabus lists units displayed on the course completion certificate; not college credit or professional certification."
+      }
+    ],
+    "humanReview": {
+      "reviewedAt": "2026-12-06",
+      "note": "Manual release review for exactly CS250 and CS403 only. Exact official course/syllabus fetched HTTP 200 on 2026-12-06. Free full access after login/enrollment; 70% free final for completion certificate. 6.7 and 2.9 CEUs respectively, not college credit or professional certification. Scoped CC BY 3.0 authored material only, no third-party, final exam or media reused. Existing gates and records unchanged.",
+      "candidateDigest": "20117fd8fa6385f933cdbc367d4e62edc6301d48b546dd58fe28ede0611abc67"
+    },
+    "ingestion": {
+      "batchId": "saylor-manual-data-topics-2026-12-06",
+      "platform": "Saylor University",
+      "provider": "Saylor University",
+      "sourceIdentity": {
+        "sourceId": "saylor-university-manual",
+        "providerCourseId": "CS403"
+      },
+      "discoveredAt": "2026-12-06",
+      "observedAt": "2026-12-06",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.saylor.org/course/cs403",
+          "https://learn.saylor.org/mod/page/view.php?id=81486"
+        ],
+        "observedAt": "2026-12-06"
+      }
+    },
+    "attribution": {
+      "creator": "Saylor University",
+      "sourceUrl": "https://learn.saylor.org/course/cs403",
+      "syllabusUrl": "https://learn.saylor.org/mod/page/view.php?id=81486",
+      "termsUrl": "https://www.saylor.org/TermsOfUse",
+      "license": "CC BY 3.0 Unported",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "changes": "Selected and normalized first-party listing facts only; no source media, third-party content, or final exams reproduced."
+    },
+    "documentedFit": {
+      "scope": "Learn database models and relational design alongside an introduction to SQL, rather than a Transact-SQL-specific track.",
+      "startingPoint": "Start with database concepts and relational design before the section on introductory SQL.",
+      "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=81486"
+    },
+    "listingEvidence": {
+      "observedOn": "2026-12-06",
+      "course": {
+        "url": "https://learn.saylor.org/course/cs403",
+        "httpStatus": 200,
+        "sha256": "591f675157de24a28a913870a1db12afb5fc24108f7e8401ad2cfcc41bec0ba8"
+      },
+      "syllabus": {
+        "url": "https://learn.saylor.org/mod/page/view.php?id=81486",
+        "httpStatus": 200,
+        "sha256": "1cef982be2b57f877343ce6f1fd0912f0016318eca47be067129e3e7f083d62c"
+      },
+      "nonCreditCompletionReference": "https://support.saylor.org/hc/en-us/articles/23586212781844-FAQ-General"
+    },
+    "completionCertificate": {
+      "continuingEducationUnits": 2.9,
+      "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=81486"
+    }
+  },
+  {
+    "courseId": "saylor-university-bus250",
+    "sourceUrl": "https://learn.saylor.org/course/bus250?section=0",
+    "sourceType": "official_provider_page",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-18",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": false,
+      "certificate": true,
+      "duration": true,
+      "language": false,
+      "rating": false,
+      "reviewCount": false
+    },
+    "notes": "Manual candidate. The free, non-credit completion certificate requires at least 70% on its supervised online final. The optional ACE recommended credit route requires a separate exam; the free certificate is not academic credit or professional certification.",
+    "ingestionCandidateId": "saylor-university-manual:BUS250",
+    "pricingEvidence": [
+      {
+        "id": "saylor-university-bus250-free",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Self-paced training and non-credit course certificate path",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.saylor.org/course/bus250?section=0",
+        "evidenceUrls": [
+          "https://learn.saylor.org/mod/page/view.php?id=82114",
+          "https://learn.saylor.org/course/bus250?section=0"
+        ],
+        "observedAt": "2026-12-18",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Full access requires an account and enrollment. Training and the supervised final for a non-credit completion certificate are free; the optional ACE recommended credit exam is separate."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://learn.saylor.org/course/bus250?section=0",
+        "observedAt": "2026-12-18"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.saylor.org/course/bus250?section=0",
+        "observedAt": "2026-12-18"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.saylor.org/course/bus250?section=0",
+        "observedAt": "2026-12-18"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.saylor.org/course/bus250?section=0",
+        "observedAt": "2026-12-18"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=82114",
+        "observedAt": "2026-12-18",
+        "note": "Course-specific syllabus fees and full-access terms."
+      },
+      {
+        "field": "certificate",
+        "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=82114",
+        "observedAt": "2026-12-18",
+        "note": "Non-credit course certificate after a passing final exam; not a professional certification."
+      },
+      {
+        "field": "documentedFit",
+        "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=82114",
+        "observedAt": "2026-12-18",
+        "note": "Original paraphrase of scope and starting point; evidence for review only."
+      },
+      {
+        "field": "continuingEducationUnits",
+        "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=82114",
+        "observedAt": "2026-12-18",
+        "note": "The official syllabus lists units displayed on the course completion certificate; not college credit or professional certification."
+      },
+      {
+        "field": "duration",
+        "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=82114",
+        "observedAt": "2026-12-18",
+        "note": "Provider estimate for the self-paced course."
+      }
+    ],
+    "humanReview": {
+      "reviewedAt": "2026-12-18",
+      "note": "Diego Salazar Uribe, project owner, explicitly approved this exact BUS250 manual fixture (PR #202, candidate commit 736d464fed4b3017ae285bc8658fd678e85d5b26) on 2026-12-18. Approval is limited to this one listing.",
+      "candidateDigest": "ffc0c54694bcf52c86c6ca5962266875963a40c159e3b5178eb65c94a9e03709"
+    },
+    "ingestion": {
+      "batchId": "saylor-manual-bus250-2026-12-18",
+      "platform": "Saylor University",
+      "provider": "Saylor University",
+      "sourceIdentity": {
+        "sourceId": "saylor-university-manual",
+        "providerCourseId": "BUS250"
+      },
+      "discoveredAt": "2026-12-18",
+      "observedAt": "2026-12-18",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.saylor.org/course/bus250?section=0",
+          "https://learn.saylor.org/mod/page/view.php?id=82114"
+        ],
+        "observedAt": "2026-12-18"
+      }
+    },
+    "attribution": {
+      "creator": "Saylor University",
+      "sourceUrl": "https://learn.saylor.org/course/bus250?section=0",
+      "syllabusUrl": "https://learn.saylor.org/mod/page/view.php?id=82114",
+      "termsUrl": "https://www.saylor.org/TermsOfUse",
+      "license": "CC BY 3.0 Unported",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "changes": "Selected and normalized first-party listing facts only; no source media, third-party content, or final exams reproduced."
+    },
+    "documentedFit": {
+      "scope": "An introduction to business intelligence for decision-making, including data warehousing, analytics, reporting, and governance; not a tool-specific Power BI certification track.",
+      "startingPoint": "Start with business intelligence concepts and data sources before moving into warehousing and analysis.",
+      "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=82114"
+    },
+    "listingEvidence": {
+      "observedOn": "2026-12-18",
+      "course": {
+        "url": "https://learn.saylor.org/course/bus250?section=0",
+        "httpStatus": 200,
+        "sha256": "90c183996a340ec9cd482ef6bc3097ced96639a2a1e3bd2f5813af7aabc5e818"
+      },
+      "syllabus": {
+        "url": "https://learn.saylor.org/mod/page/view.php?id=82114",
+        "httpStatus": 200,
+        "sha256": "6a50f493f8db071dbaf34361190074952b934efee7538eba944aef6e1cb418f9"
+      },
+      "nonCreditCompletionReference": "https://support.saylor.org/hc/en-us/articles/23586212781844-FAQ-General"
+    },
+    "completionCertificate": {
+      "continuingEducationUnits": 4.6,
+      "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=82114"
+    }
+  },
+  {
+    "courseId": "microsoft-learn-06bd552e33a7305bf19d93e1",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/perform-basic-identity-access-tasks/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-19",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:perform-basic-identity-access-tasks",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-06bd552e33a7305bf19d93e1-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/perform-basic-identity-access-tasks/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/perform-basic-identity-access-tasks/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/perform-basic-identity-access-tasks/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/perform-basic-identity-access-tasks/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/perform-basic-identity-access-tasks/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/perform-basic-identity-access-tasks/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/perform-basic-identity-access-tasks/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-19T12:46:07.417Z",
+      "candidateDigest": "4e6a86d9943c4bedc56bcc0cee6e866ed5a78ecb33293bd92433d98346dadb53",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-19T12-46-07-417Z-8f309c03-ad2c-4af1-929c-e899c80ffd5b",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.wwl.perform-basic-identity-access-tasks"
+      },
+      "discoveredAt": "2026-12-19",
+      "observedAt": "2026-12-19",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/perform-basic-identity-access-tasks/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/perform-basic-identity-access-tasks/index.yml"
+        ],
+        "observedAt": "2026-12-19"
+      }
+    },
+    "sourceCategory": "cybersecurity",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "43277f12631f69cfc35d9b3a5a02232ad5b49dc2ccafbd804ce067a5aeb2816e",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/perform-basic-identity-access-tasks/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-2e833d6f9ddc2f30a0e05231",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/secure-identity-access/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-19",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:secure-identity-access",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-2e833d6f9ddc2f30a0e05231-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/secure-identity-access/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/secure-identity-access/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/secure-identity-access/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/secure-identity-access/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/secure-identity-access/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/secure-identity-access/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/secure-identity-access/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-19T12:46:07.417Z",
+      "candidateDigest": "ddb46458798385faab6db1cbe4803c1dab67d4f1b6f5bc13a113d6704a963601",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-19T12-46-07-417Z-8f309c03-ad2c-4af1-929c-e899c80ffd5b",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.wwl.secure-identity-access"
+      },
+      "discoveredAt": "2026-12-19",
+      "observedAt": "2026-12-19",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/secure-identity-access/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/secure-identity-access/index.yml"
+        ],
+        "observedAt": "2026-12-19"
+      }
+    },
+    "sourceCategory": "cybersecurity",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "e5e7933ac9fff891272b4932d9356f7794217302f5d2bc5fcca44ccf3883872f",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/secure-identity-access/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-3310196a09e212d2be4621c2",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/implement-azure-storage-security/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-19",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:implement-azure-storage-security",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-3310196a09e212d2be4621c2-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/implement-azure-storage-security/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/implement-azure-storage-security/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/implement-azure-storage-security/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/implement-azure-storage-security/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/implement-azure-storage-security/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/implement-azure-storage-security/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/implement-azure-storage-security/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-19T12:46:07.417Z",
+      "candidateDigest": "192867302f668dc229215f4c41e3944a5488bf6d9a8c427600819957b7309e06",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-19T12-46-07-417Z-8f309c03-ad2c-4af1-929c-e899c80ffd5b",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.wwl.implement-azure-storage-security"
+      },
+      "discoveredAt": "2026-12-19",
+      "observedAt": "2026-12-19",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/implement-azure-storage-security/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/implement-azure-storage-security/index.yml"
+        ],
+        "observedAt": "2026-12-19"
+      }
+    },
+    "sourceCategory": "cybersecurity",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "cb720860b2a6275a3ce88f4936d3bf8a6d46c68c70f0bc3e6e2aa63400b70aae",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/implement-azure-storage-security/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-3e1981bd47315194d43aed48",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/sc-100-design-security-solutions-applications-data/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-19",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:sc-100-design-security-solutions-applications-data",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-3e1981bd47315194d43aed48-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/sc-100-design-security-solutions-applications-data/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/sc-100-design-security-solutions-applications-data/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/sc-100-design-security-solutions-applications-data/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/sc-100-design-security-solutions-applications-data/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/sc-100-design-security-solutions-applications-data/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/sc-100-design-security-solutions-applications-data/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/sc-100-design-security-solutions-applications-data/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-19T12:46:07.417Z",
+      "candidateDigest": "0cd008f3cca45083943a15f7847b055ef3525e4ecc4df8997b09a72d89cfc053",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-19T12-46-07-417Z-8f309c03-ad2c-4af1-929c-e899c80ffd5b",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.wwl.sc-100-design-security-solutions-applications-data"
+      },
+      "discoveredAt": "2026-12-19",
+      "observedAt": "2026-12-19",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/sc-100-design-security-solutions-applications-data/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/sc-100-design-security-solutions-applications-data/index.yml"
+        ],
+        "observedAt": "2026-12-19"
+      }
+    },
+    "sourceCategory": "cybersecurity",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "6c659f7e05978ace11d4a9d16b60bafcba371b16c517016d97b78fc3d40f7e1b",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/sc-100-design-security-solutions-applications-data/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-41205e377a0ddc609ab932fd",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/deploy-manage-identity-infrastructure/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-19",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:deploy-manage-identity-infrastructure",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-41205e377a0ddc609ab932fd-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/deploy-manage-identity-infrastructure/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/deploy-manage-identity-infrastructure/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/deploy-manage-identity-infrastructure/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/deploy-manage-identity-infrastructure/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/deploy-manage-identity-infrastructure/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/deploy-manage-identity-infrastructure/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/deploy-manage-identity-infrastructure/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-19T12:46:07.417Z",
+      "candidateDigest": "bb351bb4de7d4510a9a708499c604bdc794be380790b7c0efea6c59641e1f71e",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-19T12-46-07-417Z-8f309c03-ad2c-4af1-929c-e899c80ffd5b",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.wwl.deploy-manage-identity-infrastructure"
+      },
+      "discoveredAt": "2026-12-19",
+      "observedAt": "2026-12-19",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/deploy-manage-identity-infrastructure/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/deploy-manage-identity-infrastructure/index.yml"
+        ],
+        "observedAt": "2026-12-19"
+      }
+    },
+    "sourceCategory": "cybersecurity",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "6f8d05b8d4ff0f43c19092d68a3f8bb8c0e2c9a32427fe7704885b8cde4fcf92",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/deploy-manage-identity-infrastructure/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-87acff98149be81fd79d91a3",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/plan-implement-identity-governance-strategy/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-19",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:plan-implement-identity-governance-strategy",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-87acff98149be81fd79d91a3-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/plan-implement-identity-governance-strategy/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/plan-implement-identity-governance-strategy/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/plan-implement-identity-governance-strategy/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/plan-implement-identity-governance-strategy/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/plan-implement-identity-governance-strategy/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/plan-implement-identity-governance-strategy/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/plan-implement-identity-governance-strategy/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-19T12:46:07.417Z",
+      "candidateDigest": "7955e7910989cf7c1db004d5f2d4849780c9ecb55974d0103795351569783efe",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-19T12-46-07-417Z-8f309c03-ad2c-4af1-929c-e899c80ffd5b",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.wwl.plan-implement-identity-governance-strategy"
+      },
+      "discoveredAt": "2026-12-19",
+      "observedAt": "2026-12-19",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/plan-implement-identity-governance-strategy/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/plan-implement-identity-governance-strategy/index.yml"
+        ],
+        "observedAt": "2026-12-19"
+      }
+    },
+    "sourceCategory": "cybersecurity",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "e53338b1417ae63e4932e3b3f7afcf9f9e31d7962f61eb84937cf59d65b82ec3",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/plan-implement-identity-governance-strategy/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-903455ef09a4641776490c39",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/implement-ai-security/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-19",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:implement-ai-security",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-903455ef09a4641776490c39-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/implement-ai-security/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/implement-ai-security/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/implement-ai-security/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/implement-ai-security/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/implement-ai-security/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/implement-ai-security/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/implement-ai-security/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-19T12:46:07.417Z",
+      "candidateDigest": "46d5ef943361a26923006a25d51d84ab737af380a3fc4428e098ad87c59d6295",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-19T12-46-07-417Z-8f309c03-ad2c-4af1-929c-e899c80ffd5b",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.wwl.implement-ai-security"
+      },
+      "discoveredAt": "2026-12-19",
+      "observedAt": "2026-12-19",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/implement-ai-security/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/implement-ai-security/index.yml"
+        ],
+        "observedAt": "2026-12-19"
+      }
+    },
+    "sourceCategory": "cybersecurity",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "c2b1e43b09472b96682439f6365852167836b7596fa2e27210697fd1c3847743",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/implement-ai-security/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-91a1768f62519167b68d65e4",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/manage-access-security/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-19",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:manage-access-security",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-91a1768f62519167b68d65e4-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/manage-access-security/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/manage-access-security/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/manage-access-security/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/manage-access-security/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/manage-access-security/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/manage-access-security/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/manage-access-security/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-19T12:46:07.417Z",
+      "candidateDigest": "443629c3ca18883c0e6f39fbf582ae70de9813671ecfc87bdcdfcfbf3874ef38",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-19T12-46-07-417Z-8f309c03-ad2c-4af1-929c-e899c80ffd5b",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.wwl.manage-access-security"
+      },
+      "discoveredAt": "2026-12-19",
+      "observedAt": "2026-12-19",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/manage-access-security/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/manage-access-security/index.yml"
+        ],
+        "observedAt": "2026-12-19"
+      }
+    },
+    "sourceCategory": "cybersecurity",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "8a77dc242550f2965c6584a52a1fded39137124c5261817e1a59d6a24978b9e4",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/manage-access-security/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-97ea3e7181f47687098e5d76",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/secure-compute-storage-databases/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-19",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:secure-compute-storage-databases",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-97ea3e7181f47687098e5d76-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/secure-compute-storage-databases/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/secure-compute-storage-databases/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/secure-compute-storage-databases/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/secure-compute-storage-databases/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/secure-compute-storage-databases/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/secure-compute-storage-databases/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/secure-compute-storage-databases/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-19T12:46:07.417Z",
+      "candidateDigest": "232e84bc403cd42a605dc87b00b6d110ffe4d8bd07b216d796b71c86d740b629",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-19T12-46-07-417Z-8f309c03-ad2c-4af1-929c-e899c80ffd5b",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.wwl.secure-compute-storage-databases"
+      },
+      "discoveredAt": "2026-12-19",
+      "observedAt": "2026-12-19",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/secure-compute-storage-databases/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/secure-compute-storage-databases/index.yml"
+        ],
+        "observedAt": "2026-12-19"
+      }
+    },
+    "sourceCategory": "cybersecurity",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "1605548321a010e77a118cbef2bb2e334e72258588b250798859d3e3871f52c8",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/secure-compute-storage-databases/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-9f96d00f8e9bfe03f3bbde02",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/security-copilot-and-ai/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-19",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:security-copilot-and-ai",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-9f96d00f8e9bfe03f3bbde02-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/security-copilot-and-ai/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/security-copilot-and-ai/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/security-copilot-and-ai/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/security-copilot-and-ai/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/security-copilot-and-ai/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/security-copilot-and-ai/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/security-copilot-and-ai/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-19T12:46:07.417Z",
+      "candidateDigest": "6eeee8a0b90f08977d6dd7b210ef5292573af614f85c7b5559c88fe22c8b7c2a",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-19T12-46-07-417Z-8f309c03-ad2c-4af1-929c-e899c80ffd5b",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.wwl.security-copilot-and-ai"
+      },
+      "discoveredAt": "2026-12-19",
+      "observedAt": "2026-12-19",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/security-copilot-and-ai/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/security-copilot-and-ai/index.yml"
+        ],
+        "observedAt": "2026-12-19"
+      }
+    },
+    "sourceCategory": "cybersecurity",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "e5a8aa70e2847c2071446174f259aff93edb0727a300dd7c1cb8a4c85d55987c",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/security-copilot-and-ai/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-bda4699fa8c5bc85687a427e",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/implement-network-security-controls-azure/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-19",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:implement-network-security-controls-azure",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-bda4699fa8c5bc85687a427e-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/implement-network-security-controls-azure/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/implement-network-security-controls-azure/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/implement-network-security-controls-azure/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/implement-network-security-controls-azure/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/implement-network-security-controls-azure/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/implement-network-security-controls-azure/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/implement-network-security-controls-azure/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-19T12:46:07.417Z",
+      "candidateDigest": "30e660626bd7a4878a0236269b8c95785dd1eb87c02121fa3a4dda8ca953a462",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-19T12-46-07-417Z-8f309c03-ad2c-4af1-929c-e899c80ffd5b",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.wwl.implement-network-security-controls-azure"
+      },
+      "discoveredAt": "2026-12-19",
+      "observedAt": "2026-12-19",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/implement-network-security-controls-azure/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/implement-network-security-controls-azure/index.yml"
+        ],
+        "observedAt": "2026-12-19"
+      }
+    },
+    "sourceCategory": "cybersecurity",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "5c0c673f7a0ea7b6103f4dd44b1432bef9c4bb9d508f6dcb856957a022726d4e",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/implement-network-security-controls-azure/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-cc97f9f77967fa5c4165ccc3",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/implement-identity-management-solution/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-19",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:implement-identity-management-solution",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-cc97f9f77967fa5c4165ccc3-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/implement-identity-management-solution/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/implement-identity-management-solution/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/implement-identity-management-solution/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/implement-identity-management-solution/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/implement-identity-management-solution/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/implement-identity-management-solution/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/implement-identity-management-solution/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-19T12:46:07.417Z",
+      "candidateDigest": "b87f48b1c2f763f2264bd536f28ddba10fe73e549c62cb5d4ac3cccde92135c8",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-19T12-46-07-417Z-8f309c03-ad2c-4af1-929c-e899c80ffd5b",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.wwl.implement-identity-management-solution"
+      },
+      "discoveredAt": "2026-12-19",
+      "observedAt": "2026-12-19",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/implement-identity-management-solution/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/implement-identity-management-solution/index.yml"
+        ],
+        "observedAt": "2026-12-19"
+      }
+    },
+    "sourceCategory": "cybersecurity",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "ef433c3abc47cff2f14f937e546ba31cbb197d55e1b13e699ee22a8d0209f061",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/implement-identity-management-solution/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-dab37847377eae5768935561",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/configure-key-vault-security/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-19",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:configure-key-vault-security",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-dab37847377eae5768935561-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/configure-key-vault-security/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/configure-key-vault-security/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/configure-key-vault-security/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/configure-key-vault-security/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/configure-key-vault-security/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/configure-key-vault-security/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/configure-key-vault-security/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-19T12:46:07.417Z",
+      "candidateDigest": "20ea0c7ee213c49989b245d262df64fa5dd1d309362ebe380a153a5d54c9783f",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-19T12-46-07-417Z-8f309c03-ad2c-4af1-929c-e899c80ffd5b",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.wwl.configure-key-vault-security"
+      },
+      "discoveredAt": "2026-12-19",
+      "observedAt": "2026-12-19",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/configure-key-vault-security/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/configure-key-vault-security/index.yml"
+        ],
+        "observedAt": "2026-12-19"
+      }
+    },
+    "sourceCategory": "cybersecurity",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "c8ee26c83d35e663931f3c7df3dc88510ea2244d94ccfada2dcf206990c22ddc",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/configure-key-vault-security/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-dfbd703486d162cd6bb8a013",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/secure-networking/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-19",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:secure-networking",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-dfbd703486d162cd6bb8a013-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/secure-networking/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/secure-networking/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/secure-networking/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/secure-networking/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/secure-networking/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/secure-networking/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/secure-networking/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-19T12:46:07.417Z",
+      "candidateDigest": "83c2f45f2bb9cdc6d5756ca48e9ab5bff9aa524fcd4612f50f4f33744c4cf67d",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-19T12-46-07-417Z-8f309c03-ad2c-4af1-929c-e899c80ffd5b",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.wwl.secure-networking"
+      },
+      "discoveredAt": "2026-12-19",
+      "observedAt": "2026-12-19",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/secure-networking/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/secure-networking/index.yml"
+        ],
+        "observedAt": "2026-12-19"
+      }
+    },
+    "sourceCategory": "cybersecurity",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "2ed011c767cb2a7d50dd9580f358144f539087dffde0cfd70f11f48a78a2c2ca",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/secure-networking/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-ea5c1ff70c0785533a857566",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/server-vm-security/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-19",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:server-vm-security",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-ea5c1ff70c0785533a857566-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/server-vm-security/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/server-vm-security/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/server-vm-security/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/server-vm-security/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/server-vm-security/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/server-vm-security/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/server-vm-security/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-19T12:46:07.417Z",
+      "candidateDigest": "94648a89d352a7e91d8b5afbd8682a40d16b6d291a761f3f9384c0d0c8fc1633",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-19T12-46-07-417Z-8f309c03-ad2c-4af1-929c-e899c80ffd5b",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.wwl.server-vm-security"
+      },
+      "discoveredAt": "2026-12-19",
+      "observedAt": "2026-12-19",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/server-vm-security/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/server-vm-security/index.yml"
+        ],
+        "observedAt": "2026-12-19"
+      }
+    },
+    "sourceCategory": "cybersecurity",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "68423b7c7237b2dd9917fb8c3872e8f53d00ca771fac061b755461151494a3bb",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/server-vm-security/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-ec212c4e33a0c4100f1bc7ba",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/az-400-develop-security-compliance-plan/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-19",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:az-400-develop-security-compliance-plan",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-ec212c4e33a0c4100f1bc7ba-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/az-400-develop-security-compliance-plan/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/az-400-develop-security-compliance-plan/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/az-400-develop-security-compliance-plan/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/az-400-develop-security-compliance-plan/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/az-400-develop-security-compliance-plan/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/az-400-develop-security-compliance-plan/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/az-400-develop-security-compliance-plan/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-19T12:46:07.417Z",
+      "candidateDigest": "b0500db9b475216c3c0dbae2fd87314ccb07efda96e307d50d086d939293c86d",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-19T12-46-07-417Z-8f309c03-ad2c-4af1-929c-e899c80ffd5b",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.az-400-develop-security-compliance-plan"
+      },
+      "discoveredAt": "2026-12-19",
+      "observedAt": "2026-12-19",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/az-400-develop-security-compliance-plan/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/az-400-develop-security-compliance-plan/index.yml"
+        ],
+        "observedAt": "2026-12-19"
+      }
+    },
+    "sourceCategory": "cybersecurity",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "2fda77387bac23bdc4e20c03b343d136c684137646a6ba8ed738ef5ef0e23b86",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/az-400-develop-security-compliance-plan/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-edeb822436b60d9408f5c404",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/deploy-operate-security-copilot/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-19",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:deploy-operate-security-copilot",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-edeb822436b60d9408f5c404-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/deploy-operate-security-copilot/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/deploy-operate-security-copilot/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/deploy-operate-security-copilot/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/deploy-operate-security-copilot/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/deploy-operate-security-copilot/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/deploy-operate-security-copilot/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/deploy-operate-security-copilot/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-19T12:46:07.417Z",
+      "candidateDigest": "0a091ba3707d5589cd84a1d3583d3c0352f647a3393e520901642920d5200d61",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-19T12-46-07-417Z-8f309c03-ad2c-4af1-929c-e899c80ffd5b",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.wwl.deploy-operate-security-copilot"
+      },
+      "discoveredAt": "2026-12-19",
+      "observedAt": "2026-12-19",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/deploy-operate-security-copilot/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/deploy-operate-security-copilot/index.yml"
+        ],
+        "observedAt": "2026-12-19"
+      }
+    },
+    "sourceCategory": "cybersecurity",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "2204cb363854cc44a2aec5bfee6ece0c1faedf18a44574cdca470670bb74651e",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/deploy-operate-security-copilot/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-f7449765fe1063974bec9e2f",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/sc-100-design-security-solutions-infrastructure/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-19",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:sc-100-design-security-solutions-infrastructure",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-f7449765fe1063974bec9e2f-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/sc-100-design-security-solutions-infrastructure/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/sc-100-design-security-solutions-infrastructure/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/sc-100-design-security-solutions-infrastructure/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/sc-100-design-security-solutions-infrastructure/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/sc-100-design-security-solutions-infrastructure/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/sc-100-design-security-solutions-infrastructure/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/sc-100-design-security-solutions-infrastructure/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-19T12:46:07.417Z",
+      "candidateDigest": "4b09a78b666258983653f04cd9967c5a35364a3ee6825ac55c5c180213953bed",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-19T12-46-07-417Z-8f309c03-ad2c-4af1-929c-e899c80ffd5b",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.wwl.sc-100-design-security-solutions-infrastructure"
+      },
+      "discoveredAt": "2026-12-19",
+      "observedAt": "2026-12-19",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/sc-100-design-security-solutions-infrastructure/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/sc-100-design-security-solutions-infrastructure/index.yml"
+        ],
+        "observedAt": "2026-12-19"
+      }
+    },
+    "sourceCategory": "cybersecurity",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "49b558a44159e385b1537b6018090de66305235bae1b31e45f7b80171becac25",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/sc-100-design-security-solutions-infrastructure/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-fc6e76fdbb1550431dc709f0",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/implement-security-through-pipeline-using-devops/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-19",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:implement-security-through-pipeline-using-devops",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-fc6e76fdbb1550431dc709f0-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/implement-security-through-pipeline-using-devops/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/implement-security-through-pipeline-using-devops/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/implement-security-through-pipeline-using-devops/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/implement-security-through-pipeline-using-devops/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/implement-security-through-pipeline-using-devops/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/implement-security-through-pipeline-using-devops/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/implement-security-through-pipeline-using-devops/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-19T12:46:07.417Z",
+      "candidateDigest": "90e9c82edb34a9ba281499b3b45c78c36200dc9171ef4cf278d0542172fc1438",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-19T12-46-07-417Z-8f309c03-ad2c-4af1-929c-e899c80ffd5b",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.wwl.implement-security-through-pipeline-using-devops"
+      },
+      "discoveredAt": "2026-12-19",
+      "observedAt": "2026-12-19",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/implement-security-through-pipeline-using-devops/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/implement-security-through-pipeline-using-devops/index.yml"
+        ],
+        "observedAt": "2026-12-19"
+      }
+    },
+    "sourceCategory": "cybersecurity",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "05243982ca34af9dea4dc44db6979388de07c663a4e8f2dbdf33cc7fbf84c951",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/implement-security-through-pipeline-using-devops/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
+  },
+  {
+    "courseId": "microsoft-learn-ff9f5644c49e4038bd75d03f",
+    "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/secure-networking-infrastructure/",
+    "sourceType": "official_provider_repository",
+    "verificationStatus": "partially_verified",
+    "publicationStatus": "published",
+    "lastVerifiedAt": "2026-12-19",
+    "verifiedFields": {
+      "title": true,
+      "platform": true,
+      "sourceUrl": true,
+      "availability": true,
+      "price": true,
+      "pricingOptions": true,
+      "level": true,
+      "certificate": false,
+      "duration": false,
+      "language": false
+    },
+    "notes": "Microsoft Learn repository listing metadata, CC BY 4.0. Isolated pilot only. No Microsoft endorsement or asset reuse.",
+    "ingestionCandidateId": "microsoft-learn-github:secure-networking-infrastructure",
+    "pricingEvidence": [
+      {
+        "id": "microsoft-learn-ff9f5644c49e4038bd75d03f-free-training",
+        "model": "free",
+        "amount": 0,
+        "currency": "USD",
+        "normalizedUsdAmount": 0,
+        "qualifier": "exact",
+        "cadence": "other",
+        "scope": "Microsoft Learn self-paced training only",
+        "normalizationBasis": "provider_published_usd",
+        "actionUrl": "https://learn.microsoft.com/en-us/training/paths/secure-networking-infrastructure/",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/support/faq",
+          "https://learn.microsoft.com/en-us/training/paths/secure-networking-infrastructure/"
+        ],
+        "observedAt": "2026-12-03",
+        "referenceMarket": null,
+        "accessContext": "public_provider_page",
+        "conditions": "Free self-paced training. This does not include certification exams or separately billed services."
+      }
+    ],
+    "fieldEvidence": [
+      {
+        "field": "title",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/secure-networking-infrastructure/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "level",
+        "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/secure-networking-infrastructure/index.yml",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "platform",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/secure-networking-infrastructure/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "sourceUrl",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/secure-networking-infrastructure/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "availability",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/paths/secure-networking-infrastructure/",
+        "observedAt": "2026-12-19"
+      },
+      {
+        "field": "pricingOptions",
+        "sourceUrl": "https://learn.microsoft.com/en-us/training/support/faq",
+        "observedAt": "2026-12-03"
+      }
+    ],
+    "machineDecision": {
+      "actor": "skillmvp:source-ready-policy",
+      "policyId": "microsoft-learn-github-listing",
+      "policyVersion": "1.0.0",
+      "decidedAt": "2026-12-19T12:46:07.417Z",
+      "candidateDigest": "166df1024bf8c7e537e4aa0c995d56e89d183f83d55dcf98956f3b117f808911",
+      "outcome": "publish",
+      "reasons": [
+        "source_policy_identity_matches",
+        "deterministic_validation_passed",
+        "actionable_pricing_confirmed"
+      ]
+    },
+    "ingestion": {
+      "batchId": "microsoft-learn-github-2026-12-19T12-46-07-417Z-8f309c03-ad2c-4af1-929c-e899c80ffd5b",
+      "platform": "Microsoft Learn",
+      "provider": "Microsoft",
+      "sourceIdentity": {
+        "sourceId": "microsoft-learn-github",
+        "providerCourseId": "learn.secure-networking-infrastructure"
+      },
+      "discoveredAt": "2026-12-19",
+      "observedAt": "2026-12-19",
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.microsoft.com/en-us/training/paths/secure-networking-infrastructure/",
+          "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/secure-networking-infrastructure/index.yml"
+        ],
+        "observedAt": "2026-12-19"
+      }
+    },
+    "sourceCategory": "cybersecurity",
+    "sourceRevision": "78abb8f2a6376c3d3448acb24722bf3800a77420",
+    "sourceRecordDigest": "79b47bcf5a0cc23316a25b3a9f9f9a0981890560ee76d1bb7e4fc5dbcf0e394b",
+    "attribution": {
+      "creator": "Microsoft",
+      "sourceUrl": "https://github.com/MicrosoftDocs/learn/blob/78abb8f2a6376c3d3448acb24722bf3800a77420/learn-pr/paths/secure-networking-infrastructure/index.yml",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected and normalized factual learning path fields."
+    }
   }
 ]

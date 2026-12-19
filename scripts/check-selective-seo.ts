@@ -201,6 +201,13 @@ const dataAnalysisMetadata = generateSkillMetadata({params:{skillSlug:"data-anal
 const dataAnalysisPage = SkillPage({params:{skillSlug:"data-analysis"}});
 assert.equal(dataAnalysisPage.props.editorialGuide?.href, `/blog/${powerBiGuideSlug}`);
 assert.equal(dataAnalysisPage.props.editorialGuide?.prompt, "Preparing for the Power BI exam?");
+assert.equal(dataAnalysisPage.props.relatedEditorialGuide?.href, "/blog/google-vs-ibm-data-analyst-certificate");
+assert.equal(SkillPage({params:{skillSlug:"python"}}).props.relatedEditorialGuide?.href, "/blog/python-for-beginners-saylor-microsoft-google");
+assert.equal(SkillPage({params:{skillSlug:"cloud-computing"}}).props.relatedEditorialGuide, undefined);
+const pythonGuide = blogPosts.find(({ slug }) => slug === "python-for-beginners-saylor-microsoft-google");
+assert.ok(pythonGuide?.internalLinks.some(({ href }) =>
+  href === "/compare?ids=saylor-university-cs105,microsoft-learn-87c362119e3751b506a238e4"));
+assert.ok(pythonGuide?.sources?.some(({ href }) => href === "https://developers.google.com/edu/python"));
 const cloudPage = () => SkillPage({params:{skillSlug:"cloud-computing"}});
 const cloudGuide = cloudPage().props.editorialGuide;
 assert.equal(cloudGuide?.href, "/blog/az-400-vs-az-401");
@@ -352,18 +359,18 @@ const dataAnalysisCourses = getCoursesForSkill("data-analysis");
 const pythonCourses = getCoursesForSkill("python");
 const analysisFilters = getSkillFilterOptions(dataAnalysisCourses);
 const pythonFilters = getSkillFilterOptions(pythonCourses);
-const hasAdmittedSaylorSpreadsheet = dataAnalysisCourses.some(({ id, saylorListing }) =>
-  id === "saylor-university-prdv006" &&
-  saylorListing?.sourceUrl === "https://learn.saylor.org/course/prdv006"
+const hasAdmittedSaylorDataAnalysis = dataAnalysisCourses.some(({ id, saylorListing }) =>
+  (id === "saylor-university-prdv006" && saylorListing?.sourceUrl === "https://learn.saylor.org/course/prdv006") ||
+  (id === "saylor-university-cs403" && saylorListing?.sourceUrl === "https://learn.saylor.org/course/cs403")
 );
 assert.deepEqual(analysisFilters.platforms, [
   "All",
   "Coursera",
   "LinkedIn Learning",
   "Microsoft Learn",
-  ...(hasAdmittedSaylorSpreadsheet ? ["Saylor University"] : []),
+  ...(hasAdmittedSaylorDataAnalysis ? ["Saylor University"] : []),
   "data.europa academy"
-], "Only the exact admitted Saylor spreadsheet listing can expand the expected provider list.");
+], "Only the exact admitted Saylor spreadsheet or database listing can expand the expected provider list.");
 const hasAdmittedSaylorPython = pythonCourses.some(({ id, saylorListing }) =>
   id === "saylor-university-cs105" &&
   saylorListing?.sourceUrl === "https://learn.saylor.org/course/cs105"

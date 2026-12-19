@@ -272,44 +272,52 @@ assert.equal(buildBatchReport(saylorInput, { asOf: "2027-07-01" }).exceptionCoun
 console.log("[check:ingestion-foundation] Saylor manual fixture PASS — 2 review-ready, 0 promoted; absent price, stale evidence, mismatched source and duplicate identity quarantined.");
 
 // Separately reviewed expansion stays staged; the two historical fixtures above remain unchanged.
-const saylorExtension = JSON.parse(readFileSync("docs/issue-135-saylor-manual-extension.json", "utf8"));
-const saylorExtensionStaging = ingestCandidateInput(saylorExtension);
-const saylorExtensionValidated = validateCandidateBatch(saylorExtensionStaging, saylorAsOf).batch;
-const saylorExtensionReport = buildBatchReport(saylorExtensionValidated, saylorAsOf);
-assert.deepEqual(
-  [saylorExtensionReport.candidatesReceived, saylorExtensionReport.reviewReady, saylorExtensionReport.quarantined, saylorExtensionReport.promoted],
-  [2, 2, 0, 0],
-  "Both exact new Saylor observations must reach review only."
-);
-assert.deepEqual(validateCandidateBatch(saylorExtensionValidated, saylorAsOf).batch, saylorExtensionValidated);
-const expectedSaylorExtension = [
-  ["CS205", "https://learn.saylor.org/course/cs205", "70297", "ai", 4.8],
-  ["PRDV006", "https://learn.saylor.org/course/prdv006", "82823", "data-analysis", 1.1]
+const saylorExpansionFixtures = [
+  ["docs/issue-135-saylor-manual-extension.json", [
+    ["CS205", "https://learn.saylor.org/course/cs205", "70297", "ai", 4.8],
+    ["PRDV006", "https://learn.saylor.org/course/prdv006", "82823", "data-analysis", 1.1]
+  ]],
+  ["docs/issue-135-saylor-manual-data-topics.json", [
+    ["CS250", "https://learn.saylor.org/course/cs250", "37867", "data-science", 6.7],
+    ["CS403", "https://learn.saylor.org/course/cs403", "81486", "data-analysis", 2.9]
+  ]]
 ] as const;
-for (const [i, [code, url, syllabusId, skill, units]] of expectedSaylorExtension.entries()) {
-  const candidate = saylorExtensionValidated.candidates[i];
-  const course = CourseSchema.parse(candidate.course);
-  const syllabus = "https://learn.saylor.org/mod/page/view.php?id=" + syllabusId;
-  assert.equal(candidate.proposedCourseId, "saylor-university-" + code.toLowerCase());
-  assert.deepEqual(candidate.sourceIdentity, {
-    sourceId: "saylor-university-manual", providerCourseId: code
-  });
-  assert.equal(candidate.canonicalSourceUrl, url);
-  assert.equal(course.skillSlug, skill);
-  assert.equal(course.level, "unknown");
-  assert.equal(course.durationHours, null);
-  assert.equal(course.language, "unknown");
-  assert.deepEqual(course.prerequisitesBullets, [], "Review provenance is not decision-grade data.");
-  assert.equal(candidate.sourceMetadata.verifiedFields.level, false);
-  assert.equal(candidate.sourceMetadata.verifiedFields.language, false);
-  assert.equal(candidate.sourceMetadata.verifiedFields.duration, false);
-  assert.ok(candidate.fieldEvidence.some(({ field, sourceUrl }) => field === "documentedFit" && sourceUrl === syllabus));
-  assert.deepEqual(candidate.sourceMetadata.completionCertificate, {continuingEducationUnits: units, sourceUrl: syllabus});
-  assert.ok(candidate.fieldEvidence.some(({field, sourceUrl}) => field === "continuingEducationUnits" && sourceUrl === syllabus));
-  assert.equal(candidate.humanReview, null);
-  assert.equal(candidate.machineDecision, null);
+for (const [fixturePath, expectedSaylorExtension] of saylorExpansionFixtures) {
+  const saylorExtension = JSON.parse(readFileSync(fixturePath, "utf8"));
+  const saylorExtensionStaging = ingestCandidateInput(saylorExtension);
+  const saylorExtensionValidated = validateCandidateBatch(saylorExtensionStaging, saylorAsOf).batch;
+  const saylorExtensionReport = buildBatchReport(saylorExtensionValidated, saylorAsOf);
+  assert.deepEqual(
+    [saylorExtensionReport.candidatesReceived, saylorExtensionReport.reviewReady, saylorExtensionReport.quarantined, saylorExtensionReport.promoted],
+    [2, 2, 0, 0],
+    "Both exact new Saylor observations must reach review only."
+  );
+  assert.deepEqual(validateCandidateBatch(saylorExtensionValidated, saylorAsOf).batch, saylorExtensionValidated);
+  for (const [i, [code, url, syllabusId, skill, units]] of expectedSaylorExtension.entries()) {
+    const candidate = saylorExtensionValidated.candidates[i];
+    const course = CourseSchema.parse(candidate.course);
+    const syllabus = "https://learn.saylor.org/mod/page/view.php?id=" + syllabusId;
+    assert.equal(candidate.proposedCourseId, "saylor-university-" + code.toLowerCase());
+    assert.deepEqual(candidate.sourceIdentity, {
+      sourceId: "saylor-university-manual", providerCourseId: code
+    });
+    assert.equal(candidate.canonicalSourceUrl, url);
+    assert.equal(course.skillSlug, skill);
+    assert.equal(course.level, "unknown");
+    assert.equal(course.durationHours, null);
+    assert.equal(course.language, "unknown");
+    assert.deepEqual(course.prerequisitesBullets, [], "Review provenance is not decision-grade data.");
+    assert.equal(candidate.sourceMetadata.verifiedFields.level, false);
+    assert.equal(candidate.sourceMetadata.verifiedFields.language, false);
+    assert.equal(candidate.sourceMetadata.verifiedFields.duration, false);
+    assert.ok(candidate.fieldEvidence.some(({ field, sourceUrl }) => field === "documentedFit" && sourceUrl === syllabus));
+    assert.deepEqual(candidate.sourceMetadata.completionCertificate, {continuingEducationUnits: units, sourceUrl: syllabus});
+    assert.ok(candidate.fieldEvidence.some(({field, sourceUrl}) => field === "continuingEducationUnits" && sourceUrl === syllabus));
+    assert.equal(candidate.humanReview, null);
+    assert.equal(candidate.machineDecision, null);
+  }
+  console.log("[check:ingestion-foundation] Saylor expansion fixture PASS — 2 review-ready, 0 promoted.");
 }
-console.log("[check:ingestion-foundation] Saylor expansion fixture PASS — 2 review-ready, 0 promoted.");
 
 const taskTemp = mkdtempSync(join(tmpdir(), "skillmvp-ingestion-"));
 const stagingPath = join(taskTemp, "staging.json");

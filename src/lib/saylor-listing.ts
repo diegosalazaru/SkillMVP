@@ -17,6 +17,15 @@ const completionWithContinuingEducation = (units: number) =>
   `${completionAccess} The certificate lists ${units} continuing education units (CEUs); these do not establish college credit or professional certification.`;
 
 const scopes = {
+  "saylor-university-bus250": {
+    nativeId: "BUS250", title: "Introduction to Business Intelligence and Analytics", skill: "data-analysis", level: "unknown",
+    courseUrl: "https://learn.saylor.org/course/bus250?section=0",
+    durationHours: 46,
+    syllabus: "https://learn.saylor.org/mod/page/view.php?id=82114",
+    priceCondition: "Full access requires an account and enrollment. Training and the supervised final for a non-credit completion certificate are free; the optional ACE recommended credit exam is separate.",
+    continuingEducationUnits: 4.6,
+    access: "Create an account and enroll for full access. Earn the free non-credit course certificate by scoring at least 70% on the online-proctored final exam. It lists 4.6 continuing education units (CEUs); these do not establish college credit or professional certification. The optional college-credit pathway is separate."
+  },
   "saylor-university-bus402": {
     nativeId: "BUS402", title: "Project Management", skill: "project-management", level: "unknown",
     syllabus: "https://learn.saylor.org/mod/page/view.php?id=84751",
@@ -35,6 +44,20 @@ const scopes = {
     priceCondition: completionPriceCondition,
     continuingEducationUnits: 4.8,
     access: completionWithContinuingEducation(4.8)
+  },
+  "saylor-university-cs250": {
+    nativeId: "CS250", title: "Python for Data Science", skill: "data-science", level: "unknown",
+    syllabus: "https://learn.saylor.org/mod/page/view.php?id=37867",
+    priceCondition: completionPriceCondition,
+    continuingEducationUnits: 6.7,
+    access: completionWithContinuingEducation(6.7)
+  },
+  "saylor-university-cs403": {
+    nativeId: "CS403", title: "Introduction to Modern Database Systems", skill: "data-analysis", level: "unknown",
+    syllabus: "https://learn.saylor.org/mod/page/view.php?id=81486",
+    priceCondition: completionPriceCondition,
+    continuingEducationUnits: 2.9,
+    access: completionWithContinuingEducation(2.9)
   },
   "saylor-university-prdv006": {
     nativeId: "PRDV006", title: "Spreadsheets II: Formatting and Functions", skill: "data-analysis", level: "unknown",
@@ -117,7 +140,10 @@ export const resolveSaylorListing = (
   if (!Object.hasOwn(scopes, course.id) || matchById.length !== 1) return false;
 
   const scope = scopes[course.id as keyof typeof scopes];
-  const canonical = `https://${courseHost}/course/${scope.nativeId.toLowerCase()}`;
+  const canonical = "courseUrl" in scope
+    ? scope.courseUrl
+    : `https://${courseHost}/course/${scope.nativeId.toLowerCase()}`;
+  const expectedDuration = "durationHours" in scope ? scope.durationHours : null;
   if (
     catalog.filter((record) => record.id === course.id || matchesCourseUrl(record.url, canonical)).length !== 1 ||
     metadata.filter((record) =>
@@ -140,7 +166,7 @@ export const resolveSaylorListing = (
     course.skillSlug !== scope.skill || course.level !== scope.level || course.source !== "manual" ||
     course.priceModel !== "free" || course.priceAmount !== 0 || course.currency !== "USD" ||
     course.priceInterval !== null || course.certificate !== true || course.language !== "unknown" ||
-    course.durationHours !== null || course.rating !== null || course.reviewCount !== null ||
+    course.durationHours !== expectedDuration || course.rating !== null || course.reviewCount !== null ||
     course.pricingOptions.length !== 0 || course.offeringType !== null || course.workload !== null ||
     course.credential !== null || course.costModel !== null || course.lastUpdatedAt !== null ||
     course.shortDescription !== null || course.syllabusBullets.length !== 0 ||
@@ -151,7 +177,8 @@ export const resolveSaylorListing = (
     !["title", "platform", "sourceUrl", "availability", "price", "pricingOptions", "certificate"].every(
       (field) => data.verifiedFields[field] === true) ||
     data.verifiedFields.level !== (scope.level !== "unknown") ||
-    !["duration", "language", "rating", "reviewCount"].every((field) => data.verifiedFields[field] === false) ||
+    data.verifiedFields.duration !== (expectedDuration !== null) ||
+    !["language", "rating", "reviewCount"].every((field) => data.verifiedFields[field] === false) ||
     data.ingestionCandidateId !== sourceId + ":" + scope.nativeId ||
     !data.humanReview || data.machineDecision || !lastVerifiedAt || data.humanReview.reviewedAt < lastVerifiedAt ||
     ingestion?.platform !== platform || ingestion.provider !== platform || ingestion.observedAt !== lastVerifiedAt ||
@@ -169,6 +196,10 @@ export const resolveSaylorListing = (
     price.accessContext !== "public_provider_page" || price.referenceMarket !== null ||
     price.conditions !== scope.priceCondition || ![scope.syllabus, canonical].every((url) => price.evidenceUrls.includes(url))
   ) return false;
+
+  if (expectedDuration !== null && !data.fieldEvidence?.some((fact) =>
+    fact.field === "duration" && fact.sourceUrl === scope.syllabus &&
+    fact.observedAt === lastVerifiedAt)) return false;
 
   if ("continuingEducationUnits" in scope) {
     const completion = z.object({
