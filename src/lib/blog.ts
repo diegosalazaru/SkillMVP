@@ -17,7 +17,64 @@ export type BlogPost = {
 
 export const powerBiGuideSlug = "pl-300-microsoft-learn-vs-datacamp";
 
+export const beginnerPythonGuideSlug = "python-for-beginners-saylor-microsoft-google";
+
 export const blogPosts: BlogPost[] = [
+  {
+    slug: beginnerPythonGuideSlug,
+    title: "Where to Start With Python: Saylor, Microsoft Learn, or Google?",
+    description: "Compare Saylor CS105 and Microsoft Learn for your first Python course, or use Google's Python Class if you already know basic programming.",
+    intro: "New to coding? Saylor CS105 offers a full introductory syllabus. Microsoft Learn offers a four-module first step if you want to set up VS Code and start writing code. If you already understand variables and if statements in another language, Google's exercises give you a way to practice Python syntax without repeating a full introductory course.",
+    sections: [
+      {
+        heading: "Saylor CS105: start from zero and follow a full syllabus",
+        points: [
+          "Saylor estimates 41 hours. You start with basic programming and continue into functions, files, exceptions, and classes. Pick it if you want a fuller sequence you can work through at your own pace.",
+          "Saylor lists free access and a free completion certificate. Its syllabus requires at least 70% on the final exam. This is a course completion certificate, not a professional certification."
+        ]
+      },
+      {
+        heading: "Microsoft Learn: write your first programs and set up VS Code",
+        points: [
+          "Part 1 is a beginner learning path with four modules. It covers basic input and output, working with data, setting up VS Code, and writing decisions in code. The setup module also introduces GitHub Copilot.",
+          "Compare this path for its training and tooling. Do not treat it as a professional certification or assume that separate tools have the same access terms as the training."
+        ]
+      },
+      {
+        heading: "Already know how to code? Try Google's Python Class",
+        points: [
+          "Google provides free written materials, videos, and exercises for learners who already understand basic programming. Start with strings and lists, then progress to programs that work with files.",
+          "This is a linked practice resource, not a third catalog listing or a credential in this comparison."
+        ]
+      },
+      {
+        heading: "A small exercise to make the decision",
+        points: [
+          "Write a script that asks for an item and its price, then prints whether the price is within a budget. Try it with two different prices and explain why the output changes.",
+          "If the condition itself is new, work through a beginner path. If your main friction is editor setup, try the Microsoft Learn setup module. If the logic is already clear and you only need Python syntax practice, try a Google exercise next."
+        ]
+      }
+    ],
+    commonMistakes: [
+      "Picking by certificate alone rather than by what you need to practice.",
+      "Treating a resource for people with coding experience as a first lesson for someone who has never programmed."
+    ],
+    internalLinks: [
+      { href: "/compare?ids=saylor-university-cs105,microsoft-learn-87c362119e3751b506a238e4", label: "Compare Saylor and Microsoft Learn side by side" },
+      { href: "/skills/python", label: "Browse Python courses" }
+    ],
+    checklist: [
+      "Decide whether you need programming fundamentals or just Python syntax practice.",
+      "Try a short exercise before committing to a full syllabus.",
+      "Check the provider's enrollment and certificate conditions if those matter to you."
+    ],
+    sources: [
+      { href: "https://learn.saylor.org/course/cs105", label: "Saylor CS105 course page" },
+      { href: "https://learn.saylor.org/mod/page/view.php?id=94217", label: "Saylor CS105 syllabus" },
+      { href: "https://learn.microsoft.com/en-us/training/paths/get-started-with-python-fundamentals/", label: "Microsoft Learn Python Fundamentals" },
+      { href: "https://developers.google.com/edu/python", label: "Google's Python Class and exercises" }
+    ]
+  },
   {
     "slug": "dp-600-vs-dp-700",
     "title": "DP-600 vs. DP-700: Which Microsoft Fabric exam should you study for?",

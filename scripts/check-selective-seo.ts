@@ -202,7 +202,12 @@ const dataAnalysisPage = SkillPage({params:{skillSlug:"data-analysis"}});
 assert.equal(dataAnalysisPage.props.editorialGuide?.href, `/blog/${powerBiGuideSlug}`);
 assert.equal(dataAnalysisPage.props.editorialGuide?.prompt, "Preparing for the Power BI exam?");
 assert.equal(dataAnalysisPage.props.relatedEditorialGuide?.href, "/blog/google-vs-ibm-data-analyst-certificate");
-assert.equal(SkillPage({params:{skillSlug:"python"}}).props.relatedEditorialGuide, undefined);
+assert.equal(SkillPage({params:{skillSlug:"python"}}).props.relatedEditorialGuide?.href, "/blog/python-for-beginners-saylor-microsoft-google");
+assert.equal(SkillPage({params:{skillSlug:"cloud-computing"}}).props.relatedEditorialGuide, undefined);
+const pythonGuide = blogPosts.find(({ slug }) => slug === "python-for-beginners-saylor-microsoft-google");
+assert.ok(pythonGuide?.internalLinks.some(({ href }) =>
+  href === "/compare?ids=saylor-university-cs105,microsoft-learn-87c362119e3751b506a238e4"));
+assert.ok(pythonGuide?.sources?.some(({ href }) => href === "https://developers.google.com/edu/python"));
 const cloudPage = () => SkillPage({params:{skillSlug:"cloud-computing"}});
 const cloudGuide = cloudPage().props.editorialGuide;
 assert.equal(cloudGuide?.href, "/blog/az-400-vs-az-401");
