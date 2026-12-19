@@ -69,7 +69,9 @@ export default function CourseDetailClient({ courseId }: CourseDetailClientProps
     course.rating == null
       ? "Rating and review count are unavailable, so Skills Compare cannot use social proof as a decision signal."
       : "Rating is available, but review totals can change.",
-    primaryPricingOption == null
+    course.saylorListing
+      ? "The course and non-credit certificate are free; enrollment and exam requirements apply."
+      : primaryPricingOption == null
       ? "Exact price is pending, so total cost must be confirmed on the provider page."
       : hasStartingAtPricing(course)
         ? "A provider-published starting price is available, but the final market and checkout amount must still be confirmed."

@@ -3,10 +3,17 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { blogPosts, getBlogPost } from "@/lib/blog";
 import { AdPlaceholder } from "@/components/AdPlaceholder";
-import { buildPageMetadata } from "@/lib/metadata";
+import { buildPageMetadata, getCanonicalUrl } from "@/lib/metadata";
 
 type BlogPostPageProps = {
   params: { slug: string };
+};
+
+const guideShareImage = {
+  url: getCanonicalUrl("/guide-share-card.jpg"),
+  width: 1200,
+  height: 630,
+  alt: "Skills Compare practical guides: compare online courses by skills, costs, and credentials."
 };
 
 export const generateStaticParams = () => blogPosts.map((post) => ({ slug: post.slug }));
@@ -16,12 +23,24 @@ export const generateMetadata = ({ params }: BlogPostPageProps): Metadata => {
   if (!post) {
     notFound();
   }
-  return buildPageMetadata({
-    title: `${post.title} | Compare courses`,
-    description: post.description,
+  const title = `${post.title} | Compare courses`;
+  const description = post.description;
+  const metadata = buildPageMetadata({
+    title,
+    description,
     path: `/blog/${post.slug}`,
     type: "article"
   });
+  return {
+    ...metadata,
+    openGraph: { ...metadata.openGraph, images: [guideShareImage] },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [{ url: guideShareImage.url, alt: guideShareImage.alt }]
+    }
+  };
 };
 
 export default function BlogPostPage({ params }: BlogPostPageProps) {

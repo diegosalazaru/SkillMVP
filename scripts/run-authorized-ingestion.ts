@@ -270,12 +270,12 @@ const run = async () => {
   if (!microsoft && batchArgument !== undefined) throw new Error("--microsoft-batch applies only to Microsoft Learn.");
   const microsoftBatch = readMicrosoftBatch(batchArgument);
   const microsoftExactCount = microsoftBatchPaths(microsoftBatch).length;
-  const microsoftMinimum = microsoftBatch === "batch-2" ? microsoftExactCount : 20;
+  const microsoftMinimum = microsoftBatch === "canary" ? 20 : Math.max(20, microsoftExactCount);
   const policy = microsoft ? MICROSOFT_POLICY : academy ? ACADEMY_POLICY : MIT_OCW_POLICY;
   const permissionStatus = microsoft ? "cc_by_4_repository_metadata_only" : academy ? "cc_by_4_first_party_export_facts_only" : "pending_external_confirmation";
   const workspace = resolve(
     getArgument("--workspace", {
-      fallback: microsoft ? "data/staging/issue-135-microsoft-learn" + (microsoftBatch === "batch-2" ? "-batch-2" : "") : academy ? "data/staging/issue-135-data-europa-academy" : "data/staging/issue-135-mit-ocw"
+      fallback: microsoft ? "data/staging/issue-135-microsoft-learn" + (microsoftBatch === "canary" ? "" : "-" + microsoftBatch) : academy ? "data/staging/issue-135-data-europa-academy" : "data/staging/issue-135-mit-ocw"
     })!
   );
   const snapshotArgument = getArgument("--input-snapshot");

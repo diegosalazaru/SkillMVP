@@ -1,9 +1,10 @@
 import normalizedCatalog from "../../data/normalized/courses.json";
 import sourceMetadata from "../../data/normalized/course-source-metadata.json";
 
+import { hasSaylorId, hasSaylorMetadata, isSaylorCourseOrigin } from "./saylor-listing";
 import { ACADEMY_ID_PREFIX, hasAcademyOriginMetadata, isAcademyCourseOrigin } from "./data-europa-academy-source";
 
-type CourseSeoSource = {
+type CourseSeoSource = Parameters<typeof hasSaylorMetadata>[0] & {
   courseId: string;
   sourceUrl?: string;
   ingestion?: { sourceIdentity?: { sourceId: string } };
@@ -22,18 +23,19 @@ export const buildCourseDetailIndexability = (
         (record) =>
           record.ingestion?.sourceIdentity?.sourceId === "microsoft-learn-github" ||
           record.machineDecision?.policyId === "microsoft-learn-github-listing" ||
-          hasAcademyOriginMetadata(record)
+          hasAcademyOriginMetadata(record) || hasSaylorMetadata(record)
       )
       .map((record) => record.courseId)
   );
 
   for (const course of catalog) {
-    if (isAcademyCourseOrigin({id: course.id, platform: course.platform, externalUrl: course.url})) {
+    if (isAcademyCourseOrigin({id: course.id, platform: course.platform, externalUrl: course.url}) ||
+        isSaylorCourseOrigin(course)) {
       excludedIds.add(course.id);
     }
   }
 
-  return (courseId: string) => !courseId.startsWith(ACADEMY_ID_PREFIX) && !excludedIds.has(courseId);
+  return (courseId: string) => !courseId.startsWith(ACADEMY_ID_PREFIX) && !hasSaylorId(courseId) && !excludedIds.has(courseId);
 };
 
 export const isCourseDetailIndexable = buildCourseDetailIndexability(sourceMetadata, normalizedCatalog);

@@ -66,23 +66,131 @@ const BATCH_2_PATHS = {
   "work-with-data-warehouses-using-microsoft-fabric": { skill: "data-analysis", uid: "learn-wwl.work-with-data-warehouses-using-microsoft-fabric" },
   "build-web-pages-html-css-for-beginners": { skill: "frontend", uid: "learn.wwl.build-web-pages-html-css-for-beginners" }
 } as const;
-export type MicrosoftPathSlug = keyof typeof CANARY_PATHS | keyof typeof BATCH_2_PATHS;
+const BATCH_3_PATHS = {
+  "az-104-administrator-prerequisites": { skill: "cloud-computing", uid: "learn.az104-admin-prerequisites" },
+  "az-104-manage-compute-resources": { skill: "cloud-computing", uid: "learn.az-104-manage-compute-resources" },
+  "az-104-manage-identities-governance": { skill: "cloud-computing", uid: "learn.az-104-manage-identities-governance" },
+  "az-104-manage-storage": { skill: "cloud-computing", uid: "learn.az-104-manage-storage" },
+  "az-104-manage-virtual-networks": { skill: "cloud-computing", uid: "learn.az-104-manage-virtual-networks" },
+  "az-104-monitor-backup-resources": { skill: "cloud-computing", uid: "learn.az-104-monitor-backup-resources" },
+  "deploy-manage-containers-azure-kubernetes-service": { skill: "cloud-computing", uid: "learn.wwl.deploy-manage-containers-azure-kubernetes-service" },
+  "design-business-continuity-solutions": { skill: "cloud-computing", uid: "learn.wwl.design-business-continuity-solutions" },
+  "design-data-storage-solutions": { skill: "cloud-computing", uid: "learn.wwl.design-data-storage-solutions" },
+  "design-identity-governance-monitor-solutions": { skill: "cloud-computing", uid: "learn.wwl.design-identity-governance-monitor-solutions" },
+  "design-infranstructure-solutions": { skill: "cloud-computing", uid: "learn.wwl.design-infranstructure-solutions" },
+  "sc-200-configure-azure-sentinel-environment": { skill: "cybersecurity", uid: "learn.wwl.sc-200-configure-your-azure-sentinel-environment" },
+  "sc-200-connect-logs-to-azure-sentinel": { skill: "cybersecurity", uid: "learn.wwl.sc-200-connect-logs-to-azure-sentinel" },
+  "sc-200-create-detections-perform-investigations-azure-sentinel": { skill: "cybersecurity", uid: "learn.wwl.sc-200-create-detections-perform-investigations-azure-sentinel" },
+  "sc-200-mitigate-threats-using-microsoft-365-defender": { skill: "cybersecurity", uid: "learn.wwl.sc-200-mitigate-threats-using-microsoft-365-defender" },
+  "sc-200-mitigate-threats-using-microsoft-purview": { skill: "cybersecurity", uid: "learn.wwl.sc-200-mitigate-threats-using-microsoft-purview" },
+  "sc-200-perform-threat-hunting-azure-sentinel": { skill: "cybersecurity", uid: "learn.wwl.sc-200-perform-threat-hunting-azure-sentinel" },
+  "sc-200-utilize-kql-for-azure-sentinel": { skill: "cybersecurity", uid: "learn.wwl.sc-200-utilize-kql-for-azure-sentinel" },
+  "get-started-querying-with-transact-sql": { skill: "data-analysis", uid: "learn.wwl.get-started-querying-with-transact-sql" },
+  "create-machine-learn-models": { skill: "machine-learning", uid: "learn.wwl.create-machine-learn-models" }
+} as const;
+const BATCH_4_PATHS = {
+  "azure-data-fundamentals-explore-core-data-concepts": { skill: "data-analysis", uid: "learn.wwl.azure-data-fundamentals-explore-core-data-concepts" },
+  "azure-data-fundamentals-explore-relational-data": { skill: "data-analysis", uid: "learn.wwl.azure-data-fundamentals-explore-relational-data" },
+  "azure-data-fundamentals-explore-non-relational-data": { skill: "data-analysis", uid: "learn.wwl.azure-data-fundamentals-explore-non-relational-data" },
+  "azure-data-fundamentals-explore-data-warehouse-analytics": { skill: "data-analysis", uid: "learn.wwl.azure-data-fundamentals-explore-data-warehouse-analytics" },
+  "prepare-ai-ready-analytics-data": { skill: "data-analysis", uid: "learn.wwl.prepare-ai-ready-analytics-data" },
+  "write-advanced-transact-sql-queries": { skill: "data-analysis", uid: "learn.wwl.write-advanced-transact-sql-queries" },
+  "ai-concepts": { skill: "ai", uid: "learn.ai-technical-concepts" },
+  "get-started-ai-apps-agents": { skill: "ai", uid: "learn.wwl.get-started-ai-apps-agents" },
+  "operationalize-ai-responsibly": { skill: "ai", uid: "learn.azure.operationalize-ai-responsibly" },
+  "responsible-use-of-artificial-intelligence-in-education": { skill: "ai", uid: "learn.philanthropies.responsible-use-of-artificial-intelligence-in-education" },
+  "evaluate-generative-ai-apps": { skill: "ai", uid: "learn.azure-evaluate-generative-ai-apps" },
+  "build-operate-machine-learning-solutions-azure-databricks": { skill: "machine-learning", uid: "learn.wwl.build-operate-machine-learning-solutions-azure-databricks" },
+  "fundamentals-bicep": { skill: "cloud-computing", uid: "learn.bicep-deploy-manage" },
+  "deploy-cloud-native-applications-to-azure-container-apps": { skill: "cloud-computing", uid: "learn.wwl.deploy-cloud-native-applications-to-azure-container-apps" },
+  "deploy-configure-azure-monitor": { skill: "cloud-computing", uid: "learn.wwl.deploy-configure-azure-monitor" },
+  "design-implement-microsoft-azure-networking-solutions-az-700": { skill: "cloud-computing", uid: "learn.wwl.designing-implementing-microsoft-azure-networking-solutions-az-700" },
+  "microsoft-learn-azure-database-for-postgresql": { skill: "cloud-computing", uid: "learn.wwl.microsoft-learn-azure-database-for-postgresql" },
+  "govern-ai-ready-infrastructure": { skill: "cloud-computing", uid: "learn.wwl.govern-ai-ready-infrastructure" },
+  "manage-virtualization-containers-hybrid-environment": { skill: "cloud-computing", uid: "learn.wwl.manage-virtualization-containers-hybrid-environment" },
+  "monitor-maintain-azure-virtual-desktop-infrastructure": { skill: "cloud-computing", uid: "learn.wwl.monitor-maintain-azure-virtual-desktop-infrastructure" }
+} as const;
+const BATCH_5_PATHS = {
+  "secure-networking": { skill: "cybersecurity", uid: "learn.wwl.secure-networking" },
+  "manage-access-security": { skill: "cybersecurity", uid: "learn.wwl.manage-access-security" },
+  "secure-identity-access": { skill: "cybersecurity", uid: "learn.wwl.secure-identity-access" },
+  "secure-compute-storage-databases": { skill: "cybersecurity", uid: "learn.wwl.secure-compute-storage-databases" },
+  "secure-networking-infrastructure": { skill: "cybersecurity", uid: "learn.secure-networking-infrastructure" },
+  "configure-key-vault-security": { skill: "cybersecurity", uid: "learn.wwl.configure-key-vault-security" },
+  "server-vm-security": { skill: "cybersecurity", uid: "learn.wwl.server-vm-security" },
+  "implement-ai-security": { skill: "cybersecurity", uid: "learn.wwl.implement-ai-security" },
+  "implement-azure-storage-security": { skill: "cybersecurity", uid: "learn.wwl.implement-azure-storage-security" },
+  "security-copilot-and-ai": { skill: "cybersecurity", uid: "learn.wwl.security-copilot-and-ai" },
+  "perform-basic-identity-access-tasks": { skill: "cybersecurity", uid: "learn.wwl.perform-basic-identity-access-tasks" },
+  "implement-identity-management-solution": { skill: "cybersecurity", uid: "learn.wwl.implement-identity-management-solution" },
+  "deploy-operate-security-copilot": { skill: "cybersecurity", uid: "learn.wwl.deploy-operate-security-copilot" },
+  "az-400-develop-security-compliance-plan": { skill: "cybersecurity", uid: "learn.az-400-develop-security-compliance-plan" },
+  "plan-implement-identity-governance-strategy": { skill: "cybersecurity", uid: "learn.wwl.plan-implement-identity-governance-strategy" },
+  "sc-100-design-security-solutions-infrastructure": { skill: "cybersecurity", uid: "learn.wwl.sc-100-design-security-solutions-infrastructure" },
+  "implement-security-through-pipeline-using-devops": { skill: "cybersecurity", uid: "learn.wwl.implement-security-through-pipeline-using-devops" },
+  "implement-network-security-controls-azure": { skill: "cybersecurity", uid: "learn.wwl.implement-network-security-controls-azure" },
+  "sc-100-design-security-solutions-applications-data": { skill: "cybersecurity", uid: "learn.wwl.sc-100-design-security-solutions-applications-data" },
+  "deploy-manage-identity-infrastructure": { skill: "cybersecurity", uid: "learn.wwl.deploy-manage-identity-infrastructure" }
+} as const;
+const BATCH_6_PATHS = {
+  "architect-data-platform": { skill: "cloud-computing", uid: "learn.architect-data-platform" },
+  "azure-databricks-data-engineer-deploy-maintain-data-pipelines-workloads": { skill: "cloud-computing", uid: "learn.wwl.azure-databricks-data-engineer-deploy-maintain-data-pipelines-workloads" },
+  "azure-databricks-data-engineer-prepare-process-data": { skill: "cloud-computing", uid: "learn.wwl.azure-databricks-data-engineer-prepare-process-data" },
+  "azure-databricks-data-engineer-set-up-configure-environment": { skill: "cloud-computing", uid: "learn.wwl.azure-databricks-data-engineer-setup-configure-environment" },
+  "build-ship-data-driven-apps-fabric-apps": { skill: "cloud-computing", uid: "learn.wwl.build-ship-data-driven-apps-fabric-apps" },
+  "data-integration-scale-azure-data-factory": { skill: "cloud-computing", uid: "learn.wwl.data-integration-scale-azure-data-factory" },
+  "data-processing-with-azure-adls": { skill: "cloud-computing", uid: "learn.data-ai.data-processing-with-azure-adls" },
+  "develop-data-driven-app-sql-db": { skill: "cloud-computing", uid: "learn-wwl.develop-data-driven-app-sql-db" },
+  "explore-analytics-data-stores": { skill: "data-analysis", uid: "learn.wwl.explore-analytics-data-stores" },
+  "get-started-fabric-iq": { skill: "data-analysis", uid: "learn.wwl.get-started-fabric-iq" },
+  "get-started-fabric": { skill: "data-analysis", uid: "learn.wwl.get-started-fabric" },
+  "implement-data-streaming-with-asa": { skill: "cloud-computing", uid: "learn.data-ai.implement-data-streaming-with-asa" },
+  "implement-lakehouse-microsoft-fabric": { skill: "data-analysis", uid: "learn.wwl.implement-lakehouse-microsoft-fabric" },
+  "implement-operational-databases-in-microsoft-fabric": { skill: "cloud-computing", uid: "learn-wwl.implement-operational-databases-in-microsoft-fabric" },
+  "insight-visual-data": { skill: "data-analysis", uid: "learn.extract-insights-visual-data-azure" },
+  "manage-microsoft-fabric-environment": { skill: "cloud-computing", uid: "learn.wwl.manage-microsoft-fabric-environment" },
+  "optimize-query-performance-sql-server": { skill: "data-analysis", uid: "learn.wwl.optimize-query-performance-sql-server" },
+  "plan-implement-data-platform-resources": { skill: "cloud-computing", uid: "learn.wwl.plan-implement-data-platform-resources" },
+  "program-transact-sql": { skill: "data-analysis", uid: "learn.wwl.program-transact-sql" },
+  "work-smarter-with-copilot-in-microsoft-fabric": { skill: "data-analysis", uid: "learn.wwl.work-smarter-with-copilot-in-microsoft-fabric" }
+} as const;
+const EXACT_BATCH_PATHS = {
+  "batch-2": BATCH_2_PATHS,
+  "batch-3": BATCH_3_PATHS,
+  "batch-4": BATCH_4_PATHS,
+  "batch-5": BATCH_5_PATHS,
+  "batch-6": BATCH_6_PATHS
+} as const;
+export type MicrosoftBatch = "canary" | keyof typeof EXACT_BATCH_PATHS;
+export type MicrosoftPathSlug = keyof typeof CANARY_PATHS | keyof typeof BATCH_2_PATHS | keyof typeof BATCH_3_PATHS | keyof typeof BATCH_4_PATHS | keyof typeof BATCH_5_PATHS | keyof typeof BATCH_6_PATHS;
 type Slug = MicrosoftPathSlug;
-export type MicrosoftBatch = "canary" | "batch-2";
 export const readMicrosoftBatch = (value: string = "canary"): MicrosoftBatch => {
-  if (value !== "canary" && value !== "batch-2") throw new Error("Unknown Microsoft batch.");
+  if (value !== "canary" && value !== "batch-2" && value !== "batch-3" && value !== "batch-4" && value !== "batch-5" && value !== "batch-6") {
+    throw new Error("Unknown Microsoft batch.");
+  }
   return value;
 };
 export const isMicrosoftPathSlug = (slug: string): slug is Slug =>
-  Object.hasOwn(CANARY_PATHS, slug) || Object.hasOwn(BATCH_2_PATHS, slug);
-export const microsoftBatchForSlug = (slug: Slug): MicrosoftBatch =>
-  Object.hasOwn(CANARY_PATHS, slug) ? "canary" : "batch-2";
-export const microsoftExpectedUid = (slug: Slug) =>
-  (BATCH_2_PATHS as Partial<Record<Slug, { uid: string }>>)[slug]?.uid;
+  Object.hasOwn(CANARY_PATHS, slug) || Object.hasOwn(BATCH_2_PATHS, slug) || Object.hasOwn(BATCH_3_PATHS, slug) || Object.hasOwn(BATCH_4_PATHS, slug) || Object.hasOwn(BATCH_5_PATHS, slug) || Object.hasOwn(BATCH_6_PATHS, slug);
+export const microsoftBatchForSlug = (slug: Slug): MicrosoftBatch => {
+  if (Object.hasOwn(CANARY_PATHS, slug)) return "canary";
+  if (Object.hasOwn(BATCH_2_PATHS, slug)) return "batch-2";
+  if (Object.hasOwn(BATCH_3_PATHS, slug)) return "batch-3";
+  if (Object.hasOwn(BATCH_4_PATHS, slug)) return "batch-4";
+  if (Object.hasOwn(BATCH_5_PATHS, slug)) return "batch-5";
+  if (Object.hasOwn(BATCH_6_PATHS, slug)) return "batch-6";
+  throw new Error("Unknown Microsoft learning path.");
+};
+type ExactPath = { uid: string; skill: string };
+const exactPathForSlug = (slug: Slug) => {
+  const batch = microsoftBatchForSlug(slug);
+  return batch === "canary" ? undefined : (EXACT_BATCH_PATHS[batch] as Partial<Record<Slug, ExactPath>>)[slug]!;
+};
+export const microsoftExpectedUid = (slug: Slug) => exactPathForSlug(slug)?.uid;
 const skillForSlug = (slug: Slug) =>
-  CANARY_PATHS[slug as keyof typeof CANARY_PATHS] ?? BATCH_2_PATHS[slug as keyof typeof BATCH_2_PATHS].skill;
+  (CANARY_PATHS as Partial<Record<Slug, string>>)[slug] ?? exactPathForSlug(slug)!.skill;
 export const microsoftBatchPaths = (batch: MicrosoftBatch) =>
-  Object.keys(batch === "canary" ? CANARY_PATHS : BATCH_2_PATHS) as Slug[];
+  Object.keys(batch === "canary" ? CANARY_PATHS : EXACT_BATCH_PATHS[batch]) as Slug[];
 type Level = "beginner" | "intermediate" | "advanced";
 // Per invocation ceiling, not the combined mapper size.
 export const MICROSOFT_AVAILABLE_PILOT_PATHS = Object.keys(CANARY_PATHS).length;
@@ -204,7 +312,9 @@ export const fetchMicrosoftLearnPaths = async ({
   const slugs = acceptedSlugs
     ? [...acceptedSlugs]
     : batch === "canary" ? microsoftBatchPaths(batch).slice(0, limit) : microsoftBatchPaths(batch);
+  // For a named exact cohort, cardinality + membership + uniqueness imply the exact set.
   if (!slugs.length || slugs.length > limit || slugs.length > MICROSOFT_AVAILABLE_PILOT_PATHS ||
+      (batch !== "canary" && slugs.length !== microsoftBatchPaths(batch).length) ||
       new Set(slugs).size !== slugs.length || slugs.some((slug) => !isMicrosoftPathSlug(slug) || microsoftBatchForSlug(slug) !== batch)) {
     throw new Error("Invalid bounded Microsoft source paths.");
   }

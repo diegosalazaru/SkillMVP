@@ -1,3 +1,5 @@
+import type { SaylorListing } from "../lib/saylor-listing";
+
 export type Course = {
   id: string;
   title: string;
@@ -8,7 +10,8 @@ export type Course = {
     | "LinkedIn Learning"
     | "edX"
     | "Pluralsight"
-    | "data.europa academy";
+    | "data.europa academy"
+    | "Saylor University";
   skillTags: string[];
   level: "Beginner" | "Intermediate" | "Advanced" | "Mixed" | "Unknown";
   priceModel: "free" | "paid_once" | "subscription" | "unknown";
@@ -72,6 +75,7 @@ export type Course = {
     conditions: string | null;
   }>;
   externalUrl: string;
+  saylorListing?: SaylorListing;
   verifiedFields?: Partial<
     Record<
       | "platform"
