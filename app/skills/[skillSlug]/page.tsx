@@ -124,11 +124,13 @@ export default function SkillPage({ params }: SkillPageProps) {
         ? { slug: "ai-901-vs-ai-900", prompt: "Planning to take the Microsoft AI-901 exam?" }
         : undefined;
   const guide = guideTopic ? getBlogPost(guideTopic.slug) : undefined;
+  const certificateGuide = skill.slug === "data-analysis" ? getBlogPost("google-vs-ibm-data-analyst-certificate") : undefined;
   return (
     <SkillClient
       skillSlug={params.skillSlug}
       decisionReadyPairs={decisionReadyPairs}
       decisionIntro={decisionIntro}
+      relatedEditorialGuide={certificateGuide ? { href: `/blog/${certificateGuide.slug}`, label: certificateGuide.title } : undefined}
       editorialGuide={guide && guideTopic
         ? {
           href: `/blog/${guide.slug}`,

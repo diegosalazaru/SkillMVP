@@ -39,6 +39,7 @@ type SkillClientProps = {
   decisionReadyPairs: DecisionReadyPair[];
   decisionIntro?: string;
   editorialGuide?: { href: string; label: string; prompt: string; afterResults?: boolean };
+  relatedEditorialGuide?: { href: string; label: string };
 };
 
 export default function SkillClient({ skillSlug: rawSkillSlug, ...props }: SkillClientProps) {
@@ -51,7 +52,8 @@ function SkillContent({
   skillSlug,
   decisionReadyPairs,
   decisionIntro,
-  editorialGuide
+  editorialGuide,
+  relatedEditorialGuide
 }: SkillClientProps) {
   const { selectedIds, clear } = useCompareSelection();
   const [filters, setFilters] = useState(defaultSkillFilters);
@@ -202,6 +204,9 @@ function SkillContent({
       )}
 
       {editorialGuide?.afterResults ? guideLink : null}
+      {relatedEditorialGuide ? (
+        <Link href={relatedEditorialGuide.href} className="self-start text-sm font-medium text-blue-700 underline">{relatedEditorialGuide.label}</Link>
+      ) : null}
 
       {skillExists ? (
         <details className="group rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_14px_36px_-30px_rgba(15,23,42,0.4)] sm:p-6">
