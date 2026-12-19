@@ -201,6 +201,8 @@ const dataAnalysisMetadata = generateSkillMetadata({params:{skillSlug:"data-anal
 const dataAnalysisPage = SkillPage({params:{skillSlug:"data-analysis"}});
 assert.equal(dataAnalysisPage.props.editorialGuide?.href, `/blog/${powerBiGuideSlug}`);
 assert.equal(dataAnalysisPage.props.editorialGuide?.prompt, "Preparing for the Power BI exam?");
+assert.equal(dataAnalysisPage.props.relatedEditorialGuide?.href, "/blog/google-vs-ibm-data-analyst-certificate");
+assert.equal(SkillPage({params:{skillSlug:"python"}}).props.relatedEditorialGuide, undefined);
 const cloudPage = () => SkillPage({params:{skillSlug:"cloud-computing"}});
 const cloudGuide = cloudPage().props.editorialGuide;
 assert.equal(cloudGuide?.href, "/blog/az-400-vs-az-401");
