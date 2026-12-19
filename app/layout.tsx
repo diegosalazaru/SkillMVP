@@ -5,7 +5,7 @@ import "./globals.css";
 import { Providers } from "./providers";
 import { SITE_NAME } from "@/config/siteConfig";
 import { siteBaseUrl } from "@/lib/metadata";
-import { CompareBar } from "@/components/CompareBar";
+import { CompareBar, CompareNavigationLink } from "@/components/CompareBar";
 
 export const metadata: Metadata = {
   metadataBase: siteBaseUrl,
@@ -45,7 +45,7 @@ export default function RootLayout({
                 <p className="truncate text-base font-semibold tracking-tight sm:text-xl">Find the right course</p>
               </Link>
               <nav className="flex shrink-0 items-center gap-1 rounded-full border border-slate-200/80 bg-white/80 p-1 text-xs font-semibold text-slate-600 shadow-sm backdrop-blur sm:gap-2 sm:text-sm">
-                <Link href="/compare" className="rounded-full px-3 py-2 transition hover:bg-slate-100 hover:text-slate-950 sm:px-4">Compare</Link>
+                <CompareNavigationLink className="rounded-full px-3 py-2 transition hover:bg-slate-100 hover:text-slate-950 sm:px-4" />
                 <Link href="/blog" className="rounded-full px-3 py-2 transition hover:bg-slate-100 hover:text-slate-950 sm:px-4">Blog</Link>
               </nav>
             </header>
