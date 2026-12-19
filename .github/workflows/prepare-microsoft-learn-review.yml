@@ -86,6 +86,8 @@ jobs:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           artifact-ids: ${{ needs.snapshot.outputs.artifact_id }}
+          # An ID download otherwise nests files under the artifact name.
+          merge-multiple: true
           path: ${{ runner.temp }}/review-snapshot
 
       - name: Push only a fresh review branch
@@ -99,7 +101,7 @@ jobs:
           branch="catalog-review/mslearn-batch-6-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           ref="refs/heads/$branch"
           snapshot="$RUNNER_TEMP/review-snapshot"
-          [[ "$(find "$snapshot" -mindepth 1 | wc -l)" -eq 2 ]]
+          [[ "$(find "$snapshot" -mindepth 1 | wc -l)" -eq 2 ]] || { echo "Expected exactly two flat snapshot files"; exit 1; }
           for file in courses.json course-source-metadata.json; do
             [[ -f "$snapshot/$file" && ! -L "$snapshot/$file" ]]
           done
