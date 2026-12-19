@@ -1,4 +1,4 @@
-import { getBlogPost, powerBiGuideSlug } from "@/lib/blog";
+import { beginnerPythonGuideSlug, getBlogPost, powerBiGuideSlug } from "@/lib/blog";
 import React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -124,13 +124,15 @@ export default function SkillPage({ params }: SkillPageProps) {
         ? { slug: "ai-901-vs-ai-900", prompt: "Planning to take the Microsoft AI-901 exam?" }
         : undefined;
   const guide = guideTopic ? getBlogPost(guideTopic.slug) : undefined;
-  const certificateGuide = skill.slug === "data-analysis" ? getBlogPost("google-vs-ibm-data-analyst-certificate") : undefined;
+  const relatedGuide = skill.slug === "data-analysis"
+    ? getBlogPost("google-vs-ibm-data-analyst-certificate")
+    : skill.slug === "python" ? getBlogPost(beginnerPythonGuideSlug) : undefined;
   return (
     <SkillClient
       skillSlug={params.skillSlug}
       decisionReadyPairs={decisionReadyPairs}
       decisionIntro={decisionIntro}
-      relatedEditorialGuide={certificateGuide ? { href: `/blog/${certificateGuide.slug}`, label: certificateGuide.title } : undefined}
+      relatedEditorialGuide={relatedGuide ? { href: `/blog/${relatedGuide.slug}`, label: relatedGuide.title } : undefined}
       editorialGuide={guide && guideTopic
         ? {
           href: `/blog/${guide.slug}`,
