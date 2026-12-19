@@ -1,0 +1,141 @@
+name: Prepare Microsoft Learn review branch
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prepare-microsoft-learn-review-branch
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    if: github.repository == 'diegosalazaru/SkillMVP' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    outputs:
+      ready: ${{ steps.snapshot.outputs.ready }}
+      digest: ${{ steps.snapshot.outputs.digest }}
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "lts/*"
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Validate exact append-only snapshot
+        id: snapshot
+        shell: bash
+        env:
+          SKILLMVP_MS_LEARN_GITHUB_PILOT_AUTHORIZED: "1"
+        run: |
+          set -euo pipefail
+          mkdir -p data/staging
+          workspace="$(mktemp -d data/staging/cloud-review.XXXXXXXX)"
+          evidence="$workspace/exports/report.json"
+          mkdir "$workspace/exports"
+          sha256sum data/normalized/courses.json data/normalized/course-source-metadata.json data/decision-grade-manifest.json > "$RUNNER_TEMP/catalog-before.sha256"
+          trap 'sha256sum --check --status "$RUNNER_TEMP/catalog-before.sha256" || { echo "Protected files changed"; exit 1; }' EXIT
+
+          pnpm run:authorized-ingestion -- --source microsoft-learn-github --microsoft-batch batch-6 --limit 20 --live --workspace "$workspace" --evidence-output "$evidence" > "$RUNNER_TEMP/microsoft-staging.log"
+          result="$(pnpm exec tsx scripts/validate-cloud-microsoft-snapshot.ts "$workspace")"
+          if [[ "$result" == "already-present" ]]; then
+            printf 'Batch already present; no branch created.\n' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          [[ "$result" == "append-only" ]]
+          printf 'ready=true\n' >> "$GITHUB_OUTPUT"
+
+          mkdir "$RUNNER_TEMP/review-snapshot"
+          cp "$workspace/accepted/courses.json" "$workspace/accepted/course-source-metadata.json" "$RUNNER_TEMP/review-snapshot/"
+          (cd "$RUNNER_TEMP/review-snapshot" && sha256sum courses.json course-source-metadata.json > "$RUNNER_TEMP/catalog-snapshot.sha256")
+          printf 'digest=%s\n' "$(sha256sum "$RUNNER_TEMP/catalog-snapshot.sha256" | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: steps.snapshot.outputs.ready == 'true'
+        with:
+          name: microsoft-review-snapshot
+          path: ${{ runner.temp }}/review-snapshot/
+          if-no-files-found: error
+          retention-days: 1
+
+  review_branch:
+    if: needs.snapshot.outputs.ready == 'true' && github.repository == 'diegosalazaru/SkillMVP' && github.ref == 'refs/heads/main'
+    needs: snapshot
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          artifact-ids: ${{ needs.snapshot.outputs.artifact_id }}
+          path: ${{ runner.temp }}/review-snapshot
+
+      - name: Push only a fresh review branch
+        shell: bash
+        env:
+          EXPECTED_DIGEST: ${{ needs.snapshot.outputs.digest }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_RUN_ID" =~ ^[0-9]+$ && "$GITHUB_RUN_ATTEMPT" =~ ^[0-9]+$ ]]
+          [[ "$EXPECTED_DIGEST" =~ ^[0-9a-f]{64}$ ]]
+          branch="catalog-review/mslearn-batch-6-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          ref="refs/heads/$branch"
+          snapshot="$RUNNER_TEMP/review-snapshot"
+          [[ "$(find "$snapshot" -mindepth 1 | wc -l)" -eq 2 ]]
+          for file in courses.json course-source-metadata.json; do
+            [[ -f "$snapshot/$file" && ! -L "$snapshot/$file" ]]
+          done
+          (cd "$snapshot" && sha256sum courses.json course-source-metadata.json > "$RUNNER_TEMP/catalog-snapshot.sha256")
+          [[ "$(sha256sum "$RUNNER_TEMP/catalog-snapshot.sha256" | cut -d ' ' -f 1)" == "$EXPECTED_DIGEST" ]]
+
+          curl --fail --silent --show-error --max-time 10 \
+            https://api.github.com/repos/diegosalazaru/SkillMVP/rules/branches/main |
+            jq -e 'any(.[]; .type == "pull_request") and
+              any(.[]; .type == "non_fast_forward") and any(.[]; .type == "deletion") and
+              ([.[] | select(.type == "required_status_checks") | .parameters.required_status_checks[]] |
+               any(.[]; .context == "validate" and .integration_id == 15368) and
+               any(.[]; .context == "classify-pr" and .integration_id == 15368) and
+               any(.[]; .context == "Vercel" and .integration_id == 8329))' > /dev/null
+
+          assert_main() {
+            local current
+            current="$(git ls-remote --exit-code origin refs/heads/main | cut -f 1)"
+            [[ "$current" == "$GITHUB_SHA" ]] || { echo 'main changed; rerun from its new tip'; exit 1; }
+          }
+          assert_main
+          [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          [[ -z "$(git status --porcelain)" ]]
+          [[ -z "$(git ls-remote origin "$ref")" ]]
+          git push origin "$GITHUB_SHA:$ref"
+          [[ "$(git ls-remote --exit-code origin "$ref" | cut -f 1)" == "$GITHUB_SHA" ]]
+
+          cp "$snapshot/courses.json" "$snapshot/course-source-metadata.json" data/normalized/
+          git add -- data/normalized/courses.json data/normalized/course-source-metadata.json
+          git diff --cached --check
+          expected=$'data/normalized/course-source-metadata.json\ndata/normalized/courses.json'
+          [[ "$(git diff --cached --name-only)" == "$expected" ]]
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Stage reviewed Microsoft Learn batch 6 snapshot'
+          [[ "$(git rev-parse HEAD^)" == "$GITHUB_SHA" ]]
+          assert_main
+          [[ "$(git ls-remote --exit-code origin "$ref" | cut -f 1)" == "$GITHUB_SHA" ]]
+          git push origin "HEAD:$ref"
+          [[ "$(git ls-remote --exit-code origin "$ref" | cut -f 1)" == "$(git rev-parse HEAD)" ]]
+          printf 'Review branch: `%s`. Open a draft PR independently; do not merge without normal checks and review.\n' "$branch" >> "$GITHUB_STEP_SUMMARY"
