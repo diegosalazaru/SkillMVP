@@ -65,6 +65,55 @@ const scopes = {
     priceCondition: completionPriceCondition,
     continuingEducationUnits: 1.1,
     access: completionWithContinuingEducation(1.1)
+  },
+  "saylor-university-prdv251": {
+    nativeId: "PRDV251", title: "Introduction to HTML and CSS", skill: "frontend", level: "unknown",
+    syllabus: "https://learn.saylor.org/mod/page/view.php?id=82160",
+    priceCondition: completionPriceCondition,
+    continuingEducationUnits: 1.5,
+    access: completionWithContinuingEducation(1.5)
+  },
+  "saylor-university-prdv401": {
+    nativeId: "PRDV401", title: "Introduction to JavaScript I", skill: "frontend", level: "unknown",
+    syllabus: "https://learn.saylor.org/mod/page/view.php?id=36837",
+    priceCondition: completionPriceCondition,
+    continuingEducationUnits: 1.7,
+    access: completionWithContinuingEducation(1.7)
+  },
+  "saylor-university-prdv402": {
+    nativeId: "PRDV402", title: "Introduction to JavaScript II", skill: "frontend", level: "unknown",
+    syllabus: "https://learn.saylor.org/mod/page/view.php?id=67715",
+    priceCondition: completionPriceCondition,
+    continuingEducationUnits: 1.2,
+    access: completionWithContinuingEducation(1.2)
+  },
+  "saylor-university-prdv004": {
+    nativeId: "PRDV004", title: "Spreadsheets", skill: "data-analysis", level: "unknown",
+    syllabus: "https://learn.saylor.org/mod/page/view.php?id=90764",
+    priceCondition: completionPriceCondition,
+    continuingEducationUnits: 0.5,
+    access: completionWithContinuingEducation(0.5)
+  },
+  "saylor-university-prdv007": {
+    nativeId: "PRDV007", title: "Spreadsheets III: Presenting Data", skill: "data-analysis", level: "unknown",
+    syllabus: "https://learn.saylor.org/mod/page/view.php?id=82842",
+    priceCondition: completionPriceCondition,
+    continuingEducationUnits: 1,
+    access: completionWithContinuingEducation(1)
+  },
+  "saylor-university-prdv200": {
+    nativeId: "PRDV200", title: "Communicating with Data", skill: "data-analysis", level: "unknown",
+    syllabus: "https://learn.saylor.org/mod/page/view.php?id=82088",
+    priceCondition: completionPriceCondition,
+    continuingEducationUnits: 0.9,
+    access: completionWithContinuingEducation(0.9)
+  },
+  "saylor-university-cs207": {
+    nativeId: "CS207", title: "Fundamentals of Machine Learning", skill: "machine-learning", level: "unknown",
+    syllabus: "https://learn.saylor.org/mod/page/view.php?id=91181",
+    priceCondition: completionPriceCondition,
+    continuingEducationUnits: 1.9,
+    access: completionWithContinuingEducation(1.9)
   }
 } as const;
 
