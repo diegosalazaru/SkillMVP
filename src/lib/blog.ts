@@ -160,20 +160,20 @@ export const blogPosts: BlogPost[] = [
   },
   {
     "slug": "google-vs-ibm-data-analyst-certificate",
-    "title": "Google vs. IBM Data Analyst Certificate: Which Coursera Program Fits?",
-    "description": "Compare the Google and IBM beginner data analytics certificates by tools, project work, and what you want to produce. Try a short returns-rate exercise before choosing.",
-    "intro": "Both beginner programs on Coursera cover spreadsheets, SQL, and visualizing data. Start with Google if you want to practice moving from a business question to a case study you can explain. Start with IBM if your priority is more explicit practice with Excel, Python notebooks, and dashboards. Both list Python and Tableau, so those tools alone don’t settle the choice.",
+    "title": "Google vs IBM Data Analyst Certificate: Which to Choose?",
+    "description": "Compare Google and IBM data analyst certificates by tools, portfolio projects, and learning goals. See which fits your needs before enrolling.",
+    "intro": "Choose Google if you want a broad introduction to data analytics and an optional portfolio case study focused on explaining a business question. Choose IBM if you want more explicit practice with Excel, Python notebooks, and interactive dashboards. Both beginner programs on Coursera include spreadsheets, SQL, Python, and data visualization; compare the projects and current enrollment terms rather than choosing by tool name alone.",
     "sections": [
       {
         "heading": "Google: Build a case around a business question",
         "points": [
-          "Google teaches a sequence that takes you from deciding what to ask through preparing, analyzing, and presenting the data. Its published curriculum includes Tableau and a capstone in which you complete a case study. Look at that route if you want a work sample that explains your question, what the data shows, and what you’d do next."
+          "Google teaches a sequence that takes you from deciding what to ask through preparing, analyzing, and presenting the data. Its published curriculum includes Tableau, and the capstone offers an optional case study you can use in a portfolio. Look at that route if you want a work sample that explains your question, what the data shows, and what you’d do next."
         ]
       },
       {
         "heading": "IBM: Practice the steps in a notebook and a dashboard",
         "points": [
-          "IBM lists Excel, Jupyter notebooks, Python libraries such as pandas, and Cognos Analytics. Its projects include spreadsheet analysis and an interactive dashboard, and its capstone combines data preparation, analysis, and presentation. Look at that route if you want to practice showing how you got to a result, not just presenting it."
+          "IBM lists Excel, Jupyter notebooks, Python libraries such as pandas, and Cognos Analytics. Its projects include spreadsheet analysis and dashboards. The capstone uses Python for data preparation and analysis, and includes an interactive dashboard and presentation. Look at that route if you want to practice showing how you got to a result, not just presenting it."
         ]
       },
       {
@@ -218,6 +218,14 @@ export const blogPosts: BlogPost[] = [
       {
         "href": "https://www.coursera.org/professional-certificates/ibm-data-analyst",
         "label": "Coursera: IBM Data Analyst curriculum and hands-on projects"
+      },
+      {
+        "href": "https://www.coursera.org/learn/google-data-analytics-capstone",
+        "label": "Coursera: Google capstone and optional portfolio case study"
+      },
+      {
+        "href": "https://www.coursera.org/learn/ibm-data-analyst-capstone-project",
+        "label": "Coursera: IBM capstone and interactive dashboard"
       }
     ]
   },
