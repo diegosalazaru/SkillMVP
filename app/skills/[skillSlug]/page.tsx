@@ -1,4 +1,4 @@
-import { beginnerPythonGuideSlug, getBlogPost, powerBiGuideSlug } from "@/lib/blog";
+import { beginnerPythonGuideSlug, getBlogPost, machineLearningGuideSlug, powerBiGuideSlug } from "@/lib/blog";
 import React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -33,6 +33,27 @@ const ai901Training = [
     id: "microsoft-learn-652fe47399ff1d1ac505bc05",
     title: "Get started with AI applications and agents on Azure",
     url: "https://learn.microsoft.com/en-us/training/paths/get-started-ai-apps-agents/"
+  }
+];
+
+const machineLearningTraining = [
+  {
+    "id": "ibm-ai-engineering-ibm",
+    "title": "IBM AI Engineering Professional Certificate",
+    "url": "https://www.coursera.org/professional-certificates/ai-engineer",
+    "platform": "Coursera"
+  },
+  {
+    "id": "microsoft-learn-9d61457aeaaeb43bb1b142bc",
+    "title": "Create machine learning models",
+    "url": "https://learn.microsoft.com/en-us/training/paths/create-machine-learn-models/",
+    "platform": "Microsoft Learn"
+  },
+  {
+    "id": "microsoft-learn-9f8f8ef77425ddf17c9a6654",
+    "title": "Build machine learning solutions using Azure Databricks",
+    "url": "https://learn.microsoft.com/en-us/training/paths/build-operate-machine-learning-solutions-azure-databricks/",
+    "platform": "Microsoft Learn"
   }
 ];
 
@@ -126,7 +147,13 @@ export default function SkillPage({ params }: SkillPageProps) {
   const guide = guideTopic ? getBlogPost(guideTopic.slug) : undefined;
   const relatedGuide = skill.slug === "data-analysis"
     ? getBlogPost("google-vs-ibm-data-analyst-certificate")
-    : skill.slug === "python" ? getBlogPost(beginnerPythonGuideSlug) : undefined;
+    : skill.slug === "python" ? getBlogPost(beginnerPythonGuideSlug)
+    : skill.slug === "machine-learning" && machineLearningTraining.every(({ id, title, url, platform }) =>
+      skillCourses.some((course) => course.id === id && course.title === title &&
+        course.externalUrl === url && course.platform === platform &&
+        course.verifiedFields?.platform === true && "title" in course.verifiedFields &&
+        course.verifiedFields.title === true))
+      ? getBlogPost(machineLearningGuideSlug) : undefined;
   return (
     <SkillClient
       skillSlug={params.skillSlug}
