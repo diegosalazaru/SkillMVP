@@ -12,6 +12,7 @@ import saylorFixture from "../docs/issue-135-saylor-manual-pilot.json";
 import saylorExtension from "../docs/issue-135-saylor-manual-extension.json";
 import saylorDataTopics from "../docs/issue-135-saylor-manual-data-topics.json";
 import saylorBus250 from "../docs/issue-135-saylor-manual-bus250.json";
+import saylorSeven from "../docs/issue-135-saylor-manual-seven.json";
 import { CourseSchema } from "../src/lib/schema/course";
 import { resolveSaylorListing } from "../src/lib/saylor-listing";
 import { ingestCandidateInput, markCandidatesReviewed } from "./lib/candidate-pipeline";
@@ -339,8 +340,8 @@ for (const item of courses.filter(({platform}) => platform === ACADEMY_PLATFORM)
   assert.ok(!decisionGradeManifest.readinessPairs.some((pair) => pair.some((id) => id === item.id)));
 }
 
-const saylorReviewed = [saylorFixture, saylorExtension, saylorDataTopics, saylorBus250].flatMap((fixture) => {
-  const saylorDate = fixture === saylorBus250 ? "2026-12-18" : "2026-12-06";
+const saylorReviewed = [saylorFixture, saylorExtension, saylorDataTopics, saylorBus250, saylorSeven].flatMap((fixture) => {
+  const saylorDate = fixture.receivedAt.slice(0, 10);
   const reviewed = markCandidatesReviewed(ingestCandidateInput(fixture), {
     asOf: saylorDate,
     reviewedAt: saylorDate,
@@ -349,7 +350,8 @@ const saylorReviewed = [saylorFixture, saylorExtension, saylorDataTopics, saylor
   });
   return reviewed.candidates.map((record) => ({record, batchId: reviewed.batchId}));
 });
-assert.equal(saylorReviewed.length, 7, "Only the seven scoped origins are in the synthetic proof.");
+assert.equal(saylorReviewed.length, 14, "Only the fourteen scoped origins are in the synthetic proof.");
+assert.equal(new Set(saylorReviewed.map(({record}) => record.proposedCourseId)).size, 14);
 for (const {record, batchId} of saylorReviewed) {
   const course = CourseSchema.parse(record.course);
   const proof = {
@@ -401,7 +403,14 @@ for (const {record, batchId} of saylorReviewed) {
     "saylor-university-cs205": 4.8,
     "saylor-university-prdv006": 1.1,
     "saylor-university-cs250": 6.7,
-    "saylor-university-cs403": 2.9
+    "saylor-university-cs403": 2.9,
+    "saylor-university-prdv251": 1.5,
+    "saylor-university-prdv401": 1.7,
+    "saylor-university-prdv402": 1.2,
+    "saylor-university-prdv004": 0.5,
+    "saylor-university-prdv007": 1,
+    "saylor-university-prdv200": 0.9,
+    "saylor-university-cs207": 1.9
   } as Record<string, number | undefined>)[course.id];
   if (expectedUnits !== undefined) {
     const certified = `${expectedUnits} continuing education units (CEUs)`;
