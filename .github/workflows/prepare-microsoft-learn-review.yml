@@ -2,6 +2,12 @@ name: Prepare Microsoft Learn review branch
 
 on:
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Validate without creating a branch or pull request
+        type: boolean
+        required: true
+        default: true
 
 permissions:
   contents: read
@@ -12,7 +18,14 @@ concurrency:
 
 jobs:
   snapshot:
-    if: github.repository == 'diegosalazaru/SkillMVP' && github.ref == 'refs/heads/main'
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.repository == 'diegosalazaru/SkillMVP' &&
+      github.repository_id == '1140024159' &&
+      github.ref == 'refs/heads/main' &&
+      github.actor_id == '67016611' &&
+      github.triggering_actor == github.actor &&
+      github.run_attempt == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     outputs:
@@ -72,16 +85,29 @@ jobs:
           retention-days: 1
 
   review_branch:
-    if: needs.snapshot.outputs.ready == 'true' && github.repository == 'diegosalazaru/SkillMVP' && github.ref == 'refs/heads/main'
+    if: >-
+      needs.snapshot.outputs.ready == 'true' &&
+      inputs.dry_run == false &&
+      vars.SKILLMVP_CATALOG_APP_ENABLED == 'true' &&
+      github.event_name == 'workflow_dispatch' &&
+      github.repository == 'diegosalazaru/SkillMVP' &&
+      github.repository_id == '1140024159' &&
+      github.ref == 'refs/heads/main' &&
+      github.actor_id == '67016611' &&
+      github.triggering_actor == github.actor &&
+      github.run_attempt == '1'
     needs: snapshot
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    environment: catalog-pr-writer
     permissions:
-      contents: write
+      contents: read
+      pull-requests: read
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: ${{ github.sha }}
+          persist-credentials: false
 
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
@@ -90,10 +116,11 @@ jobs:
           merge-multiple: true
           path: ${{ runner.temp }}/review-snapshot
 
-      - name: Push only a fresh review branch
+      - name: Validate artifact, current base, and repository rules before authentication
         shell: bash
         env:
           EXPECTED_DIGEST: ${{ needs.snapshot.outputs.digest }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           [[ "$GITHUB_RUN_ID" =~ ^[0-9]+$ && "$GITHUB_RUN_ATTEMPT" =~ ^[0-9]+$ ]]
@@ -126,7 +153,61 @@ jobs:
           [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
           [[ -z "$(git status --porcelain)" ]]
           [[ -z "$(git ls-remote origin "$ref")" ]]
-          git push origin "$GITHUB_SHA:$ref"
+          [[ "$(git remote get-url origin)" == 'https://github.com/diegosalazaru/SkillMVP' || "$(git remote get-url origin)" == 'https://github.com/diegosalazaru/SkillMVP.git' ]]
+          gh api --paginate --slurp 'repos/diegosalazaru/SkillMVP/pulls?state=open&per_page=100' | jq -e 'all(.[][]; (.head.ref | startswith("catalog-review/mslearn-batch-6-")) | not)' >/dev/null
+
+      - name: Mint repository-only GitHub App token
+        id: app
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        with:
+          client-id: ${{ vars.SKILLMVP_CATALOG_APP_CLIENT_ID }}
+          private-key: ${{ secrets.SKILLMVP_CATALOG_APP_PRIVATE_KEY }}
+          owner: diegosalazaru
+          repositories: SkillMVP
+          permission-contents: write
+          permission-pull-requests: write
+          skip-token-revoke: false
+
+      - name: Push only a fresh review branch and open a draft PR
+        shell: bash
+        env:
+          APP_TOKEN: ${{ steps.app.outputs.token }}
+          EXPECTED_DIGEST: ${{ needs.snapshot.outputs.digest }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_RUN_ID" =~ ^[0-9]+$ && "$GITHUB_RUN_ATTEMPT" == '1' ]]
+          [[ "$EXPECTED_DIGEST" =~ ^[0-9a-f]{64}$ && -n "$APP_TOKEN" ]]
+          branch="catalog-review/mslearn-batch-6-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          ref="refs/heads/$branch"
+          snapshot="$RUNNER_TEMP/review-snapshot"
+          [[ "$(git remote get-url origin)" == 'https://github.com/diegosalazaru/SkillMVP' || "$(git remote get-url origin)" == 'https://github.com/diegosalazaru/SkillMVP.git' ]]
+          [[ "$(find "$snapshot" -mindepth 1 | wc -l)" -eq 2 ]]
+          for file in courses.json course-source-metadata.json; do
+            [[ -f "$snapshot/$file" && ! -L "$snapshot/$file" ]]
+          done
+          (cd "$snapshot" && sha256sum courses.json course-source-metadata.json > "$RUNNER_TEMP/catalog-snapshot.sha256")
+          [[ "$(sha256sum "$RUNNER_TEMP/catalog-snapshot.sha256" | cut -d ' ' -f 1)" == "$EXPECTED_DIGEST" ]]
+          GH_TOKEN="$APP_TOKEN" gh api /installation/repositories | jq -e '.total_count == 1 and (.repositories | length == 1) and .repositories[0].id == 1140024159' >/dev/null
+          askpass="$(mktemp "$RUNNER_TEMP/catalog-askpass.XXXXXXXX")"
+          trap 'rm -f -- "$askpass"' EXIT
+          cat > "$askpass" <<'ASKPASS'
+          #!/bin/sh
+          case "$1" in
+            *Username*) printf '%s\n' x-access-token ;;
+            *Password*) printf '%s\n' "$APP_TOKEN" ;;
+            *) exit 1 ;;
+          esac
+          ASKPASS
+          chmod 700 "$askpass"
+          export GIT_ASKPASS="$askpass" GIT_TERMINAL_PROMPT=0
+          assert_main() {
+            [[ "$(git ls-remote --exit-code origin refs/heads/main | cut -f 1)" == "$GITHUB_SHA" ]]
+          }
+          assert_main
+          [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          [[ -z "$(git status --porcelain)" ]]
+          [[ -z "$(git ls-remote origin "$ref")" ]]
+          git -c credential.helper= -c core.hooksPath=/dev/null push origin "$GITHUB_SHA:$ref"
           [[ "$(git ls-remote --exit-code origin "$ref" | cut -f 1)" == "$GITHUB_SHA" ]]
 
           cp "$snapshot/courses.json" "$snapshot/course-source-metadata.json" data/normalized/
@@ -134,10 +215,14 @@ jobs:
           git diff --cached --check
           expected=$'data/normalized/course-source-metadata.json\ndata/normalized/courses.json'
           [[ "$(git diff --cached --name-only)" == "$expected" ]]
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Stage reviewed Microsoft Learn batch 6 snapshot'
+          git -c core.hooksPath=/dev/null -c user.name='SkillMVP catalog writer' -c user.email='catalog-writer@users.noreply.github.com' commit -m 'Stage reviewed Microsoft Learn batch 6 snapshot'
           [[ "$(git rev-parse HEAD^)" == "$GITHUB_SHA" ]]
           assert_main
           [[ "$(git ls-remote --exit-code origin "$ref" | cut -f 1)" == "$GITHUB_SHA" ]]
-          git push origin "HEAD:$ref"
+          git -c credential.helper= -c core.hooksPath=/dev/null push origin "HEAD:$ref"
           [[ "$(git ls-remote --exit-code origin "$ref" | cut -f 1)" == "$(git rev-parse HEAD)" ]]
-          printf 'Review branch: `%s`. Open a draft PR independently; do not merge without normal checks and review.\n' "$branch" >> "$GITHUB_STEP_SUMMARY"
+          assert_main
+          head="$(git rev-parse HEAD)"
+          pr="$(GH_TOKEN="$APP_TOKEN" gh api --method POST repos/diegosalazaru/SkillMVP/pulls -f title='Stage Microsoft Learn batch 6 listing snapshot' -f head="$branch" -f base=main -F draft=true -f body="Append-only 20-record batch-6 snapshot; source revision 78abb8f2a6376c3d3448acb24722bf3800a77420; run $GITHUB_RUN_ID; base $GITHUB_SHA; snapshot digest $EXPECTED_DIGEST. Independent review and exact-head CI, PR Policy and Vercel required.")"
+          jq -e --arg head "$head" --arg branch "$branch" --arg base "$GITHUB_SHA" '.draft == true and .merged == false and .state == "open" and .head.sha == $head and .head.ref == $branch and .base.ref == "main" and .base.sha == $base' <<< "$pr" >/dev/null
+          printf 'Draft review PR #%s. Independent review and normal checks required.\n' "$(jq -r '.number' <<< "$pr")" >> "$GITHUB_STEP_SUMMARY"
