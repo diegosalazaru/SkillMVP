@@ -56,6 +56,18 @@ If fetch, checkout, authentication, permissions, proxy, history, or the initial 
 
 GitHub CLI (`gh`) is optional. It is not a publishing-preflight requirement and must not be installed merely to execute an approved task. Standard `git` authentication and the configured `origin` remote are sufficient for fetch, branch creation, and push. If the branch can be pushed but a local agent cannot open a PR because `gh` is unavailable, continue the implementation, push the completed branch, report that PR creation was unavailable locally, and leave PR creation to the connected GitHub workflow or product owner.
 
+### Connected GitHub publishing preflight (standard remote alternative)
+
+For approved project work via the authenticated, repository-scoped GitHub connector, the following is an equivalent publishing preflight when a local/cloud Git checkout is unavailable. It is the standard remote alternative validated by PR #221 and approved by the product owner on 2026-12-23. Local or cloud agents using Git still follow the existing Git preflight above.
+
+1. Verify the canonical repository is `diegosalazaru/SkillMVP` and read the actual current `main` commit SHA from GitHub.
+2. Create a unique task branch remotely from that exact SHA before editing any tracked file. Verify GitHub's compare result against current `main` is identical (zero ahead, zero behind, expected merge base); stop if this cannot be confirmed.
+3. Read existing source files at the verified task ref. Apply only the approved task delta to that branch, checking expected current blob SHA(s) for updates. Never write directly to `main`, force-update history, or use stale or unrelated branches. Respect every connector authorization or approval request; an unavailable, denied, or ambiguous write is a blocker, not permission to bypass it.
+4. Verify the resulting remote head and diff against the real current `main`: expected changed files only, no unexpected commits or history divergence. If the base advances, revalidate against current `main` before proceeding; use a fresh branch if necessary.
+5. Open a draft PR for the scoped changes. The executing agent stops before ready/merge. An independent reviewer applies the existing PR lifecycle, exact-head validation and normal merge requirements below. Verify the resulting production deployment and relevant public behavior when publication is intended.
+
+This alternative does not grant new credentials, broaden permissions, change the protected-branch policy, relax source/rights or data-truth checks, remove required CI or independent review, permit auto-merge, or authorize infrastructure, workflow triggers, monetization, or external communications. Apply the same existing validation and product rules for catalog, SEO and UX; batch work within each approved scope to minimize repeated operations. If a required validation or approval cannot be completed, leave the PR draft and report the specific blocker.
+
 ## PR Lifecycle and Merge Authority
 
 ### Coding-agent execution
