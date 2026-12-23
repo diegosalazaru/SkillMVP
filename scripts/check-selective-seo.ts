@@ -210,6 +210,25 @@ const pythonGuide = blogPosts.find(({ slug }) => slug === "python-for-beginners-
 assert.ok(pythonGuide?.internalLinks.some(({ href }) =>
   href === "/compare?ids=saylor-university-cs105,microsoft-learn-87c362119e3751b506a238e4"));
 assert.ok(pythonGuide?.sources?.some(({ href }) => href === "https://developers.google.com/edu/python"));
+const mlPage = () => SkillPage({params:{skillSlug:"machine-learning"}});
+assert.equal(mlPage().props.relatedEditorialGuide?.href, "/blog/ibm-ai-engineering-vs-microsoft-learn");
+const mlGuide = blogPosts.find(({ slug }) => slug === "ibm-ai-engineering-vs-microsoft-learn");
+assert.ok(mlGuide);
+for (const href of ["/compare?ids=ibm-ai-engineering-ibm,microsoft-learn-9d61457aeaaeb43bb1b142bc","/compare?ids=microsoft-learn-9d61457aeaaeb43bb1b142bc,microsoft-learn-9f8f8ef77425ddf17c9a6654"]) {
+  assert.ok(mlGuide.internalLinks.some((link) => link.href === href));
+}
+for (const id of ["ibm-ai-engineering-ibm","microsoft-learn-9d61457aeaaeb43bb1b142bc","microsoft-learn-9f8f8ef77425ddf17c9a6654"]) {
+  const course = getCoursesForSkill("machine-learning").find((record) => record.id === id);
+  assert.ok(course);
+  const original = course.verifiedFields;
+  try {
+    course.verifiedFields = { ...original, platform: false };
+    assert.equal(mlPage().props.relatedEditorialGuide, undefined,
+      "The machine learning guide requires all three verified listings.");
+  } finally { course.verifiedFields = original; }
+}
+assert.equal(mlPage().props.decisionReadyPairs.length, 0,
+  "The editorial guide must not introduce a decision-grade pair.");
 const cloudPage = () => SkillPage({params:{skillSlug:"cloud-computing"}});
 const cloudGuide = cloudPage().props.editorialGuide;
 assert.equal(cloudGuide?.href, "/blog/az-400-vs-az-401");
