@@ -10,6 +10,7 @@ import {
   formatSourcePricingAmount,
   getActionablePricingOptions,
   getAcademyTrainingAccess,
+  getMicrosoftTrainingAccess,
   getCourseSnapshot,
   getDecisionSummary,
   getPendingDataRisks,
@@ -48,7 +49,8 @@ const pricingModelLabels = {
 
 const PricingCommitmentCard = ({ course }: { course: Course }) => {
   const pricingOptions = getActionablePricingOptions(course);
-  const trainingAccess = getAcademyTrainingAccess(course);
+  const academyAccess = getAcademyTrainingAccess(course);
+  const trainingAccess = academyAccess ?? getMicrosoftTrainingAccess(course);
 
   return (
     <article className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
@@ -66,7 +68,7 @@ const PricingCommitmentCard = ({ course }: { course: Course }) => {
           <p className="font-semibold">{trainingAccess.label}</p>
           <p className="mt-2">{trainingAccess.note}</p>
           <a className="mt-2 inline-block font-semibold text-blue-700 underline" href={course.externalUrl}>
-            Official Academy course
+            {academyAccess ? "Official Academy course" : "Official Microsoft Learn training"}
           </a>
         </div>
       ) : pricingOptions.length > 0 ? (
@@ -347,13 +349,17 @@ export default function CompareClient() {
   const hasListedSaylor = pair.some((course) => course.saylorListing);
   const hasOtherCourse = pair.some((course) => !course.saylorListing);
   const hasAcademyAccess = pair.some((course) => getAcademyTrainingAccess(course));
-  const checklist = hasListedSaylor || hasAcademyAccess
+  const hasMicrosoftAccess = pair.some((course) => getMicrosoftTrainingAccess(course));
+  const hasListingAccess = hasListedSaylor || hasAcademyAccess || hasMicrosoftAccess;
+  const checklist = hasListingAccess
     ? [
         ...pair.map((course) => course.saylorListing
           ? `I checked free enrollment and the non-credit certificate exam for ${course.title}.`
           : getAcademyTrainingAccess(course)
             ? `I checked Academy training access and whether separate credential terms apply to ${course.title}.`
-            : `I checked the final price and any applicable payment terms for ${course.title}.`),
+            : getMicrosoftTrainingAccess(course)
+              ? `I checked Microsoft Learn training access and any separate exam or service costs for ${course.title}.`
+              : `I checked the final price and any applicable payment terms for ${course.title}.`),
         ...decisionChecklist.slice(1)
       ]
     : decisionChecklist;
@@ -368,7 +374,7 @@ export default function CompareClient() {
           {leftCourse.title} vs {rightCourse.title}
         </h1>
         <p className="max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg">
-          {hasListedSaylor || hasAcademyAccess
+          {hasListingAccess
             ? "Compare verified access terms, practical differences, and uncertainty before checking the provider pages."
             : "Compare current payment commitments, practical differences, and uncertainty before using provider checkout for final confirmation."}
         </p>
@@ -446,10 +452,14 @@ export default function CompareClient() {
             Pricing commitments
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-950">
-            {hasAcademyAccess ? "Current training access and pricing" : "Current verified pricing"}
+            {hasListingAccess ? "Current training access and pricing" : "Current verified pricing"}
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            {hasAcademyAccess
+            {hasMicrosoftAccess
+              ? hasListedSaylor
+                ? "Saylor’s non-credit certificate path and Microsoft Learn’s free training are shown separately. Confirm any applicable exam, service, or checkout terms."
+                : "Free self-paced training is shown separately from credential, exam, and service costs. Published payment paths retain their USD terms and qualifiers."
+              : hasAcademyAccess
               ? "Free Academy materials are shown separately from credential terms and any published payment paths. Any starting-price qualifiers, taxes, and market terms still apply to the other option."
               : hasListedSaylor
               ? hasOtherCourse
@@ -524,7 +534,9 @@ export default function CompareClient() {
             Verify current terms, then act
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            {hasAcademyAccess
+            {hasMicrosoftAccess
+              ? "Confirm each course’s training access, any separate credential or exam terms, and applicable service or checkout costs on the provider pages."
+              : hasAcademyAccess
               ? "Confirm Academy training access and any separate credential terms. If an option requires payment, check taxes, eligibility, and regional terms at provider checkout."
               : hasListedSaylor
               ? hasOtherCourse
