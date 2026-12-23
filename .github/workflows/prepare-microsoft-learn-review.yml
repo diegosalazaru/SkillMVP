@@ -2,6 +2,8 @@ name: Prepare Microsoft Learn review branch
 
 on:
   workflow_dispatch:
+  issues:
+    types: [labeled]
 
 permissions:
   contents: read
@@ -12,7 +14,23 @@ concurrency:
 
 jobs:
   snapshot:
-    if: github.repository == 'diegosalazaru/SkillMVP' && github.ref == 'refs/heads/main'
+    if: >-
+      github.repository == 'diegosalazaru/SkillMVP' &&
+      github.repository_id == '1140024159' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+        (github.event_name == 'issues' &&
+         github.event.action == 'labeled' &&
+         github.event.repository.default_branch == 'main' &&
+         github.event.issue.number == 135 &&
+         github.event.issue.id == 5525909266 &&
+         github.event.issue.state == 'open' &&
+         !github.event.issue.pull_request &&
+         github.event.label.name == 'skillmvp:stage-microsoft-approved-batch' &&
+         github.event.sender.type == 'User' &&
+         github.event.sender.id == 67016611 &&
+         github.actor_id == '67016611' &&
+         github.run_attempt == '1'))
     runs-on: ubuntu-latest
     timeout-minutes: 12
     outputs:
