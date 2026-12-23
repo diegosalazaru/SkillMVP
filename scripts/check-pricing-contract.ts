@@ -7,6 +7,8 @@ import {
   formatSourcePricingAmount,
   getActionablePricingOptions,
   getAcademyTrainingAccess,
+  getMicrosoftTrainingAccess,
+  getDecisionSummary,
   getCourseDecisionSummary,
   getCourseSnapshot,
   getPairDecisionReadiness,
@@ -272,6 +274,76 @@ assert.equal(mixedPrices?.status, "Different");
 assert.match(mixedPrices?.right ?? "", /Certificate access/);
 assert.equal(buildComparisonRows(saylorCourse, startingCourse)[0]?.status, "Insufficient data");
 
+// Two zero-price records can have distinct evidence scopes. A Saylor non-credit
+// certificate is not established by another provider's free training path.
+for (const [left, right] of [[saylorCourse, freeCourse], [freeCourse, saylorCourse]]) {
+  const mixed = buildComparisonRows(left, right)[0];
+  assert.equal(mixed.label, "Training access and pricing");
+  assert.equal(mixed.status, "Insufficient data");
+  assert.match(mixed.interpretation, /not directly comparable/);
+  const summary = getDecisionSummary(left, right);
+  assert.doesNotMatch(summary.similarities.join(" "), /both courses show Free (?:course|—)/i);
+  assert.match(summary.uncertainty.join(" "), /training access and pricing/);
+}
+assert.equal(buildComparisonRows(freeCourse, {...freeCourse, id:"free-course-2"})[0].status, "Same");
+
+// Exact real Python listing pair from the public catalog, in both orders.
+const realSaylorPython = courses.find(({id}) => id === "saylor-university-cs105");
+const microsoftPython = courses.find(({id}) => id === "microsoft-learn-87c362119e3751b506a238e4");
+const microsoftPython2 = courses.find(({id}) => id === "microsoft-learn-a226ffdd9d73026ea9539476");
+assert.ok(realSaylorPython?.saylorListing);
+assert.ok(microsoftPython);
+assert.ok(microsoftPython2);
+const microsoftAccess = getMicrosoftTrainingAccess(microsoftPython);
+assert.ok(microsoftAccess);
+assert.match(microsoftAccess.label, /Free Microsoft Learn self-paced training/);
+assert.match(microsoftAccess.note, /Certification exams and separately billed services are not included/);
+assert.deepEqual(getActionablePricingOptions(microsoftPython), []);
+assert.deepEqual(getCourseSnapshot(microsoftPython).pricing, [microsoftAccess.label, microsoftAccess.note]);
+assert.match(getCourseSnapshot(microsoftPython).credential, /not verified/);
+assert.match(getCourseDecisionSummary(microsoftPython).known.join(" "), /Free Microsoft Learn self-paced training/);
+assert.doesNotMatch(getVerifyBeforeEnrollingItems(microsoftPython).join(" "), /trial terms|subscription renewal/);
+
+for (const [left, right] of [[realSaylorPython, microsoftPython], [microsoftPython, realSaylorPython]]) {
+  const mixed = buildComparisonRows(left, right)[0];
+  assert.equal(mixed.label, "Training access and pricing");
+  assert.equal(mixed.status, "Insufficient data");
+  const values = [mixed.left, mixed.right];
+  assert.ok(values.includes(realSaylorPython.priceText));
+  assert.ok(values.includes(microsoftAccess.label));
+  assert.equal(getPairDecisionReadiness(left, right).pricingReady, false);
+  assert.equal(getPairDecisionReadiness(left, right).passes, false);
+  const summary = getDecisionSummary(left, right);
+  assert.doesNotMatch(summary.similarities.join(" "), /both courses show Free course and non-credit certificate/i);
+  assert.match(summary.uncertainty.join(" "), /training access and pricing/);
+  const risks = getPendingDataRisks([left, right]).join(" ");
+  assert.match(risks, /Free Microsoft Learn training/);
+  assert.match(risks, /Free non-credit access/);
+  assert.doesNotMatch(risks, /actionable current amount|checkout terms/);
+}
+
+const sameMicrosoft = buildComparisonRows(microsoftPython, microsoftPython2)[0];
+assert.equal(sameMicrosoft.status, "Same");
+assert.equal(sameMicrosoft.left, microsoftAccess.label);
+assert.equal(sameMicrosoft.right, microsoftAccess.label);
+assert.match(sameMicrosoft.interpretation, /free training only/);
+assert.match(getDecisionSummary(microsoftPython, microsoftPython2).similarities.join(" "), /both courses show Free Microsoft Learn self-paced training/);
+assert.equal(getPairDecisionReadiness(microsoftPython, microsoftPython2).pricingReady, false);
+assert.equal(buildComparisonRows(microsoftPython, exactCourse)[0].status, "Insufficient data");
+assert.equal(buildComparisonRows(saylorCourse, unverifiedCourse)[0].status, "Insufficient data");
+
+for (const candidate of [
+  {...microsoftPython, id:"not-a-microsoft-listing"},
+  {...microsoftPython, externalUrl:"https://example.test/course"},
+  {...microsoftPython, verifiedFields:{...microsoftPython.verifiedFields, platform:false}},
+  {...microsoftPython, verifiedFields:{...microsoftPython.verifiedFields, price:false}},
+  {...microsoftPython, verifiedFields:{...microsoftPython.verifiedFields, pricingOptions:false}},
+  {...microsoftPython, certificate:true},
+  {...microsoftPython, pricingOptions:[free.option]},
+  {...microsoftPython, priceAmount:null}
+]) assert.equal(getMicrosoftTrainingAccess(candidate), null);
+assert.equal(getMicrosoftTrainingAccess(saylorCourse), null);
+
 const academyCourses = courses.filter(({platform}) => platform === "data.europa academy");
 assert.equal(academyCourses.length, 4);
 for (const academy of academyCourses) {
@@ -297,6 +369,8 @@ for (const academy of academyCourses) {
   assert.doesNotMatch(unknownRisks, /access path is not verified for one or both/);
   assert.equal(buildComparisonRows(academy, academy)[0].status, "Insufficient data");
   assert.equal(buildComparisonRows(academy, saylorCourse)[0].status, "Insufficient data");
+  assert.equal(buildComparisonRows(academy, microsoftPython)[0].status, "Insufficient data");
+  assert.equal(buildComparisonRows(microsoftPython, academy)[0].status, "Insufficient data");
   assert.equal(getAcademyTrainingAccess({...academy, externalUrl:"https://example.test/academy"}), null);
   assert.equal(getAcademyTrainingAccess({...academy, verifiedFields:{...academy.verifiedFields, price:false}}), null);
   assert.equal(getAcademyTrainingAccess({...academy, verifiedFields:{...academy.verifiedFields, pricingOptions:false}}), null);
