@@ -285,7 +285,15 @@ const testMicrosoftBatchSelection = async () => {
   assert.equal(readMicrosoftBatch("batch-7"), "batch-7");
   const eighth = microsoftBatchPaths("batch-8");
   assert.equal(readMicrosoftBatch("batch-8"), "batch-8");
-  assert.throws(() => readMicrosoftBatch("batch-9"), /Unknown Microsoft batch/);
+  const ninth = microsoftBatchPaths("batch-9");
+  const tenth = microsoftBatchPaths("batch-10");
+  const eleventh = microsoftBatchPaths("batch-11");
+  assert.equal(readMicrosoftBatch("batch-9"), "batch-9");
+  assert.equal(readMicrosoftBatch("batch-10"), "batch-10");
+  assert.equal(readMicrosoftBatch("batch-11"), "batch-11");
+  assert.throws(() => readMicrosoftBatch("batch-12"), /Unknown Microsoft batch/);
+  assert.equal(new Set([...canary, ...second, ...third, ...fourth, ...fifth, ...sixth, ...seventh, ...eighth, ...ninth, ...tenth, ...eleventh]).size, 232);
+  assert.equal(new Set([...second, ...third, ...fourth, ...fifth, ...sixth, ...seventh, ...eighth, ...ninth, ...tenth, ...eleventh].map(microsoftExpectedUid)).size, 210);
   assert.equal(eighth.length, 22);
   assert.equal(new Set([...canary, ...second, ...third, ...fourth, ...fifth, ...sixth, ...seventh, ...eighth]).size, 166);
   assert.equal(new Set([...second, ...third, ...fourth, ...fifth, ...sixth, ...seventh, ...eighth].map(microsoftExpectedUid)).size, 144);
@@ -401,6 +409,123 @@ const testMicrosoftBatchSelection = async () => {
   });
   assert.equal(eighthSubstituted.response.count, 21);
   assert.equal(eighthSubstituted.response.results[0].reason, "unsupported_source_yaml");
+
+  assert.equal(ninth.length, 22);
+  assert.ok(ninth.every((slug) => !!microsoftExpectedUid(slug)));
+  const ninthObservations = await fetchMicrosoftLearnPaths({
+    limit: 22, batch: "batch-9",
+    fetchImpl: (async (input, config) => {
+      assert.equal(config?.redirect, "manual");
+      const slug = ninth.find((s) => String(input).includes("/" + s + "/"))!;
+      assert.ok(slug);
+      if (config?.method === "HEAD") return new Response(null, {status: 200});
+      const uid = microsoftExpectedUid(slug)!;
+      return new Response("### YamlMime:LearningPath\nuid: " + uid + "\ntitle: Fixture\nlevels:\n- beginner");
+    }) as typeof fetch
+  });
+  assert.equal(ninthObservations.response.count, 22);
+  assert.equal(ninthObservations.attempts, 44);
+  assert.deepEqual(ninthObservations.response.results.map((r) => r.slug), ninth);
+  for (const limit of [20, 21]) {
+    await assert.rejects(() => fetchMicrosoftLearnPaths({
+      limit, batch: "batch-9", fetchImpl: disallowFetch
+    }), /Invalid bounded/);
+  }
+  for (const invalid of [ninth.slice(1), [eighth[0], ...ninth.slice(1)], [ninth[1], ...ninth.slice(1)]]) {
+    await assert.rejects(() => fetchMicrosoftLearnPaths({
+      limit: 22, batch: "batch-9", acceptedSlugs: invalid, fetchImpl: disallowFetch
+    }), /Invalid bounded/);
+  }
+  const ninthSubstituted = await fetchMicrosoftLearnPaths({
+    limit: 22, batch: "batch-9",
+    fetchImpl: (async (input, config) => {
+      const slug = ninth.find((s) => String(input).includes("/" + s + "/"))!;
+      assert.ok(slug);
+      if (config?.method === "HEAD") return new Response(null, {status: 200});
+      const uid = slug === ninth[0] ? "learn.substituted" : microsoftExpectedUid(slug)!;
+      return new Response("### YamlMime:LearningPath\nuid: " + uid + "\ntitle: Fixture\nlevels:\n- beginner");
+    }) as typeof fetch
+  });
+  assert.equal(ninthSubstituted.response.count, 21);
+  assert.equal(ninthSubstituted.response.results[0].reason, "unsupported_source_yaml");
+
+  assert.equal(tenth.length, 22);
+  assert.ok(tenth.every((slug) => !!microsoftExpectedUid(slug)));
+  const tenthObservations = await fetchMicrosoftLearnPaths({
+    limit: 22, batch: "batch-10",
+    fetchImpl: (async (input, config) => {
+      assert.equal(config?.redirect, "manual");
+      const slug = tenth.find((s) => String(input).includes("/" + s + "/"))!;
+      assert.ok(slug);
+      if (config?.method === "HEAD") return new Response(null, {status: 200});
+      const uid = microsoftExpectedUid(slug)!;
+      return new Response("### YamlMime:LearningPath\nuid: " + uid + "\ntitle: Fixture\nlevels:\n- beginner");
+    }) as typeof fetch
+  });
+  assert.equal(tenthObservations.response.count, 22);
+  assert.equal(tenthObservations.attempts, 44);
+  assert.deepEqual(tenthObservations.response.results.map((r) => r.slug), tenth);
+  for (const limit of [20, 21]) {
+    await assert.rejects(() => fetchMicrosoftLearnPaths({
+      limit, batch: "batch-10", fetchImpl: disallowFetch
+    }), /Invalid bounded/);
+  }
+  for (const invalid of [tenth.slice(1), [ninth[0], ...tenth.slice(1)], [tenth[1], ...tenth.slice(1)]]) {
+    await assert.rejects(() => fetchMicrosoftLearnPaths({
+      limit: 22, batch: "batch-10", acceptedSlugs: invalid, fetchImpl: disallowFetch
+    }), /Invalid bounded/);
+  }
+  const tenthSubstituted = await fetchMicrosoftLearnPaths({
+    limit: 22, batch: "batch-10",
+    fetchImpl: (async (input, config) => {
+      const slug = tenth.find((s) => String(input).includes("/" + s + "/"))!;
+      assert.ok(slug);
+      if (config?.method === "HEAD") return new Response(null, {status: 200});
+      const uid = slug === tenth[0] ? "learn.substituted" : microsoftExpectedUid(slug)!;
+      return new Response("### YamlMime:LearningPath\nuid: " + uid + "\ntitle: Fixture\nlevels:\n- beginner");
+    }) as typeof fetch
+  });
+  assert.equal(tenthSubstituted.response.count, 21);
+  assert.equal(tenthSubstituted.response.results[0].reason, "unsupported_source_yaml");
+
+  assert.equal(eleventh.length, 22);
+  assert.ok(eleventh.every((slug) => !!microsoftExpectedUid(slug)));
+  const eleventhObservations = await fetchMicrosoftLearnPaths({
+    limit: 22, batch: "batch-11",
+    fetchImpl: (async (input, config) => {
+      assert.equal(config?.redirect, "manual");
+      const slug = eleventh.find((s) => String(input).includes("/" + s + "/"))!;
+      assert.ok(slug);
+      if (config?.method === "HEAD") return new Response(null, {status: 200});
+      const uid = microsoftExpectedUid(slug)!;
+      return new Response("### YamlMime:LearningPath\nuid: " + uid + "\ntitle: Fixture\nlevels:\n- beginner");
+    }) as typeof fetch
+  });
+  assert.equal(eleventhObservations.response.count, 22);
+  assert.equal(eleventhObservations.attempts, 44);
+  assert.deepEqual(eleventhObservations.response.results.map((r) => r.slug), eleventh);
+  for (const limit of [20, 21]) {
+    await assert.rejects(() => fetchMicrosoftLearnPaths({
+      limit, batch: "batch-11", fetchImpl: disallowFetch
+    }), /Invalid bounded/);
+  }
+  for (const invalid of [eleventh.slice(1), [tenth[0], ...eleventh.slice(1)], [eleventh[1], ...eleventh.slice(1)]]) {
+    await assert.rejects(() => fetchMicrosoftLearnPaths({
+      limit: 22, batch: "batch-11", acceptedSlugs: invalid, fetchImpl: disallowFetch
+    }), /Invalid bounded/);
+  }
+  const eleventhSubstituted = await fetchMicrosoftLearnPaths({
+    limit: 22, batch: "batch-11",
+    fetchImpl: (async (input, config) => {
+      const slug = eleventh.find((s) => String(input).includes("/" + s + "/"))!;
+      assert.ok(slug);
+      if (config?.method === "HEAD") return new Response(null, {status: 200});
+      const uid = slug === eleventh[0] ? "learn.substituted" : microsoftExpectedUid(slug)!;
+      return new Response("### YamlMime:LearningPath\nuid: " + uid + "\ntitle: Fixture\nlevels:\n- beginner");
+    }) as typeof fetch
+  });
+  assert.equal(eleventhSubstituted.response.count, 21);
+  assert.equal(eleventhSubstituted.response.results[0].reason, "unsupported_source_yaml");
 
   const at = "2026-12-03T10:00:00Z";
   const asOf = "2026-12-03";
@@ -622,7 +747,7 @@ const testMicrosoftAcceptedRefresh = async () => {
   assert.equal(asked, 2);
 };
 
-const testMicrosoftExactBatchCliPause = (root: string, batchId: "batch-3" | "batch-4" | "batch-5" | "batch-6" | "batch-7" | "batch-8") => {
+const testMicrosoftExactBatchCliPause = (root: string, batchId: "batch-3" | "batch-4" | "batch-5" | "batch-6" | "batch-7" | "batch-8" | "batch-9" | "batch-10" | "batch-11") => {
   prepareCliFixture(root);
   const before = protectedBytes(root);
   const batch = microsoftBatchPaths(batchId);
@@ -786,6 +911,9 @@ const main = async () => {
     testMicrosoftExactBatchCliPause(join(taskTemp, "microsoft-exact-batch-6"), "batch-6");
     testMicrosoftExactBatchCliPause(join(taskTemp, "microsoft-exact-batch-7"), "batch-7");
     testMicrosoftExactBatchCliPause(join(taskTemp, "microsoft-exact-batch-8"), "batch-8");
+    testMicrosoftExactBatchCliPause(join(taskTemp, "microsoft-exact-batch-9"), "batch-9");
+    testMicrosoftExactBatchCliPause(join(taskTemp, "microsoft-exact-batch-10"), "batch-10");
+    testMicrosoftExactBatchCliPause(join(taskTemp, "microsoft-exact-batch-11"), "batch-11");
     const atomicRoot = join(taskTemp, "atomic-boundary");
     const protectedDirectory = join(atomicRoot, "protected");
     const protectedPath = join(protectedDirectory, "evidence.json");
