@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import {
   copyFileSync,
   existsSync,
@@ -44,6 +45,8 @@ import {
   buildMicrosoftLearnCandidateInput,
   fetchMicrosoftLearnPaths,
   MICROSOFT_POLICY,
+  MICROSOFT_SOURCE_ID,
+  microsoftCanonicalCourseUrl,
   MICROSOFT_PRICING_VERIFIED_AT,
   MICROSOFT_REVISION,
   parseMicrosoftLearningPath,
@@ -663,6 +666,109 @@ const testMicrosoftExactBatchCliPause = (root: string, batchId: "batch-3" | "bat
   assertProtectedBytesEqual(before, protectedBytes(root));
 };
 
+// Synthetic, offline tests of the exact writer validation boundary (no provider requests).
+const testCloudSnapshotValidator = (root: string) => {
+  const relativeWorkspace = "data/staging/cloud-review.Test1234";
+  const workspace = join(root, relativeWorkspace);
+  const production = join(root, "data", "normalized");
+  mkdirSync(production, { recursive: true });
+  mkdirSync(join(workspace, "exports"), { recursive: true });
+  mkdirSync(join(workspace, "accepted"), { recursive: true });
+  const put = (path: string, value: unknown) => writeFileSync(path, JSON.stringify(value) + "\n");
+  const baseCourse = { id: "base", url: "https://example.org/course", platform: "Example" };
+  const baseRow = { courseId: baseCourse.id, sourceUrl: baseCourse.url, publicationStatus: "published",
+    ingestion: { sourceIdentity: { sourceId: "example", providerCourseId: "base" } } };
+  const prepare = (batch: "batch-6" | "batch-8", present: number) => {
+    const records = microsoftBatchPaths(batch).map((slug, index) => ({
+      id: batch + "-" + index, url: microsoftCanonicalCourseUrl(slug), platform: "Microsoft Learn"
+    }));
+    const rows = microsoftBatchPaths(batch).map((slug, index) => ({
+      courseId: records[index].id, sourceUrl: records[index].url, publicationStatus: "published",
+      sourceRevision: MICROSOFT_REVISION, sourceRecordDigest: "a".repeat(64),
+      machineDecision: { actor: MICROSOFT_POLICY.actor, policyId: MICROSOFT_POLICY.policyId,
+        policyVersion: MICROSOFT_POLICY.policyVersion, candidateDigest: "b".repeat(64), outcome: "publish" },
+      ingestion: { sourceIdentity: { sourceId: MICROSOFT_SOURCE_ID, providerCourseId: microsoftExpectedUid(slug) } }
+    }));
+    const originalCourses = [baseCourse, ...records.slice(0, present)];
+    const originalRows = [baseRow, ...rows.slice(0, present)];
+    put(join(production, "courses.json"), originalCourses);
+    put(join(production, "course-source-metadata.json"), originalRows);
+    put(join(root, "data", "decision-grade-manifest.json"), {});
+    const checksum = (path: string) => createHash("sha256").update(readFileSync(path)).digest("hex");
+    const report = {
+      sourceId: MICROSOFT_SOURCE_ID, sourceRevision: MICROSOFT_REVISION, microsoftBatch: batch,
+      sourceMode: "live", asOf: new Date().toISOString().slice(0, 10), sourcePaused: false,
+      isolatedPublished: records.length, normalized: records.length, discovered: records.length, valid: records.length,
+      quarantined: 0, confirmedWithdrawals: 0, productionTargetsChanged: false,
+      decisionGradeManifestChanged: false, seoOutputsChanged: false, isolatedUpdated: 0,
+      isolatedInserted: records.length - present, isolatedRefreshed: present, isolatedUnchanged: 0,
+      productionDigests: {
+        catalog: checksum(join(production, "courses.json")),
+        metadata: checksum(join(production, "course-source-metadata.json")),
+        manifest: checksum(join(root, "data", "decision-grade-manifest.json"))
+      }
+    };
+    const acceptedCourses = [...originalCourses, ...records.slice(present)];
+    const acceptedRows = [...originalRows, ...rows.slice(present)];
+    const reportPath = join(workspace, "exports", "report.json");
+    const catalogPath = join(workspace, "accepted", "courses.json");
+    const metadataPath = join(workspace, "accepted", "course-source-metadata.json");
+    put(reportPath, report);
+    put(catalogPath, acceptedCourses);
+    put(metadataPath, acceptedRows);
+    return {report, acceptedCourses, acceptedRows, reportPath, catalogPath, metadataPath};
+  };
+  const run = (batch: string, path = relativeWorkspace) => spawnSync(
+    process.execPath, ["--import", resolve("node_modules/tsx/dist/loader.mjs"),
+      resolve("scripts/validate-cloud-microsoft-snapshot.ts"), path, batch], { cwd: root, encoding: "utf8" }
+  );
+  const reject = (batch = "batch-8", path = relativeWorkspace) => {
+    const result = run(batch, path);
+    assert.notEqual(result.status, 0, result.stdout);
+    assert.equal(result.stdout.trim(), "");
+  };
+  prepare("batch-6", 20);
+  assert.equal(run("batch-6").stdout.trim(), "already-present");
+  prepare("batch-6", 0);
+  reject("batch-6");
+  prepare("batch-8", 22);
+  assert.equal(run("batch-8").stdout.trim(), "already-present");
+  prepare("batch-8", 1);
+  reject();
+  let fixture = prepare("batch-8", 0);
+  let result = run("batch-8");
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout.trim(), "append-only");
+  reject("batch-7");
+  reject("batch-8", "data/staging/other");
+  for (const change of [{ isolatedInserted: 21 }, { quarantined: 1 }, { confirmedWithdrawals: 1 },
+    { isolatedUpdated: 1 }, { isolatedRefreshed: 1 }, { sourcePaused: true }, { microsoftBatch: "batch-6" },
+    { sourceMode: "snapshot" }, { productionDigests: {} }, { decisionGradeManifestChanged: true }]) {
+    fixture = prepare("batch-8", 0);
+    put(fixture.reportPath, { ...fixture.report, ...change });
+    reject();
+  }
+  fixture = prepare("batch-8", 0);
+  put(fixture.catalogPath, [{ ...fixture.acceptedCourses[0], platform: "Changed" }, ...fixture.acceptedCourses.slice(1)]);
+  reject();
+  fixture = prepare("batch-8", 0);
+  put(fixture.catalogPath, [...fixture.acceptedCourses.slice(0, -1), fixture.acceptedCourses[1]]);
+  reject();
+  fixture = prepare("batch-8", 0);
+  put(fixture.metadataPath, [...fixture.acceptedRows.slice(0, -1), { ...fixture.acceptedRows.at(-1),
+    ingestion: fixture.acceptedRows[1].ingestion }]);
+  reject();
+  fixture = prepare("batch-8", 0);
+  put(fixture.metadataPath, [...fixture.acceptedRows.slice(0, -1), { ...fixture.acceptedRows.at(-1),
+    sourceRecordDigest: "not-a-digest" }]);
+  reject();
+  fixture = prepare("batch-8", 0);
+  put(fixture.catalogPath, [...fixture.acceptedCourses.slice(0, -1), { ...fixture.acceptedCourses.at(-1),
+    url: fixture.acceptedCourses[1].url }]);
+  reject();
+  console.log("[check:authorized-ingestion] exact cloud writer cohorts and rejection cases PASS");
+};
+
 const main = async () => {
   testAcademySource();
   await testMicrosoftAcceptedRefresh();
@@ -670,6 +776,7 @@ const main = async () => {
   await testMicrosoftSource();
   const taskTemp = mkdtempSync(join(tmpdir(), "skillmvp-authorized-ingestion-"));
   try {
+    testCloudSnapshotValidator(join(taskTemp, "cloud-snapshot-validator"));
     testMicrosoftExactBatchCliPause(join(taskTemp, "microsoft-exact-batch-3"), "batch-3");
     testMicrosoftExactBatchCliPause(join(taskTemp, "microsoft-exact-batch-4"), "batch-4");
     testMicrosoftExactBatchCliPause(join(taskTemp, "microsoft-exact-batch-5"), "batch-5");
