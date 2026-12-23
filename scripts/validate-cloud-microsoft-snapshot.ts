@@ -1,22 +1,27 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { join } from "node:path";
 import {
   MICROSOFT_SOURCE_ID,
   MICROSOFT_REVISION,
+  MICROSOFT_POLICY,
   microsoftBatchPaths,
   microsoftCanonicalCourseUrl,
   microsoftExpectedUid,
 } from "./lib/microsoft-learn-source";
 
-const batch = "batch-6";
+assert.equal(process.argv.length, 4, "Expected workspace and exact cohort");
+const batch = process.argv[3];
+assert(batch === "batch-6" || batch === "batch-8", "Unrecognized writer cohort");
+const targetCount = batch === "batch-6" ? 20 : 22;
 const expected = new Map(
   microsoftBatchPaths(batch).map((slug) => [
     microsoftCanonicalCourseUrl(slug),
     microsoftExpectedUid(slug),
   ])
 );
-assert.equal(expected.size, 20);
+assert.equal(expected.size, targetCount);
 assert.equal(new Set(expected.values()).size, expected.size);
 assert(![...expected.values()].includes(undefined));
 const workspace = process.argv[2]!;
@@ -27,6 +32,18 @@ assert.equal(report.sourceId, MICROSOFT_SOURCE_ID);
 assert.equal(report.sourceRevision, MICROSOFT_REVISION);
 assert.equal(report.microsoftBatch, batch);
 assert.equal(report.sourcePaused, false);
+assert.equal(report.sourceMode, "live");
+assert.equal(report.asOf, new Date().toISOString().slice(0, 10));
+assert.equal(report.isolatedPublished, expected.size);
+assert.equal(report.normalized, expected.size);
+assert.equal(report.decisionGradeManifestChanged, false);
+assert.equal(report.seoOutputsChanged, false);
+const digest = (path: string) => createHash("sha256").update(readFileSync(path)).digest("hex");
+assert.deepEqual(report.productionDigests, {
+  catalog: digest("data/normalized/courses.json"),
+  metadata: digest("data/normalized/course-source-metadata.json"),
+  manifest: digest("data/decision-grade-manifest.json"),
+});
 assert.equal(report.discovered, expected.size);
 assert.equal(report.valid, expected.size);
 assert.equal(report.quarantined, 0);
@@ -39,10 +56,33 @@ type Evidence = {
   courseId: string;
   sourceUrl: string;
   publicationStatus: string;
+  sourceRevision?: string;
+  sourceRecordDigest?: string;
+  machineDecision?: { actor: string; policyId: string; policyVersion: string; candidateDigest: string; outcome: string };
   ingestion?: { sourceIdentity?: { sourceId: string; providerCourseId: string } };
 };
 const courses: Course[] = readJson("data/normalized/courses.json");
 const evidence: Evidence[] = readJson("data/normalized/course-source-metadata.json");
+const normalizedUrl = (value: string) => {
+  const url = new URL(value);
+  url.hash = "";
+  if (url.pathname !== "/") url.pathname = url.pathname.replace(/\/$/, "");
+  return url.toString();
+};
+const assertUniqueCatalog = (records: Course[], rows: Evidence[]) => {
+  assert.equal(new Set(records.map((record) => record.id)).size, records.length);
+  assert.equal(new Set(rows.map((row) => row.courseId)).size, rows.length);
+  assert.equal(new Set(records.map((record) => normalizedUrl(record.url))).size, records.length);
+  assert.equal(new Set(rows.map((row) => normalizedUrl(row.sourceUrl))).size, rows.length);
+  assert.deepEqual(new Set(records.map((record) => record.id)), new Set(rows.map((row) => row.courseId)));
+  const byId = new Map(rows.map((row) => [row.courseId, row]));
+  for (const record of records) assert.equal(normalizedUrl(record.url), normalizedUrl(byId.get(record.id)!.sourceUrl));
+  const identities = rows.flatMap((row) => row.ingestion?.sourceIdentity
+    ? [JSON.stringify([row.ingestion.sourceIdentity.sourceId, row.ingestion.sourceIdentity.providerCourseId])]
+    : []);
+  assert.equal(new Set(identities).size, identities.length);
+};
+assertUniqueCatalog(courses, evidence);
 const assertExactCohort = (records: Course[], rows: Evidence[]) => {
   assert.equal(records.length, expected.size);
   assert.equal(rows.length, expected.size);
@@ -60,23 +100,33 @@ const assertExactCohort = (records: Course[], rows: Evidence[]) => {
     assert.equal(row.publicationStatus, "published");
     assert.equal(row.ingestion?.sourceIdentity?.sourceId, MICROSOFT_SOURCE_ID);
     assert.equal(row.ingestion?.sourceIdentity?.providerCourseId, expected.get(course.url));
+    assert.equal(row.sourceRevision, MICROSOFT_REVISION);
+    assert.match(row.sourceRecordDigest ?? "", /^[0-9a-f]{64}$/);
+    assert.equal(row.machineDecision?.actor, MICROSOFT_POLICY.actor);
+    assert.equal(row.machineDecision?.policyId, MICROSOFT_POLICY.policyId);
+    assert.equal(row.machineDecision?.policyVersion, MICROSOFT_POLICY.policyVersion);
+    assert.equal(row.machineDecision?.outcome, "publish");
+    assert.match(row.machineDecision?.candidateDigest ?? "", /^[0-9a-f]{64}$/);
   }
   assert.equal(rowIds.size, 0);
 };
 const existing = courses.filter((course) => expected.has(course.url));
 if (existing.length === expected.size && report.isolatedInserted === 0) {
+  assert.equal(report.isolatedRefreshed + report.isolatedUnchanged, expected.size);
   const ids = new Set(existing.map((course) => course.id));
   assertExactCohort(existing, evidence.filter((row) => ids.has(row.courseId)));
   console.log("already-present");
 } else {
   assert.equal(existing.length, 0, "Partial overlap requires independent review");
+  assert.equal(batch, "batch-8", "Batch 6 is a no-op control only");
   assert.equal(report.isolatedInserted, expected.size);
+  assert.equal(report.isolatedRefreshed, 0);
+  assert.equal(report.isolatedUnchanged, 0);
   const stagedCourses: Course[] = readJson(join(workspace, "accepted", "courses.json"));
   const stagedEvidence: Evidence[] = readJson(join(workspace, "accepted", "course-source-metadata.json"));
   assert.deepEqual(stagedCourses.slice(0, courses.length), courses);
   assert.deepEqual(stagedEvidence.slice(0, evidence.length), evidence);
   assertExactCohort(stagedCourses.slice(courses.length), stagedEvidence.slice(evidence.length));
-  assert.equal(new Set(stagedCourses.map((course) => course.id)).size, stagedCourses.length);
-  assert.equal(new Set(stagedEvidence.map((row) => row.courseId)).size, stagedEvidence.length);
+  assertUniqueCatalog(stagedCourses, stagedEvidence);
   console.log("append-only");
 }

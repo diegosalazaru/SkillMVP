@@ -2,6 +2,20 @@ name: Prepare Microsoft Learn review branch
 
 on:
   workflow_dispatch:
+    inputs:
+      cohort:
+        description: Fixed registered cohort (batch-6 no-op control or batch-8 pilot)
+        type: choice
+        required: true
+        default: batch-6
+        options:
+          - batch-6
+          - batch-8
+      dry_run:
+        description: Validate without creating a branch or pull request
+        type: boolean
+        required: true
+        default: true
 
 permissions:
   contents: read
@@ -12,10 +26,18 @@ concurrency:
 
 jobs:
   snapshot:
-    if: github.repository == 'diegosalazaru/SkillMVP' && github.ref == 'refs/heads/main'
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.repository == 'diegosalazaru/SkillMVP' &&
+      github.repository_id == '1140024159' &&
+      github.ref == 'refs/heads/main' &&
+      (github.actor_id == '67016611' || github.actor_id == '256647503') &&
+      github.triggering_actor == github.actor &&
+      github.run_attempt == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     outputs:
+      cohort: ${{ steps.snapshot.outputs.cohort }}
       ready: ${{ steps.snapshot.outputs.ready }}
       digest: ${{ steps.snapshot.outputs.digest }}
       artifact_id: ${{ steps.upload.outputs.artifact-id }}
@@ -40,8 +62,15 @@ jobs:
         shell: bash
         env:
           SKILLMVP_MS_LEARN_GITHUB_PILOT_AUTHORIZED: "1"
+          COHORT: ${{ inputs.cohort }}
         run: |
           set -euo pipefail
+          case "$COHORT" in
+            batch-6) limit=20 ;;
+            batch-8) limit=22 ;;
+            *) echo 'Unrecognized cohort'; exit 1 ;;
+          esac
+          printf 'cohort=%s\n' "$COHORT" >> "$GITHUB_OUTPUT"
           mkdir -p data/staging
           workspace="$(mktemp -d data/staging/cloud-review.XXXXXXXX)"
           evidence="$workspace/exports/report.json"
@@ -49,13 +78,14 @@ jobs:
           sha256sum data/normalized/courses.json data/normalized/course-source-metadata.json data/decision-grade-manifest.json > "$RUNNER_TEMP/catalog-before.sha256"
           trap 'sha256sum --check --status "$RUNNER_TEMP/catalog-before.sha256" || { echo "Protected files changed"; exit 1; }' EXIT
 
-          pnpm run:authorized-ingestion -- --source microsoft-learn-github --microsoft-batch batch-6 --limit 20 --live --workspace "$workspace" --evidence-output "$evidence" > "$RUNNER_TEMP/microsoft-staging.log"
-          result="$(pnpm exec tsx scripts/validate-cloud-microsoft-snapshot.ts "$workspace")"
+          pnpm run:authorized-ingestion -- --source microsoft-learn-github --microsoft-batch "$COHORT" --limit "$limit" --live --workspace "$workspace" --evidence-output "$evidence" > "$RUNNER_TEMP/microsoft-staging.log"
+          result="$(pnpm exec tsx scripts/validate-cloud-microsoft-snapshot.ts "$workspace" "$COHORT")"
           if [[ "$result" == "already-present" ]]; then
-            printf 'Batch already present; no branch created.\n' >> "$GITHUB_STEP_SUMMARY"
+            printf '%s: %s exact records already present; no branch created.\n' "$COHORT" "$limit" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          [[ "$result" == "append-only" ]]
+          [[ "$result" == "append-only" && "$COHORT" == "batch-8" ]]
+          printf '%s: %s exact new records; append-only snapshot validated, no production writes.\n' "$COHORT" "$limit" >> "$GITHUB_STEP_SUMMARY"
           printf 'ready=true\n' >> "$GITHUB_OUTPUT"
 
           mkdir "$RUNNER_TEMP/review-snapshot"
@@ -72,16 +102,30 @@ jobs:
           retention-days: 1
 
   review_branch:
-    if: needs.snapshot.outputs.ready == 'true' && github.repository == 'diegosalazaru/SkillMVP' && github.ref == 'refs/heads/main'
+    if: >-
+      needs.snapshot.outputs.ready == 'true' &&
+      needs.snapshot.outputs.cohort == 'batch-8' &&
+      inputs.dry_run == false &&
+      vars.SKILLMVP_CATALOG_APP_ENABLED == 'true' &&
+      github.event_name == 'workflow_dispatch' &&
+      github.repository == 'diegosalazaru/SkillMVP' &&
+      github.repository_id == '1140024159' &&
+      github.ref == 'refs/heads/main' &&
+      (github.actor_id == '67016611' || github.actor_id == '256647503') &&
+      github.triggering_actor == github.actor &&
+      github.run_attempt == '1'
     needs: snapshot
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    environment: catalog-pr-writer
     permissions:
-      contents: write
+      contents: read
+      pull-requests: read
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: ${{ github.sha }}
+          persist-credentials: false
 
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
@@ -90,15 +134,16 @@ jobs:
           merge-multiple: true
           path: ${{ runner.temp }}/review-snapshot
 
-      - name: Push only a fresh review branch
+      - name: Validate artifact, current base, and repository rules before authentication
         shell: bash
         env:
           EXPECTED_DIGEST: ${{ needs.snapshot.outputs.digest }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           [[ "$GITHUB_RUN_ID" =~ ^[0-9]+$ && "$GITHUB_RUN_ATTEMPT" =~ ^[0-9]+$ ]]
           [[ "$EXPECTED_DIGEST" =~ ^[0-9a-f]{64}$ ]]
-          branch="catalog-review/mslearn-batch-6-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          branch="catalog-review/mslearn-batch-8-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           ref="refs/heads/$branch"
           snapshot="$RUNNER_TEMP/review-snapshot"
           [[ "$(find "$snapshot" -mindepth 1 | wc -l)" -eq 2 ]] || { echo "Expected exactly two flat snapshot files"; exit 1; }
@@ -108,14 +153,8 @@ jobs:
           (cd "$snapshot" && sha256sum courses.json course-source-metadata.json > "$RUNNER_TEMP/catalog-snapshot.sha256")
           [[ "$(sha256sum "$RUNNER_TEMP/catalog-snapshot.sha256" | cut -d ' ' -f 1)" == "$EXPECTED_DIGEST" ]]
 
-          curl --fail --silent --show-error --max-time 10 \
-            https://api.github.com/repos/diegosalazaru/SkillMVP/rules/branches/main |
-            jq -e 'any(.[]; .type == "pull_request") and
-              any(.[]; .type == "non_fast_forward") and any(.[]; .type == "deletion") and
-              ([.[] | select(.type == "required_status_checks") | .parameters.required_status_checks[]] |
-               any(.[]; .context == "validate" and .integration_id == 15368) and
-               any(.[]; .context == "classify-pr" and .integration_id == 15368) and
-               any(.[]; .context == "Vercel" and .integration_id == 8329))' > /dev/null
+          gh api --paginate --slurp 'repos/diegosalazaru/SkillMVP/rules/branches/main?per_page=100' |
+            node scripts/check-cloud-writer-rules.mjs
 
           assert_main() {
             local current
@@ -126,7 +165,61 @@ jobs:
           [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
           [[ -z "$(git status --porcelain)" ]]
           [[ -z "$(git ls-remote origin "$ref")" ]]
-          git push origin "$GITHUB_SHA:$ref"
+          [[ "$(git remote get-url origin)" == 'https://github.com/diegosalazaru/SkillMVP' || "$(git remote get-url origin)" == 'https://github.com/diegosalazaru/SkillMVP.git' ]]
+          gh api --paginate --slurp 'repos/diegosalazaru/SkillMVP/pulls?state=open&per_page=100' | jq -e 'all(.[][]; (.head.ref | startswith("catalog-review/mslearn-batch-8-")) | not)' >/dev/null
+
+      - name: Mint repository-only GitHub App token
+        id: app
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        with:
+          client-id: ${{ vars.SKILLMVP_CATALOG_APP_CLIENT_ID }}
+          private-key: ${{ secrets.SKILLMVP_CATALOG_APP_PRIVATE_KEY }}
+          owner: diegosalazaru
+          repositories: SkillMVP
+          permission-contents: write
+          permission-pull-requests: write
+          skip-token-revoke: false
+
+      - name: Push only a fresh review branch and open a draft PR
+        shell: bash
+        env:
+          APP_TOKEN: ${{ steps.app.outputs.token }}
+          EXPECTED_DIGEST: ${{ needs.snapshot.outputs.digest }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_RUN_ID" =~ ^[0-9]+$ && "$GITHUB_RUN_ATTEMPT" == '1' ]]
+          [[ "$EXPECTED_DIGEST" =~ ^[0-9a-f]{64}$ && -n "$APP_TOKEN" ]]
+          branch="catalog-review/mslearn-batch-8-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          ref="refs/heads/$branch"
+          snapshot="$RUNNER_TEMP/review-snapshot"
+          [[ "$(git remote get-url origin)" == 'https://github.com/diegosalazaru/SkillMVP' || "$(git remote get-url origin)" == 'https://github.com/diegosalazaru/SkillMVP.git' ]]
+          [[ "$(find "$snapshot" -mindepth 1 | wc -l)" -eq 2 ]]
+          for file in courses.json course-source-metadata.json; do
+            [[ -f "$snapshot/$file" && ! -L "$snapshot/$file" ]]
+          done
+          (cd "$snapshot" && sha256sum courses.json course-source-metadata.json > "$RUNNER_TEMP/catalog-snapshot.sha256")
+          [[ "$(sha256sum "$RUNNER_TEMP/catalog-snapshot.sha256" | cut -d ' ' -f 1)" == "$EXPECTED_DIGEST" ]]
+          GH_TOKEN="$APP_TOKEN" gh api /installation/repositories | jq -e '.total_count == 1 and (.repositories | length == 1) and .repositories[0].id == 1140024159' >/dev/null
+          askpass="$(mktemp "$RUNNER_TEMP/catalog-askpass.XXXXXXXX")"
+          trap 'rm -f -- "$askpass"' EXIT
+          cat > "$askpass" <<'ASKPASS'
+          #!/bin/sh
+          case "$1" in
+            *Username*) printf '%s\n' x-access-token ;;
+            *Password*) printf '%s\n' "$APP_TOKEN" ;;
+            *) exit 1 ;;
+          esac
+          ASKPASS
+          chmod 700 "$askpass"
+          export GIT_ASKPASS="$askpass" GIT_TERMINAL_PROMPT=0
+          assert_main() {
+            [[ "$(git ls-remote --exit-code origin refs/heads/main | cut -f 1)" == "$GITHUB_SHA" ]]
+          }
+          assert_main
+          [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          [[ -z "$(git status --porcelain)" ]]
+          [[ -z "$(git ls-remote origin "$ref")" ]]
+          git -c credential.helper= -c core.hooksPath=/dev/null push origin "$GITHUB_SHA:$ref"
           [[ "$(git ls-remote --exit-code origin "$ref" | cut -f 1)" == "$GITHUB_SHA" ]]
 
           cp "$snapshot/courses.json" "$snapshot/course-source-metadata.json" data/normalized/
@@ -134,10 +227,14 @@ jobs:
           git diff --cached --check
           expected=$'data/normalized/course-source-metadata.json\ndata/normalized/courses.json'
           [[ "$(git diff --cached --name-only)" == "$expected" ]]
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Stage reviewed Microsoft Learn batch 6 snapshot'
+          git -c core.hooksPath=/dev/null -c user.name='SkillMVP catalog writer' -c user.email='catalog-writer@users.noreply.github.com' commit -m 'Stage reviewed Microsoft Learn batch 8 snapshot'
           [[ "$(git rev-parse HEAD^)" == "$GITHUB_SHA" ]]
           assert_main
           [[ "$(git ls-remote --exit-code origin "$ref" | cut -f 1)" == "$GITHUB_SHA" ]]
-          git push origin "HEAD:$ref"
+          git -c credential.helper= -c core.hooksPath=/dev/null push origin "HEAD:$ref"
           [[ "$(git ls-remote --exit-code origin "$ref" | cut -f 1)" == "$(git rev-parse HEAD)" ]]
-          printf 'Review branch: `%s`. Open a draft PR independently; do not merge without normal checks and review.\n' "$branch" >> "$GITHUB_STEP_SUMMARY"
+          assert_main
+          head="$(git rev-parse HEAD)"
+          pr="$(GH_TOKEN="$APP_TOKEN" gh api --method POST repos/diegosalazaru/SkillMVP/pulls -f title='Stage Microsoft Learn batch 8 listing snapshot' -f head="$branch" -f base=main -F draft=true -f body="Append-only 22-record batch-8 snapshot; source revision 78abb8f2a6376c3d3448acb24722bf3800a77420; run $GITHUB_RUN_ID; base $GITHUB_SHA; snapshot digest $EXPECTED_DIGEST. Independent review and exact-head CI, PR Policy and Vercel required.")"
+          jq -e --arg head "$head" --arg branch "$branch" --arg base "$GITHUB_SHA" '.draft == true and .merged == false and .state == "open" and .head.sha == $head and .head.ref == $branch and .base.ref == "main" and .base.sha == $base' <<< "$pr" >/dev/null
+          printf 'Draft review PR #%s. Independent review and normal checks required.\n' "$(jq -r '.number' <<< "$pr")" >> "$GITHUB_STEP_SUMMARY"
