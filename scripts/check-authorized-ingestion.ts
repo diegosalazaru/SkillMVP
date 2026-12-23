@@ -770,6 +770,9 @@ const testCloudSnapshotValidator = (root: string) => {
 };
 
 const main = async () => {
+  const ruleTest = spawnSync(process.execPath, [resolve("scripts/check-cloud-writer-rules.mjs"), "--self-test"], { encoding: "utf8" });
+  assert.equal(ruleTest.status, 0, ruleTest.stderr);
+  console.log(ruleTest.stdout.trim());
   testAcademySource();
   await testMicrosoftAcceptedRefresh();
   await testMicrosoftBatchSelection();
