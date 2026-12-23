@@ -153,14 +153,8 @@ jobs:
           (cd "$snapshot" && sha256sum courses.json course-source-metadata.json > "$RUNNER_TEMP/catalog-snapshot.sha256")
           [[ "$(sha256sum "$RUNNER_TEMP/catalog-snapshot.sha256" | cut -d ' ' -f 1)" == "$EXPECTED_DIGEST" ]]
 
-          curl --fail --silent --show-error --max-time 10 \
-            https://api.github.com/repos/diegosalazaru/SkillMVP/rules/branches/main |
-            jq -e 'any(.[]; .type == "pull_request") and
-              any(.[]; .type == "non_fast_forward") and any(.[]; .type == "deletion") and
-              ([.[] | select(.type == "required_status_checks") | .parameters.required_status_checks[]] |
-               any(.[]; .context == "validate" and .integration_id == 15368) and
-               any(.[]; .context == "classify-pr" and .integration_id == 15368) and
-               any(.[]; .context == "Vercel" and .integration_id == 8329))' > /dev/null
+          gh api --paginate --slurp 'repos/diegosalazaru/SkillMVP/rules/branches/main?per_page=100' |
+            node scripts/check-cloud-writer-rules.mjs
 
           assert_main() {
             local current
