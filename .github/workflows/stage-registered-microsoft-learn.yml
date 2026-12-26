@@ -86,6 +86,7 @@ jobs:
           const read = (dir, name) => JSON.parse(fs.readFileSync(path.join(dir, name), "utf8"));
           const reports = [read(artifact, "first-report.json"), read(artifact, "replay-report.json")];
           assert.notEqual(reports[0].runId, reports[1].runId);
+          assert.equal(reports[0].asOf, reports[1].asOf);
           const replay = read(workspace, "accepted/course-source-metadata.json");
           const first = read(artifact, "course-source-metadata.json");
           assert.deepEqual(first.map(r => [r.courseId, r.sourceRecordDigest]), replay.map(r => [r.courseId, r.sourceRecordDigest]));
