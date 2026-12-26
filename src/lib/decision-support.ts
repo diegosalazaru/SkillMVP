@@ -65,6 +65,23 @@ export const getActionablePricingOptions = (course: Course) =>
     ? (course.pricingOptions ?? []).filter(isActionablePricingOption)
     : [];
 
+// Compare destination identity without rewriting the original provider href.
+const pricingDestinationKey = (value: string) => {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" || url.protocol === "http:" ? url.href : value.trim();
+  } catch {
+    return value.trim();
+  }
+};
+
+export const getDistinctPricingAction = (course: Course): PricingOption | null => {
+  const providerDestination = pricingDestinationKey(course.externalUrl);
+  return getActionablePricingOptions(course).find(
+    (option) => pricingDestinationKey(option.actionUrl) !== providerDestination
+  ) ?? null;
+};
+
 const academyTrainingAccess = {
   label: "Free access to Academy training materials",
   note: "Certificate and exam terms are not verified; free access does not establish a credential."
