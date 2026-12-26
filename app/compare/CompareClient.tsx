@@ -119,7 +119,9 @@ const PricingCommitmentCard = ({ course }: { course: Course }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() =>
-                  trackOutboundCourseClick(course, EXTERNAL_PROVIDER_CONTEXT.compare)
+                  trackOutboundCourseClick(course, EXTERNAL_PROVIDER_CONTEXT.compare, {
+                    kind: "pricing", destinationUrl: option.actionUrl
+                  })
                 }
                 aria-label={`Open ${option.scope} pricing option for ${course.title}`}
                 className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-600"
