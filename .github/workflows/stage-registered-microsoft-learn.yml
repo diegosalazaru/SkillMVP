@@ -1,0 +1,115 @@
+name: Stage registered Microsoft Learn cohorts
+
+on:
+  workflow_dispatch:
+    inputs:
+      cohort:
+        description: Fixed registered staging-only cohort
+        type: choice
+        required: true
+        default: batch-9
+        options:
+          - batch-9
+          - batch-10
+          - batch-11
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stage-registered-microsoft-learn
+  cancel-in-progress: false
+
+jobs:
+  stage:
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.repository == 'diegosalazaru/SkillMVP' &&
+      github.repository_id == '1140024159' &&
+      github.ref == 'refs/heads/main' &&
+      github.actor_id == '256647503' &&
+      github.triggering_actor == github.actor &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          version: 10
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "lts/*"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Stage and replay one exact registered cohort
+        shell: bash
+        env:
+          SKILLMVP_MS_LEARN_GITHUB_PILOT_AUTHORIZED: "1"
+          COHORT: ${{ inputs.cohort }}
+        run: |
+          set -euo pipefail
+          case "$COHORT" in
+            batch-9|batch-10|batch-11) limit=22 ;;
+            *) echo 'Unrecognized cohort'; exit 1 ;;
+          esac
+          [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          [[ -z "$(git status --porcelain)" ]]
+          mkdir -p data/staging
+          workspace="$(mktemp -d data/staging/cloud-registered.XXXXXXXX)"
+          mkdir "$workspace/exports"
+          artifact="$RUNNER_TEMP/registered-snapshot"
+          mkdir "$artifact"
+          sha256sum data/normalized/courses.json data/normalized/course-source-metadata.json data/decision-grade-manifest.json > "$artifact/production-before.sha256"
+          trap 'sha256sum --check --status "$artifact/production-before.sha256" || { echo "Protected files changed"; exit 1; }' EXIT
+          stage() {
+            pnpm run:authorized-ingestion -- --source microsoft-learn-github --microsoft-batch "$COHORT" --limit "$limit" --live --workspace "$workspace" --evidence-output "$workspace/exports/$1" > "$RUNNER_TEMP/staging-$1.log"
+            sha256sum --check --status "$artifact/production-before.sha256"
+          }
+          stage report.json
+          [[ "$(pnpm exec tsx scripts/validate-cloud-microsoft-snapshot.ts "$workspace" "$COHORT" registered-first)" == "append-only" ]]
+          cp "$workspace/accepted/courses.json" "$workspace/accepted/course-source-metadata.json" "$artifact/"
+          cp "$workspace/exports/report.json" "$artifact/first-report.json"
+          stage replay.json
+          [[ "$(pnpm exec tsx scripts/validate-cloud-microsoft-snapshot.ts "$workspace" "$COHORT" registered-replay)" == "replay-unchanged" ]]
+          cmp "$artifact/courses.json" "$workspace/accepted/courses.json"
+          cp "$workspace/exports/replay.json" "$artifact/replay-report.json"
+          node --input-type=commonjs - "$workspace" "$artifact" <<'NODE'
+          const fs = require("node:fs");
+          const path = require("node:path");
+          const assert = require("node:assert/strict");
+          const [workspace, artifact] = process.argv.slice(2);
+          const read = (dir, name) => JSON.parse(fs.readFileSync(path.join(dir, name), "utf8"));
+          const reports = [read(artifact, "first-report.json"), read(artifact, "replay-report.json")];
+          assert.notEqual(reports[0].runId, reports[1].runId);
+          const replay = read(workspace, "accepted/course-source-metadata.json");
+          const first = read(artifact, "course-source-metadata.json");
+          assert.deepEqual(first.map(r => [r.courseId, r.sourceRecordDigest]), replay.map(r => [r.courseId, r.sourceRecordDigest]));
+          for (const [index, report] of reports.entries()) {
+            assert.match(report.runId, /^[a-zA-Z0-9-]+$/);
+            const dir = path.join(workspace, "runs", report.runId);
+            const label = index === 0 ? "first" : "replay";
+            assert.deepEqual(read(dir, "report.json"), report);
+            for (const filename of ["audit.json", "promotion-receipt.json", "candidates.json"]) {
+              fs.copyFileSync(path.join(dir, filename), path.join(artifact, `${label}-${filename}`));
+            }
+          }
+          fs.writeFileSync(path.join(artifact, "context.json"), JSON.stringify({
+            repository: process.env.GITHUB_REPOSITORY, commit: process.env.GITHUB_SHA,
+            runId: process.env.GITHUB_RUN_ID, runAttempt: process.env.GITHUB_RUN_ATTEMPT,
+            cohort: process.env.COHORT, validatedAt: new Date().toISOString()
+          }, null, 2) + "\n");
+          NODE
+          (cd "$artifact" && sha256sum *.json production-before.sha256 > snapshot.sha256)
+          printf "%s: 22 first inserts, 22 replay refreshes, zero factual changes and no production writes. Independent review required.\n" "$COHORT" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: microsoft-registered-staging-${{ inputs.cohort }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/registered-snapshot/
+          if-no-files-found: error
+          retention-days: 1
