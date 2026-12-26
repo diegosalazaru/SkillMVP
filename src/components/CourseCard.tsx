@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Course } from "@/types/course";
 import { useCompareSelection } from "@/contexts/CompareSelectionContext";
-import { getActionablePricingOptions } from "@/lib/decision-support";
+import { getDistinctPricingAction } from "@/lib/decision-support";
 import { trackOutboundCourseClick } from "@/lib/outbound-tracking";
 import {
   EXTERNAL_PROVIDER_CONTEXT,
@@ -17,7 +17,7 @@ type CourseCardProps = {
 
 export const CourseCard = ({ course }: CourseCardProps) => {
   const { toggle, isSelected, selectedIds } = useCompareSelection();
-  const primaryPricingOption = getActionablePricingOptions(course)[0] ?? null;
+  const primaryPricingOption = getDistinctPricingAction(course);
   const selected = isSelected(course.id);
   const atLimit = selectedIds.length >= 2;
   const durationLabel = course.durationText.toLowerCase();
@@ -99,6 +99,9 @@ export const CourseCard = ({ course }: CourseCardProps) => {
             href={primaryPricingOption.actionUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackOutboundCourseClick(course, EXTERNAL_PROVIDER_CONTEXT.card, {
+              kind: "pricing", destinationUrl: primaryPricingOption.actionUrl
+            })}
             aria-label={`Open verified pricing path for ${course.title}: ${primaryPricingOption.scope}`}
             className="flex min-h-11 w-full items-center justify-center rounded-xl border border-blue-200 bg-blue-50 px-4 py-2.5 text-center text-sm font-semibold text-blue-800 transition hover:border-blue-300 hover:bg-blue-100"
           >
