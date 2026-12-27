@@ -1,0 +1,160 @@
+{
+  "batchId": "dr-chuck-manual-py4e-2026-12-27",
+  "receivedAt": "2026-12-27T20:50:43Z",
+  "candidates": [
+    {
+      "candidateId": "dr-chuck-manual:PY4E",
+      "proposedCourseId": "dr-chuck-py4e",
+      "sourceIdentity": {
+        "sourceId": "dr-chuck-manual",
+        "providerCourseId": "PY4E"
+      },
+      "platform": "Dr. Chuck",
+      "provider": "Charles R. Severance",
+      "canonicalSourceUrl": "https://www.py4e.com/",
+      "discoveredAt": "2026-12-27",
+      "observedAt": "2026-12-27",
+      "course": {
+        "id": "dr-chuck-py4e",
+        "title": "Python for Everybody",
+        "platform": "Dr. Chuck",
+        "url": "https://www.py4e.com/",
+        "skillSlug": "python",
+        "level": "beginner",
+        "durationHours": null,
+        "language": "unknown",
+        "priceModel": "free",
+        "priceAmount": 0,
+        "currency": "USD",
+        "priceInterval": null,
+        "rating": null,
+        "reviewCount": null,
+        "certificate": null,
+        "lastUpdatedAt": null,
+        "shortDescription": null,
+        "syllabusBullets": [],
+        "prerequisitesBullets": [],
+        "source": "manual"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "sourceUrl": "https://www.py4e.com/",
+          "observedAt": "2026-12-27"
+        },
+        {
+          "field": "platform",
+          "sourceUrl": "https://www.py4e.com/",
+          "observedAt": "2026-12-27"
+        },
+        {
+          "field": "sourceUrl",
+          "sourceUrl": "https://www.py4e.com/",
+          "observedAt": "2026-12-27"
+        },
+        {
+          "field": "availability",
+          "sourceUrl": "https://www.py4e.com/",
+          "observedAt": "2026-12-27"
+        },
+        {
+          "field": "pricingOptions",
+          "sourceUrl": "https://www.py4e.com/",
+          "observedAt": "2026-12-27"
+        },
+        {
+          "field": "level",
+          "sourceUrl": "https://www.py4e.com/lessons",
+          "observedAt": "2026-12-27",
+          "note": "The official course states it serves people without prior programming experience."
+        },
+        {
+          "field": "documentedFit",
+          "sourceUrl": "https://www.py4e.com/lessons",
+          "observedAt": "2026-12-27",
+          "note": "Introductory programming fundamentals through web data and databases."
+        }
+      ],
+      "pricingEvidence": [
+        {
+          "id": "dr-chuck-py4e-free",
+          "model": "free",
+          "amount": 0,
+          "currency": "USD",
+          "normalizedUsdAmount": 0,
+          "qualifier": "exact",
+          "cadence": "other",
+          "scope": "Free self-paced course access",
+          "normalizationBasis": "provider_published_usd",
+          "actionUrl": "https://www.py4e.com/",
+          "evidenceUrls": [
+            "https://www.py4e.com/",
+            "https://www.py4e.com/lessons"
+          ],
+          "observedAt": "2026-12-27",
+          "referenceMarket": null,
+          "accessContext": "public_provider_page",
+          "conditions": "Self-paced course access is free. Sign in for the gradebook, autograded assignments and badges; external certificate offerings are separate and their costs are not asserted."
+        }
+      ],
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://www.py4e.com/",
+          "https://www.py4e.com/lessons"
+        ],
+        "observedAt": "2026-12-27"
+      },
+      "sourceMetadata": {
+        "courseId": "dr-chuck-py4e",
+        "sourceUrl": "https://www.py4e.com/",
+        "sourceType": "official_provider_page",
+        "verificationStatus": "partially_verified",
+        "publicationStatus": "published",
+        "lastVerifiedAt": "2026-12-27",
+        "verifiedFields": {
+          "title": true,
+          "platform": true,
+          "sourceUrl": true,
+          "availability": true,
+          "price": true,
+          "pricingOptions": true,
+          "level": true,
+          "certificate": false,
+          "duration": false,
+          "language": false,
+          "rating": false,
+          "reviewCount": false
+        },
+        "attribution": {
+          "creator": "Charles R. Severance",
+          "sourceUrl": "https://www.py4e.com/",
+          "syllabusUrl": "https://www.py4e.com/lessons",
+          "rightsUrl": "https://www.py4e.com/",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "changes": "Selected and normalized first-party listing facts only; no source media, third-party content or assessments reproduced."
+        },
+        "notes": "One independent open course. Badges are not a certificate. No external credential price, language, duration or commercial relationship is inferred.",
+        "documentedFit": {
+          "scope": "Introductory Python programming; programming basics, web data and databases.",
+          "startingPoint": "No prior programming background needed.",
+          "sourceUrl": "https://www.py4e.com/lessons"
+        },
+        "listingEvidence": {
+          "observedOn": "2026-12-27",
+          "course": {
+            "url": "https://www.py4e.com/",
+            "httpStatus": 200,
+            "sha256": "545cedb4d2536d52538c892c32e9d4d970ef402828a2f4fe472ee6ac1b716137"
+          },
+          "syllabus": {
+            "url": "https://www.py4e.com/lessons",
+            "httpStatus": 200,
+            "sha256": "5da793db403ed56e30a90ebb97b2cebae07dcc43e9f6dbb8c71f9f2e68081de3"
+          }
+        }
+      }
+    }
+  ]
+}

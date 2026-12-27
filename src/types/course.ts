@@ -1,4 +1,5 @@
 import type { SaylorListing } from "../lib/saylor-listing";
+import type { DrChuckListing } from "../lib/dr-chuck-listing";
 
 export type Course = {
   id: string;
@@ -11,7 +12,8 @@ export type Course = {
     | "edX"
     | "Pluralsight"
     | "data.europa academy"
-    | "Saylor University";
+    | "Saylor University"
+    | "Dr. Chuck";
   skillTags: string[];
   level: "Beginner" | "Intermediate" | "Advanced" | "Mixed" | "Unknown";
   priceModel: "free" | "paid_once" | "subscription" | "unknown";
@@ -76,6 +78,7 @@ export type Course = {
   }>;
   externalUrl: string;
   saylorListing?: SaylorListing;
+  drChuckListing?: DrChuckListing;
   verifiedFields?: Partial<
     Record<
       | "platform"

@@ -14,6 +14,11 @@ import saylorDataTopics from "../docs/issue-135-saylor-manual-data-topics.json";
 import saylorBus250 from "../docs/issue-135-saylor-manual-bus250.json";
 import saylorSeven from "../docs/issue-135-saylor-manual-seven.json";
 import { CourseSchema } from "../src/lib/schema/course";
+import { resolveDrChuckListing, DR_CHUCK_PLATFORM, PY4E_PRICE_LABEL, PY4E_ID } from "../src/lib/dr-chuck-listing";
+import { DrChuckCourseDisclosure } from "../app/courses/[courseId]/DrChuckCourseDisclosure";
+import py4eFixture from "../docs/issue-135-dr-chuck-manual-pilot.json";
+import { getCourseDecisionSummary, getPairDecisionReadiness, getPendingDataRisks, buildComparisonRows } from "../src/lib/decision-support";
+import type { Course as RuntimeCourse } from "../src/types/course";
 import { resolveSaylorListing } from "../src/lib/saylor-listing";
 import { ingestCandidateInput, markCandidatesReviewed } from "./lib/candidate-pipeline";
 import { generateMetadata as generateSkillMetadata } from "../app/skills/[skillSlug]/page";
@@ -484,3 +489,79 @@ for (const { id, platform } of courses) {
 console.log(
   `[check:publication-boundary] PASS — ${rawCourseIds.length} audited records, ${runtimeCourseIds.length} published courses, ${sourceBlockedIds.length} deliberate 404s, ${generatedSeoPages.length} noindex templates, and ${sitemapUrls.length} sitemap URLs verified.`
 );
+
+const py4eAsOf = py4eFixture.receivedAt.slice(0,10);
+const py4eReviewed = markCandidatesReviewed(ingestCandidateInput(py4eFixture),{
+  asOf:py4eAsOf, reviewedAt:py4eAsOf,
+  candidateIds:[py4eFixture.candidates[0].candidateId],
+  note:"Synthetic guard regression only; not a publication decision."
+});
+const py4eRecord = py4eReviewed.candidates[0];
+const py4eCourse = CourseSchema.parse(py4eRecord.course);
+const py4eProof = {
+  ...py4eRecord.sourceMetadata,
+  ingestionCandidateId:py4eRecord.candidateId,
+  humanReview:py4eRecord.humanReview,
+  pricingEvidence:py4eRecord.pricingEvidence,
+  fieldEvidence:py4eRecord.fieldEvidence,
+  ingestion:{
+    batchId:py4eReviewed.batchId,
+    sourceIdentity:py4eRecord.sourceIdentity,
+    platform:py4eRecord.platform,
+    provider:py4eRecord.provider,
+    discoveredAt:py4eRecord.discoveredAt,
+    observedAt:py4eRecord.observedAt,
+    availability:py4eRecord.availability
+  }
+};
+const py4eCredit = resolveDrChuckListing(py4eCourse,[py4eCourse],[py4eProof]);
+assert.ok(py4eCredit);
+const py4eHtml = renderToStaticMarkup(DrChuckCourseDisclosure({listing:py4eCredit}));
+assert.match(py4eHtml,/Charles R\. Severance/);
+assert.match(py4eHtml,/CC BY 4\.0/);
+assert.match(py4eHtml,/Free course access/);
+assert.match(py4eHtml,/external certificate offerings are separate/);
+assert.match(py4eHtml,/does not imply endorsement/);
+for (const href of [py4eCourse.url,py4eCredit.syllabusUrl,py4eCredit.licenseUrl]) assert.ok(py4eHtml.includes('href="'+href+'"'));
+assert.equal(resolveDrChuckListing(py4eCourse,[py4eCourse],[]),false);
+assert.equal(resolveDrChuckListing(py4eCourse,[py4eCourse,py4eCourse],[py4eProof]),false);
+assert.equal(resolveDrChuckListing(py4eCourse,[py4eCourse],[py4eProof,py4eProof]),false);
+assert.equal(resolveDrChuckListing(py4eCourse,[py4eCourse,{...py4eCourse,id:"other",url:"https://umsi.py4e.com/"}],[py4eProof]),false);
+for (const delta of [
+  {humanReview:undefined},{attribution:undefined},{listingEvidence:undefined},{pricingEvidence:[]},
+  {publicationStatus:"source_blocked"},{verificationStatus:"pending"},
+  {sourceUrl:"https://www.py4e.com.example.org/"},
+  {verifiedFields:{...py4eProof.verifiedFields,certificate:true}},
+  {ingestion:{...py4eProof.ingestion,sourceIdentity:{sourceId:"dr-chuck-manual",providerCourseId:"PG4E"}}}
+]) assert.equal(resolveDrChuckListing(py4eCourse,[py4eCourse],[{...py4eProof,...delta}]),false);
+for (const delta of [
+  {title:"Another course"},{url:"https://umsi.py4e.com/"},{platform:"Coursera"},
+  {certificate:true},{durationHours:25},{skillSlug:"frontend"},{priceAmount:1},
+  {id:"dr-chuck-pg4e",url:"https://www.pg4e.com/"}
+]) assert.equal(resolveDrChuckListing({...py4eCourse,...delta},[py4eCourse],[py4eProof]),false);
+const py4eRelabel = {...py4eCourse,id:"ordinary-py4e-alias",platform:"Coursera"};
+assert.equal(resolveDrChuckListing(py4eRelabel,[py4eRelabel],[]),false);
+const py4eMetadataOnly = {courseId:"metadata-py4e",ingestion:{sourceIdentity:{sourceId:"dr-chuck-manual"}}};
+const py4eUnrelated = {...py4eRelabel,id:"metadata-py4e",url:"https://www.coursera.org/learn/example"};
+assert.equal(resolveDrChuckListing(py4eUnrelated,[py4eUnrelated],[py4eMetadataOnly]),false);
+assert.equal(resolveDrChuckListing(py4eUnrelated,[py4eUnrelated],[]),undefined);
+const py4eIndexability = buildCourseDetailIndexability([py4eMetadataOnly],[py4eCourse,py4eRelabel]);
+for (const id of [PY4E_ID,py4eRelabel.id,py4eMetadataOnly.courseId,"dr-chuck-not-approved"]) assert.equal(py4eIndexability(id),false);
+assert.equal(py4eIndexability("unrelated"),true);
+assert.equal(isPublishedCourseId(PY4E_ID),false,"Canary does not add an accepted course");
+assert.ok(!sitemapUrls.includes(SITE_URL+"/courses/"+PY4E_ID));
+assert.ok(!decisionGradeManifest.approvedCourseIds.some((id)=>id===PY4E_ID));
+const runtimePy4e:RuntimeCourse = {
+  ...py4eCourse, platform:DR_CHUCK_PLATFORM, level:"Beginner",skillTags:["python"],
+  priceText:PY4E_PRICE_LABEL,durationText:"Duration pending verification",externalUrl:py4eCourse.url,
+  drChuckListing:py4eCredit,verifiedFields:py4eProof.verifiedFields
+};
+assert.ok(getCourseDecisionSummary(runtimePy4e).known.some((line)=>line.includes(PY4E_PRICE_LABEL)));
+const pairedSaylor = courses.find(({id})=>id==="saylor-university-cs105");
+assert.ok(pairedSaylor);
+assert.equal(getPairDecisionReadiness(runtimePy4e,pairedSaylor).pricingReady,false);
+assert.equal(getPairDecisionReadiness(runtimePy4e,pairedSaylor).passes,false);
+assert.ok(getPendingDataRisks([runtimePy4e,pairedSaylor]).some((line)=>line.includes("Free PY4E course access")));
+assert.ok(!getPendingDataRisks([runtimePy4e,pairedSaylor]).some((line)=>line.includes("actionable current amount")));
+assert.ok(buildComparisonRows(runtimePy4e,pairedSaylor).some((row)=>row.label==="Training access and pricing"));
+console.log("[check:publication-boundary] PY4E synthetic attribution and disclosure PASS; 0 new public courses.");

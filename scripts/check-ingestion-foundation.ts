@@ -627,3 +627,28 @@ try {
 } finally {
   rmSync(taskTemp, { recursive: true, force: true });
 }
+
+const py4eInput = ingestCandidateInput(JSON.parse(readFileSync("docs/issue-135-dr-chuck-manual-pilot.json","utf8")));
+const py4eAsOf = {asOf:"2026-12-27"};
+const py4eValidated = validateCandidateBatch(py4eInput, py4eAsOf).batch;
+const py4eReport = buildBatchReport(py4eValidated, py4eAsOf);
+assert.deepEqual([py4eReport.candidatesReceived,py4eReport.reviewReady,py4eReport.quarantined,py4eReport.promoted],[1,1,0,0]);
+assert.deepEqual(validateCandidateBatch(py4eValidated,py4eAsOf).batch,py4eValidated);
+const py4eCandidate = py4eValidated.candidates[0];
+assert.equal(py4eCandidate.humanReview,null);
+assert.equal(py4eCandidate.machineDecision,null);
+assert.deepEqual(py4eCandidate.sourceIdentity,{sourceId:"dr-chuck-manual",providerCourseId:"PY4E"});
+const py4eNoPrice = structuredClone(py4eInput);
+py4eNoPrice.candidates[0].pricingEvidence = [];
+assert.ok(validateCandidateBatch(py4eNoPrice,py4eAsOf).batch.candidates[0].exceptionCodes.includes("pricing_unactionable"));
+const py4eWrongUrl = structuredClone(py4eInput);
+py4eWrongUrl.candidates[0].canonicalSourceUrl = "https://www.pg4e.com/";
+assert.ok(validateCandidateBatch(py4eWrongUrl,py4eAsOf).batch.candidates[0].exceptionCodes.includes("source_identity_conflict"));
+const py4eMissingId = structuredClone(py4eInput);
+py4eMissingId.candidates[0].sourceIdentity.providerCourseId = null;
+assert.ok(validateCandidateBatch(py4eMissingId,py4eAsOf).batch.candidates[0].exceptionCodes.includes("missing_provider_identity"));
+const py4eDuplicate = structuredClone(py4eInput);
+py4eDuplicate.candidates.push(structuredClone(py4eDuplicate.candidates[0]));
+assert.equal(buildBatchReport(py4eDuplicate,py4eAsOf).exceptionCounts.duplicate_identity,2);
+assert.equal(buildBatchReport(py4eInput,{asOf:"2027-07-01"}).exceptionCounts.stale_commercial_evidence,1);
+console.log("[check:ingestion-foundation] PY4E manual fixture PASS — 1 review-ready, 0 promoted.");
