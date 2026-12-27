@@ -1,0 +1,57 @@
+name: Verify catalog App authentication
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prepare-microsoft-learn-review-branch
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.repository == 'diegosalazaru/SkillMVP' &&
+      github.repository_id == '1140024159' &&
+      github.ref == 'refs/heads/main' &&
+      (github.actor_id == '67016611' || github.actor_id == '256647503') &&
+      github.triggering_actor == github.actor &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: catalog-pr-writer
+    steps:
+      - name: Require catalog writer disabled
+        shell: bash
+        env:
+          WRITER_ENABLED: ${{ vars.SKILLMVP_CATALOG_APP_ENABLED }}
+        run: |
+          set -euo pipefail
+          [[ "$WRITER_ENABLED" == 'false' ]] || { echo 'Set writer flag to false before verification'; exit 1; }
+
+      - name: Mint repository-only read token
+        id: app
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        with:
+          client-id: ${{ vars.SKILLMVP_CATALOG_APP_CLIENT_ID }}
+          private-key: ${{ secrets.SKILLMVP_CATALOG_APP_PRIVATE_KEY }}
+          owner: diegosalazaru
+          repositories: SkillMVP
+          permission-contents: read
+          permission-pull-requests: read
+          skip-token-revoke: false
+
+      - name: Confirm exact repository scope
+        shell: bash
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          GH_HOST: github.com
+        run: |
+          set -euo pipefail
+          [[ -n "$GH_TOKEN" ]]
+          gh api --method GET --paginate --slurp '/installation/repositories?per_page=100' |
+            jq -e 'length == 1 and .[0].total_count == 1 and (.[0].repositories | length == 1) and .[0].repositories[0].id == 1140024159 and .[0].repositories[0].full_name == "diegosalazaru/SkillMVP"' >/dev/null
+          printf 'App authentication and exact repository scope verified (read only).\n' >> "$GITHUB_STEP_SUMMARY"
