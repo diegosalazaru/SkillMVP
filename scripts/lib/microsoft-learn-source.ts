@@ -322,6 +322,30 @@ const BATCH_13_PATHS = {
   "introduction-to-datacenter": { skill: "cloud-computing", uid: "learn.introduction-to-datacenter" },
   "plan-implement-high-availability-disaster-recovery-environment": { skill: "cloud-computing", uid: "learn.wwl.plan-implement-ha-dr-environment" }
 } as const;
+const BATCH_14_PATHS = {
+  "az-400-manage-source-control": { skill: "source-control", uid: "learn.az-400-manage-source-control" },
+  "entra-ai-secure-workloads": { skill: "cybersecurity", uid: "learn.wwl.entra-ai-secure-workloads" },
+  "optimize-devops-ai-agents-azure": { skill: "ai", uid: "learn.wwl.optimize-devops-ai-agents-azure" },
+  "configure-secure-workloads-using-azure-virtual-networking": { skill: "cybersecurity", uid: "learn.wwl.configure-secure-workloads-use-azure-virtual-networking" },
+  "purview-secure-govern-copilot-interactions": { skill: "cybersecurity", uid: "learn.wwl.purview-secure-govern-copilot-interactions" },
+  "sc-5004-defend-against-cyberthreats-defender": { skill: "cybersecurity", uid: "learn.wwl.defend-against-cyberthreats-defender" },
+  "deploy-configure-windows-server-iaas-virtual-machine": { skill: "cloud-computing", uid: "learn.wwl.deploy-configure-windows-server-iaas-vm" },
+  "implement-disaster-recovery-windows-server-premises": { skill: "cloud-computing", uid: "learn.wwl.implement-disaster-recovery-windows-server-premises" },
+  "implement-operate-premises-hybrid": { skill: "cloud-computing", uid: "learn.wwl.implement-operate-premises-hybrid" },
+  "implement-storage-azure-files-azure-blob-storage": { skill: "cybersecurity", uid: "learn.wwl.implement-storage-azure-files-azure-blob-storage" },
+  "manage-storage-file-services": { skill: "cloud-computing", uid: "learn.wwl.manage-storage-file-services" },
+  "manage-virtual-machines": { skill: "cloud-computing", uid: "learn.wwl.manage-virtual-machines" },
+  "microsoft-azure-architect-design-prerequisites": { skill: "cloud-computing", uid: "learn.wwl.microsoft-azure-architect-design-prerequisites" },
+  "migrate-application-workloads-data-azure": { skill: "cloud-computing", uid: "learn.wwl.migrate-application-workloads-data-azure" },
+  "migrate-dotnet-apps-azure": { skill: "cloud-computing", uid: "learn.azure.migrate-dotnet-apps-azure" },
+  "migrate-linux-postgres-azure": { skill: "cloud-computing", uid: "learn.migrate-linux-postgres-azure" },
+  "migrate-servers-workloads-premises-hybrid-environments": { skill: "cloud-computing", uid: "learn.wwl.migrate-servers-workloads-premises-hybrid-environments" },
+  "migrate-sql-workloads-azure": { skill: "cloud-computing", uid: "learn.wwl.migrate-sql-workloads-to-azure" },
+  "monitor-troubleshoot-windows-server-environments": { skill: "cloud-computing", uid: "learn.wwl.monitor-troubleshoot-windows-server-environments" },
+  "explore-microsoft-dev-box-improve-developer-productivity": { skill: "cloud-computing", uid: "learn.wwl.explore-microsoft-dev-box-improve-developer-productivity" },
+  "devops-dojo-white-belt-foundation": { skill: "project-management", uid: "learn.wwl.devops-dojo-white-belt-foundation" },
+  "az-400-develop-instrumentation-strategy": { skill: "cloud-computing", uid: "learn.az-400-develop-instrumentation-strategy" }
+} as const;
 const EXACT_BATCH_PATHS = {
   "batch-2": BATCH_2_PATHS,
   "batch-3": BATCH_3_PATHS,
@@ -334,19 +358,20 @@ const EXACT_BATCH_PATHS = {
   "batch-10": BATCH_10_PATHS,
   "batch-11": BATCH_11_PATHS,
   "batch-12": BATCH_12_PATHS,
-  "batch-13": BATCH_13_PATHS
+  "batch-13": BATCH_13_PATHS,
+  "batch-14": BATCH_14_PATHS
 } as const;
 export type MicrosoftBatch = "canary" | keyof typeof EXACT_BATCH_PATHS;
-export type MicrosoftPathSlug = keyof typeof CANARY_PATHS | keyof typeof BATCH_2_PATHS | keyof typeof BATCH_3_PATHS | keyof typeof BATCH_4_PATHS | keyof typeof BATCH_5_PATHS | keyof typeof BATCH_6_PATHS | keyof typeof BATCH_7_PATHS | keyof typeof BATCH_8_PATHS | keyof typeof BATCH_9_PATHS | keyof typeof BATCH_10_PATHS | keyof typeof BATCH_11_PATHS | keyof typeof BATCH_12_PATHS | keyof typeof BATCH_13_PATHS;
+export type MicrosoftPathSlug = keyof typeof CANARY_PATHS | keyof typeof BATCH_2_PATHS | keyof typeof BATCH_3_PATHS | keyof typeof BATCH_4_PATHS | keyof typeof BATCH_5_PATHS | keyof typeof BATCH_6_PATHS | keyof typeof BATCH_7_PATHS | keyof typeof BATCH_8_PATHS | keyof typeof BATCH_9_PATHS | keyof typeof BATCH_10_PATHS | keyof typeof BATCH_11_PATHS | keyof typeof BATCH_12_PATHS | keyof typeof BATCH_13_PATHS | keyof typeof BATCH_14_PATHS;
 type Slug = MicrosoftPathSlug;
 export const readMicrosoftBatch = (value: string = "canary"): MicrosoftBatch => {
-  if (value !== "canary" && value !== "batch-2" && value !== "batch-3" && value !== "batch-4" && value !== "batch-5" && value !== "batch-6" && value !== "batch-7" && value !== "batch-8" && value !== "batch-9" && value !== "batch-10" && value !== "batch-11" && value !== "batch-12" && value !== "batch-13") {
+  if (value !== "canary" && value !== "batch-2" && value !== "batch-3" && value !== "batch-4" && value !== "batch-5" && value !== "batch-6" && value !== "batch-7" && value !== "batch-8" && value !== "batch-9" && value !== "batch-10" && value !== "batch-11" && value !== "batch-12" && value !== "batch-13" && value !== "batch-14") {
     throw new Error("Unknown Microsoft batch.");
   }
   return value;
 };
 export const isMicrosoftPathSlug = (slug: string): slug is Slug =>
-  Object.hasOwn(CANARY_PATHS, slug) || Object.hasOwn(BATCH_2_PATHS, slug) || Object.hasOwn(BATCH_3_PATHS, slug) || Object.hasOwn(BATCH_4_PATHS, slug) || Object.hasOwn(BATCH_5_PATHS, slug) || Object.hasOwn(BATCH_6_PATHS, slug) || Object.hasOwn(BATCH_7_PATHS, slug) || Object.hasOwn(BATCH_8_PATHS, slug) || Object.hasOwn(BATCH_9_PATHS, slug) || Object.hasOwn(BATCH_10_PATHS, slug) || Object.hasOwn(BATCH_11_PATHS, slug) || Object.hasOwn(BATCH_12_PATHS, slug) || Object.hasOwn(BATCH_13_PATHS, slug);
+  Object.hasOwn(CANARY_PATHS, slug) || Object.hasOwn(BATCH_2_PATHS, slug) || Object.hasOwn(BATCH_3_PATHS, slug) || Object.hasOwn(BATCH_4_PATHS, slug) || Object.hasOwn(BATCH_5_PATHS, slug) || Object.hasOwn(BATCH_6_PATHS, slug) || Object.hasOwn(BATCH_7_PATHS, slug) || Object.hasOwn(BATCH_8_PATHS, slug) || Object.hasOwn(BATCH_9_PATHS, slug) || Object.hasOwn(BATCH_10_PATHS, slug) || Object.hasOwn(BATCH_11_PATHS, slug) || Object.hasOwn(BATCH_12_PATHS, slug) || Object.hasOwn(BATCH_13_PATHS, slug) || Object.hasOwn(BATCH_14_PATHS, slug);
 export const microsoftBatchForSlug = (slug: Slug): MicrosoftBatch => {
   if (Object.hasOwn(CANARY_PATHS, slug)) return "canary";
   if (Object.hasOwn(BATCH_2_PATHS, slug)) return "batch-2";
@@ -361,6 +386,7 @@ export const microsoftBatchForSlug = (slug: Slug): MicrosoftBatch => {
   if (Object.hasOwn(BATCH_11_PATHS, slug)) return "batch-11";
   if (Object.hasOwn(BATCH_12_PATHS, slug)) return "batch-12";
   if (Object.hasOwn(BATCH_13_PATHS, slug)) return "batch-13";
+  if (Object.hasOwn(BATCH_14_PATHS, slug)) return "batch-14";
   throw new Error("Unknown Microsoft learning path.");
 };
 type ExactPath = { uid: string; skill: string };
