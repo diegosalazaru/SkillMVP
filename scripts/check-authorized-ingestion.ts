@@ -991,6 +991,149 @@ const testCloudSnapshotValidator = (root: string) => {
   console.log("[check:authorized-ingestion] exact cloud writer cohorts and rejection cases PASS");
 };
 
+const testRegisteredAggregate = (root: string) => {
+  const put = (path: string, value: unknown) => writeFileSync(path, JSON.stringify(value, null, 2) + "\n");
+  const production = join(root, "data", "normalized");
+  const catalog = join(production, "courses.json");
+  const metadata = join(production, "course-source-metadata.json");
+  const manifest = join(root, "data", "decision-grade-manifest.json");
+  const runner = join(root, "runner");
+  const artifact = join(runner, "registered-aggregate");
+  mkdirSync(production, {recursive: true});
+  mkdirSync(runner, {recursive: true});
+  const baseCourse = {id:"base", url:"https://example.org/course", platform:"Example"};
+  const baseRow = {courseId:"base", sourceUrl:baseCourse.url, publicationStatus:"published",
+    ingestion:{sourceIdentity:{sourceId:"example", providerCourseId:"base"}}};
+  put(catalog, [baseCourse]); put(metadata, [baseRow]); put(manifest, {});
+  const protectedBefore = [catalog, metadata, manifest].map(path => readFileSync(path));
+  const digest = (path: string) => createHash("sha256").update(readFileSync(path)).digest("hex");
+  const digests = {catalog:digest(catalog), metadata:digest(metadata), manifest:digest(manifest)};
+  const base = "d".repeat(40);
+  const run = "123";
+  const cohortNames = ["batch-12", "batch-13"] as const;
+  const relative = ["data/staging/cloud-registered.Test0012","data/staging/cloud-registered.Test0013"];
+  const env = {...process.env, RUNNER_TEMP:runner, GITHUB_SHA:base, GITHUB_RUN_ID:run, GITHUB_RUN_ATTEMPT:"1"};
+  const prepare = () => {
+    rmSync(artifact, {recursive:true, force:true});
+    mkdirSync(artifact);
+    return cohortNames.map((cohort,i) => {
+      const w = join(root, relative[i]);
+      const first = join(w,"exports","first");
+      const accepted = join(w,"accepted");
+      mkdirSync(first,{recursive:true});
+      mkdirSync(accepted,{recursive:true});
+      const records = microsoftBatchPaths(cohort).map((slug, index) => ({
+        id:cohort+"-"+index, url:microsoftCanonicalCourseUrl(slug), platform:"Microsoft Learn"
+      }));
+      const rows = microsoftBatchPaths(cohort).map((slug,index) => ({
+        courseId:records[index].id, sourceUrl:records[index].url, publicationStatus:"published",
+        sourceRevision:MICROSOFT_REVISION, sourceRecordDigest:"a".repeat(64),
+        machineDecision:{actor:MICROSOFT_POLICY.actor, policyId:MICROSOFT_POLICY.policyId,
+          policyVersion:MICROSOFT_POLICY.policyVersion, candidateDigest:"b".repeat(64), outcome:"publish"},
+        ingestion:{sourceIdentity:{sourceId:MICROSOFT_SOURCE_ID, providerCourseId:microsoftExpectedUid(slug)}}
+      }));
+      const report = {sourceId:MICROSOFT_SOURCE_ID, sourceRevision:MICROSOFT_REVISION, microsoftBatch:cohort,
+        sourceMode:"live", asOf:new Date().toISOString().slice(0,10), sourcePaused:false,
+        discovered:22, valid:22, normalized:22, isolatedPublished:22, quarantined:0,
+        confirmedWithdrawals:0, isolatedUpdated:0, isolatedUnchanged:0, productionTargetsChanged:false,
+        decisionGradeManifestChanged:false, seoOutputsChanged:false, productionDigests:digests};
+      const firstReport = join(w,"exports","report.json");
+      const replayReport = join(w,"exports","replay.json");
+      const context = join(w,"exports","context.json");
+      put(firstReport,{...report,runId:cohort+"-first",isolatedInserted:22,isolatedRefreshed:0});
+      put(replayReport,{...report,runId:cohort+"-replay",isolatedInserted:0,isolatedRefreshed:22});
+      put(context,{base,run,cohort});
+      for (const dir of [first,accepted]) {
+        put(join(dir,"courses.json"),[baseCourse,...records]);
+        put(join(dir,"course-source-metadata.json"),[baseRow,...rows]);
+      }
+      return {first,accepted,context,firstReport,replayReport,records,rows,report};
+    });
+  };
+  const exec = (script: string, args: string[], extraEnv = env) => spawnSync(process.execPath,
+    ["--import",resolve("node_modules/tsx/dist/loader.mjs"),resolve("scripts",script),...args],
+    {cwd:root,env:extraEnv,encoding:"utf8"});
+  const validate = (i:number, mode?:string) => exec("validate-cloud-microsoft-snapshot.ts",
+    [relative[i],cohortNames[i],...(mode?[mode]:[])]);
+  const combine = (args=relative, extraEnv=env) => exec("combine-registered-microsoft-snapshots.ts",args,extraEnv);
+  const assertProtected = () => assert.deepEqual([catalog,metadata,manifest].map(path => readFileSync(path)),protectedBefore);
+  let fixtures = prepare();
+  for (const i of [0,1]) {
+    const first = validate(i,"registered-first");
+    assert.equal(first.status,0,first.stderr);
+    assert.equal(first.stdout.trim(),"append-only");
+    const replay = validate(i,"registered-replay");
+    assert.equal(replay.status,0,replay.stderr);
+    assert.equal(replay.stdout.trim(),"replay-unchanged");
+    assert.notEqual(validate(i).status,0);
+  }
+  const combined = combine();
+  assert.equal(combined.status,0,combined.stderr);
+  assert.equal(JSON.parse(combined.stdout).count,44);
+  assert.equal(readJson<unknown[]>(join(artifact,"courses.json")).length,45);
+  assert.equal(readJson<unknown[]>(join(artifact,"course-source-metadata.json")).length,45);
+  assert.deepEqual(readdirSync(artifact).sort(),["course-source-metadata.json","courses.json"]);
+  assertProtected();
+  // A replay can legitimately classify identical evidence as unchanged.
+  for (const [refreshed, unchanged] of [[0,22],[10,12]]) {
+    fixtures=prepare();
+    for (const i of [0,1]) {
+      put(fixtures[i].replayReport,{...fixtures[i].report,runId:cohortNames[i]+"-replay",
+        isolatedInserted:0,isolatedRefreshed:refreshed,isolatedUnchanged:unchanged});
+      const replay=validate(i,"registered-replay");
+      assert.equal(replay.status,0,replay.stderr);
+      assert.equal(replay.stdout.trim(),"replay-unchanged");
+    }
+    const result=combine();
+    assert.equal(result.status,0,result.stderr);
+    assert.equal(JSON.parse(result.stdout).count,44);
+    assertProtected();
+  }
+  const reject = (args=relative, extraEnv=env) => {
+    const bad=combine(args,extraEnv);
+    assert.notEqual(bad.status,0,bad.stdout);
+    assert.deepEqual(readdirSync(artifact),[]);
+    assertProtected();
+  };
+  fixtures=prepare(); reject([relative[0],relative[0]]);
+  fixtures=prepare(); reject([relative[0]]);
+  fixtures=prepare(); reject(relative,{...env,GITHUB_SHA:"e".repeat(40)});
+  fixtures=prepare(); unlinkSync(fixtures[1].firstReport); reject();
+  fixtures=prepare(); put(fixtures[1].replayReport,{...fixtures[1].report,runId:"batch-13-replay",isolatedInserted:1,isolatedRefreshed:21}); reject();
+  for (const [refreshed, unchanged] of [[10,11],[23,-1],[10.5,11.5]]) {
+    fixtures=prepare();
+    put(fixtures[1].replayReport,{...fixtures[1].report,runId:"batch-13-replay",isolatedInserted:0,
+      isolatedRefreshed:refreshed,isolatedUnchanged:unchanged});
+    assert.notEqual(validate(1,"registered-replay").status,0);
+    reject();
+  }
+  fixtures=prepare(); put(fixtures[1].context,{base,run:"999",cohort:"batch-13"}); reject();
+  fixtures=prepare(); put(fixtures[1].firstReport,{...fixtures[1].report,runId:"batch-13-first",isolatedInserted:22,isolatedRefreshed:0,productionDigests:{}}); reject();
+  fixtures=prepare();
+  for (const dir of [fixtures[1].first,fixtures[1].accepted]) {
+    put(join(dir,"courses.json"),[baseCourse,...fixtures[1].records.slice(1)]);
+    put(join(dir,"course-source-metadata.json"),[baseRow,...fixtures[1].rows.slice(1)]);
+  }
+  assert.notEqual(validate(1,"registered-first").status,0); reject();
+  fixtures=prepare();
+  for (const dir of [fixtures[1].first,fixtures[1].accepted]) {
+    put(join(dir,"courses.json"),[baseCourse,{...fixtures[1].records[0],id:fixtures[0].records[0].id},...fixtures[1].records.slice(1)]);
+    put(join(dir,"course-source-metadata.json"),[baseRow,{...fixtures[1].rows[0],courseId:fixtures[0].rows[0].courseId},...fixtures[1].rows.slice(1)]);
+  }
+  reject();
+  fixtures=prepare();
+  put(join(fixtures[1].accepted,"course-source-metadata.json"),[baseRow,{...fixtures[1].rows[0],sourceRecordDigest:"c".repeat(64)},...fixtures[1].rows.slice(1)]);
+  reject();
+  fixtures=prepare();
+  put(manifest,{changed:true});
+  assert.notEqual(combine().status,0);
+  assert.deepEqual(readdirSync(artifact),[]);
+  assert.deepEqual([catalog,metadata].map(path=>readFileSync(path)),protectedBefore.slice(0,2));
+  put(manifest,{});
+  assertProtected();
+  console.log("[check:authorized-ingestion] exact registered 22+22 aggregate, replay, stale base and duplicate/partial/protected rejection PASS");
+};
+
 const main = async () => {
   const ruleTest = spawnSync(process.execPath, [resolve("scripts/check-cloud-writer-rules.mjs"), "--self-test"], { encoding: "utf8" });
   assert.equal(ruleTest.status, 0, ruleTest.stderr);
@@ -1002,6 +1145,7 @@ const main = async () => {
   const taskTemp = mkdtempSync(join(tmpdir(), "skillmvp-authorized-ingestion-"));
   try {
     testCloudSnapshotValidator(join(taskTemp, "cloud-snapshot-validator"));
+    testRegisteredAggregate(join(taskTemp, "registered-aggregate"));
     testMicrosoftExactBatchCliPause(join(taskTemp, "microsoft-exact-batch-3"), "batch-3");
     testMicrosoftExactBatchCliPause(join(taskTemp, "microsoft-exact-batch-4"), "batch-4");
     testMicrosoftExactBatchCliPause(join(taskTemp, "microsoft-exact-batch-5"), "batch-5");

@@ -58,3 +58,6 @@ jobs:
 
       - name: Build
         run: pnpm build
+
+      - name: Check local browser journey
+        run: node scripts/check-browser-journey.mjs
