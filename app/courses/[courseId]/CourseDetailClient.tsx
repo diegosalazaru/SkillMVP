@@ -7,6 +7,7 @@ import { useCompareSelection } from "@/contexts/CompareSelectionContext";
 import {
   formatCertificate,
   getActionablePricingOptions,
+  getDistinctPricingAction,
   getCourseDecisionSummary,
   getCourseFitBullets,
   hasStartingAtPricing,
@@ -51,7 +52,7 @@ export default function CourseDetailClient({ courseId }: CourseDetailClientProps
   }
 
   const selected = isSelected(course.id);
-  const primaryPricingOption = getActionablePricingOptions(course)[0] ?? null;
+  const primaryPricingOption = getDistinctPricingAction(course);
   const atLimit = selectedIds.length >= 2 && !selected;
   const selectedCourses = selectedIds
     .map((id) => courses.find((item) => item.id === id))
@@ -71,7 +72,7 @@ export default function CourseDetailClient({ courseId }: CourseDetailClientProps
       : "Rating is available, but review totals can change.",
     course.saylorListing
       ? "The course and non-credit certificate are free; enrollment and exam requirements apply."
-      : primaryPricingOption == null
+      : getActionablePricingOptions(course).length === 0
       ? "Exact price is pending, so total cost must be confirmed on the provider page."
       : hasStartingAtPricing(course)
         ? "A provider-published starting price is available, but the final market and checkout amount must still be confirmed."
@@ -121,6 +122,9 @@ export default function CourseDetailClient({ courseId }: CourseDetailClientProps
                   href={primaryPricingOption.actionUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackOutboundCourseClick(course, EXTERNAL_PROVIDER_CONTEXT.detail, {
+                    kind: "pricing", destinationUrl: primaryPricingOption.actionUrl
+                  })}
                   aria-label={`Open verified pricing path for ${course.title}: ${primaryPricingOption.scope}`}
                   className="flex min-h-11 items-center justify-center rounded-xl border border-blue-400 px-5 py-2.5 text-center text-sm font-semibold text-blue-100 transition hover:border-blue-300 hover:bg-blue-950"
                 >
@@ -130,16 +134,17 @@ export default function CourseDetailClient({ courseId }: CourseDetailClientProps
               <button
                 type="button"
                 aria-pressed={selected}
+                disabled={atLimit}
                 onClick={() => toggle(course.id)}
                 className={`min-h-12 rounded-xl px-5 py-2.5 text-sm font-semibold transition ${
                   selected
                     ? "bg-emerald-600 text-white hover:bg-emerald-500"
                     : atLimit
-                      ? "bg-slate-800 text-slate-500"
+                      ? "cursor-not-allowed bg-slate-800 text-slate-400"
                       : "bg-white text-slate-950 hover:bg-slate-100"
                 }`}
               >
-                {selected ? "Remove from compare" : "Add to compare"}
+                {selected ? "Remove from compare" : atLimit ? "Comparison full" : "Add to compare"}
               </button>
               <Link
                 href={course.skillTags[0] ? `/skills/${course.skillTags[0]}` : "/"}
@@ -233,10 +238,12 @@ export default function CourseDetailClient({ courseId }: CourseDetailClientProps
           ) : null}
           <button
             type="button"
+            aria-pressed={selected}
+            disabled={atLimit}
             onClick={() => toggle(course.id)}
-            className="min-h-11 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:border-slate-400"
+            className="min-h-11 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:border-slate-400 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:border-slate-300"
           >
-            {selected ? "Remove from compare" : "Add to compare"}
+            {selected ? "Remove from compare" : atLimit ? "Comparison full" : "Add to compare"}
           </button>
           {selectedIds.length > 0 ? (
             <button

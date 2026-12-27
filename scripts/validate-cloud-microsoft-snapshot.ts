@@ -13,7 +13,7 @@ import {
 
 assert.equal(process.argv.length, 4, "Expected workspace and exact cohort");
 const batch = process.argv[3];
-assert(batch === "batch-6" || batch === "batch-8", "Unrecognized writer cohort");
+assert(batch === "batch-6" || batch === "batch-8" || batch === "batch-9", "Unrecognized writer cohort");
 const targetCount = batch === "batch-6" ? 20 : 22;
 const expected = new Map(
   microsoftBatchPaths(batch).map((slug) => [
@@ -118,7 +118,7 @@ if (existing.length === expected.size && report.isolatedInserted === 0) {
   console.log("already-present");
 } else {
   assert.equal(existing.length, 0, "Partial overlap requires independent review");
-  assert.equal(batch, "batch-8", "Batch 6 is a no-op control only");
+  assert(batch === "batch-8" || batch === "batch-9", "Batch 6 is a no-op control only");
   assert.equal(report.isolatedInserted, expected.size);
   assert.equal(report.isolatedRefreshed, 0);
   assert.equal(report.isolatedUnchanged, 0);

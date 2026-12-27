@@ -147,6 +147,32 @@ async function journey(width, height) {
     });
     await assertLayout("skill");
 
+    const expectedProvider = [
+      "https://www.coursera.org/professional-certificates/google-data-analytics",
+      "https://learn.microsoft.com/en-us/training/paths/data-analytics-microsoft/"
+    ];
+    const plus = "https://www.coursera.org/courseraplus";
+    const detailPaths = [
+      "/courses/google-data-analytics-google",
+      "/courses/data-analytics-microsoft-learn",
+      "/courses/ibm-data-analyst-ibm"
+    ];
+    const scopedActions = (title = null) => js(
+      "const root=arguments[0]===null?document:[...document.querySelectorAll('article')].find(e=>e.querySelector('h3')?.textContent.trim()===arguments[0]); " +
+      "return [...(root?.querySelectorAll('a')??[])].filter(a=>['Open provider page','Open verified pricing path'].includes(a.textContent.trim())).map(a=>({href:a.href,label:a.textContent.trim(),target:a.target,rel:a.rel,visible:a.getClientRects().length>0}));",
+      [title]);
+    async function assertActions(index, title = null) {
+      const actions = await scopedActions(title);
+      const provider = actions.filter(a => a.label === "Open provider page");
+      const price = actions.filter(a => a.label === "Open verified pricing path");
+      assert.deepEqual(provider.map(a => a.href), [expectedProvider[index]], "single provider CTA");
+      assert.deepEqual(price.map(a => a.href), index === 0 ? [plus] : [], "distinct pricing CTA only");
+      assert.ok(actions.every(a => a.visible && a.target === "_blank" && a.rel.includes("noopener") && a.rel.includes("noreferrer")),
+        "provider/pricing action must be visible and isolated");
+    }
+    await assertActions(0, titles[0]);
+    await assertActions(1, titles[1]);
+
     await choose("Platform", "Coursera");
     await choose("Price", "subscription");
     await waitFor("nonempty reduced Coursera subscription results", async () => {
@@ -182,7 +208,28 @@ async function journey(width, height) {
       [titles[0] + " vs " + titles[1]]
     ));
     await assertLayout("comparison");
-    console.log("PASS: " + width + "px home/search, filters/empty/reset focus, two-course cap, exact comparison, no horizontal overflow");
+    // Inspect destinations and their labels without following any outbound anchors.
+    const expectedPair = "google-data-analytics-google,data-analytics-microsoft-learn";
+    for (const [index, path] of detailPaths.slice(0, 2).entries()) {
+      await call("POST", "/url", { url: appOrigin + path });
+      await waitFor("exact course detail and restored selection", () => js(
+        "return location.pathname===arguments[0] && document.querySelector('h1')?.textContent.trim()===arguments[1] && [...document.querySelectorAll('button')].filter(e=>e.textContent.trim()==='Remove from compare' && e.getAttribute('aria-pressed')==='true' && !e.disabled).length===2;",
+        [path,titles[index]]));
+      await assertActions(index);
+      await assertLayout("course detail " + index);
+    }
+    // Both detail controls must expose and enforce the same selection cap as cards.
+    await call("POST", "/url", { url: appOrigin + detailPaths[2] });
+    await waitFor("third-course detail and full pair restored", () => js(
+      "return location.pathname===arguments[0] && document.querySelector('h1')?.textContent.trim()===arguments[1] && [...document.querySelectorAll('a')].some(a=>a.textContent.trim()==='Open comparison' && new URL(a.href).searchParams.get('ids')===arguments[2]);",
+      [detailPaths[2],titles[2],expectedPair]));
+    const fullControls = await js("return [...document.querySelectorAll('button')].filter(e=>['Add to compare','Comparison full'].includes(e.textContent.trim())).map(e=>({label:e.textContent.trim(),disabled:e.disabled,pressed:e.getAttribute('aria-pressed')}));");
+    assert.deepEqual(fullControls, Array.from({length:2},()=>({label:"Comparison full",disabled:true,pressed:"false"})), "both third-course detail controls must be disabled and announce full");
+    await assertLayout("full third-course detail");
+    await click(await xpath("//a[normalize-space(.)='Open comparison']"));
+    await waitFor("original comparison pair preserved", () => js("return location.pathname==='/compare' && new URLSearchParams(location.search).get('ids')===arguments[0];", [expectedPair]));
+    await assertLayout("comparison after detail");
+    console.log("PASS: " + width + "px home/search, filters/empty/reset focus, card/detail CTA destinations, two-course cap on cards and detail, exact comparison, no horizontal overflow");
   } finally {
     try { if (sessionId) await request("DELETE", "/session/" + sessionId); }
     finally { await rm(profile, { recursive: true, force: true, maxRetries: 3 }); }

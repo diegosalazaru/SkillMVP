@@ -6,6 +6,7 @@ import {
   formatPricingOption,
   formatSourcePricingAmount,
   getActionablePricingOptions,
+  getDistinctPricingAction,
   getAcademyTrainingAccess,
   getCourseDecisionSummary,
   getCourseSnapshot,
@@ -14,6 +15,7 @@ import {
   getVerifyBeforeEnrollingItems,
   type PricingOption
 } from "../src/lib/decision-support";
+import { trackOutboundCourseClick } from "../src/lib/outbound-tracking";
 import { isActionablePricingOption } from "../src/lib/pricing-contract";
 import { CourseSchema, type Course as NormalizedCourse } from "../src/lib/schema/course";
 import type { Course } from "../src/types/course";
@@ -133,6 +135,67 @@ assert.equal(
 
 const exactCourse = makeRuntimeCourse(exact.course, exact.option, "exact-course");
 assert.equal(getActionablePricingOptions(exactCourse).length, 1);
+
+// A compact pricing CTA must not duplicate the provider link or discard pricing facts.
+const duplicateOption = { ...exact.option, actionUrl: "https://EXAMPLE.com:443/course" };
+const duplicateCourse = { ...exactCourse, pricingOptions: [duplicateOption] };
+assert.equal(getDistinctPricingAction(duplicateCourse), null);
+assert.equal(getActionablePricingOptions(duplicateCourse).length, 1);
+const distinctOption = { ...exact.option, id: "distinct", actionUrl: "https://example.com/course?tab=pricing" };
+const twoPaths = { ...exactCourse, pricingOptions: [duplicateOption, distinctOption] };
+assert.equal(getDistinctPricingAction(twoPaths), distinctOption);
+assert.equal(getDistinctPricingAction({ ...twoPaths, verifiedFields: { ...twoPaths.verifiedFields, price: false } }), null);
+assert.equal(getDistinctPricingAction({ ...twoPaths, verifiedFields: { ...twoPaths.verifiedFields, pricingOptions: false } }), null);
+for (const actionUrl of [
+  "https://example.com/course#price", "https://example.com/Course", "https://example.com/course/"
+]) {
+  const option = { ...exact.option, actionUrl };
+  assert.equal(getDistinctPricingAction({ ...exactCourse, pricingOptions: [option] }), option);
+}
+for (const id of ["google-data-analytics-google", "google-cybersecurity-google", "google-project-management-google", "google-advanced-data-analytics-google"]) {
+  const course = courses.find(item => item.id === id);
+  assert.ok(course, id);
+  assert.equal(getDistinctPricingAction(course)?.actionUrl, "https://www.coursera.org/courseraplus", id);
+}
+for (const id of ["introduction-project-management-edx-adelaidex", "azure-architecture-services-microsoft-learn", "data-analytics-microsoft-learn"]) {
+  const course = courses.find(item => item.id === id);
+  assert.ok(course, id);
+  assert.equal(getDistinctPricingAction(course), null, id);
+  assert.ok(getActionablePricingOptions(course).length > 0, id);
+}
+const google = courses.find(course => course.id === "google-data-analytics-google");
+assert.ok(google);
+const googlePricingAction = getDistinctPricingAction(google);
+assert.equal(googlePricingAction?.actionUrl, "https://www.coursera.org/courseraplus");
+
+// Exercise the actual console-only tracker, not a real external navigation.
+const consoleInfo = console.info;
+const windowDescriptor = Object.getOwnPropertyDescriptor(globalThis, "window");
+const logged: unknown[][] = [];
+try {
+  Object.defineProperty(globalThis, "window", { configurable: true, value: {} });
+  console.info = (...args: unknown[]) => { logged.push(args); };
+  for (const source of ["card", "detail", "compare"] as const) {
+    trackOutboundCourseClick(google, source, { kind: "pricing", destinationUrl: googlePricingAction!.actionUrl });
+    assert.equal(logged.at(-1)?.[0], "[outbound-course-click]");
+    const event = logged.at(-1)?.[1] as { occurredAt: string };
+    assert.ok(Number.isFinite(Date.parse(event.occurredAt)));
+    assert.deepEqual(event, {
+      eventName: "outbound_course_click", source, courseId: google.id,
+      courseTitle: google.title, platform: google.platform, actionKind: "pricing",
+      externalUrl: googlePricingAction!.actionUrl, trackingMode: "local_console_only",
+      occurredAt: event.occurredAt
+    });
+  }
+  trackOutboundCourseClick(google, "detail");
+  const providerEvent = logged.at(-1)?.[1] as { actionKind: string; externalUrl: string };
+  assert.equal(providerEvent.actionKind, "provider");
+  assert.equal(providerEvent.externalUrl, google.externalUrl);
+} finally {
+  console.info = consoleInfo;
+  if (windowDescriptor) Object.defineProperty(globalThis, "window", windowDescriptor);
+  else Reflect.deleteProperty(globalThis, "window");
+}
 assert.match(getCourseDecisionSummary(exactCourse).known.join(" "), /\$39\.99\/month/);
 assert.equal(
   buildComparisonRows(exactCourse, { ...exactCourse, id: "exact-course-2" })[0]?.status,

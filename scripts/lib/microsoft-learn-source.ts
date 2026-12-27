@@ -274,6 +274,54 @@ const BATCH_11_PATHS = {
   "sc-200-mitigate-threats-using-microsoft-defender-for-endpoint": { skill: "cybersecurity", uid: "learn.wwl.sc-200-mitigate-threats-using-microsoft-defender-for-endpoint" },
   "secure-access-resources-entra": { skill: "cybersecurity", uid: "learn.wwl.secure-access-resources-entra" }
 } as const;
+const BATCH_12_PATHS = {
+  "ai-workloads-governance": { skill: "cybersecurity", uid: "learn.wwl.ai-workloads-governance" },
+  "az-400-implement-continuous-feedback": { skill: "project-management", uid: "learn.wwl.az-400-implement-continuous-feedback" },
+  "az-401-build-validate-governed-ai": { skill: "ai", uid: "learn.wwl.az-401-build-validate-governed-ai" },
+  "create-embed-custom-code-agents": { skill: "ai", uid: "learn.wwl.create-embed-custom-code-agents" },
+  "introduction-to-artificial-intelligence-for-trainers": { skill: "ai", uid: "learn.philanthropies.intro-to-ai-for-trainers" },
+  "microsoft-ai": { skill: "ai", uid: "learn.wwl.microsoft-ai" },
+  "monitor-ai-workloads-on-azure": { skill: "ai", uid: "learn.monitor-ai-workloads-on-azure" },
+  "monitor-optimize-operational-resources-sql-server": { skill: "cloud-computing", uid: "learn.wwl.monitor-optimize-operational-resources-sql-server" },
+  "purview-data-security-posture-management": { skill: "cybersecurity", uid: "learn.wwl.purview-data-security-posture-management" },
+  "purview-implement-information-protection": { skill: "cybersecurity", uid: "learn.wwl.purview-implement-information-protection" },
+  "purview-implement-manage-dlp": { skill: "cybersecurity", uid: "learn.wwl.purview-implement-manage-dlp" },
+  "secure-azure-services-workloads-defender-cloud": { skill: "cybersecurity", uid: "learn.wwl.secure-azure-services-workloads-defender-cloud" },
+  "secure-azure-using-microsoft-defender-cloud-sentinel": { skill: "cybersecurity", uid: "learn.wwl.secure-azure-using-microsoft-defender-cloud-sentinel" },
+  "automate-tasks-sql-server": { skill: "cloud-computing", uid: "learn.wwl.automate-tasks-sql-server" },
+  "az-400-implement-ci-azure-pipelines-github-actions": { skill: "cloud-computing", uid: "learn.wwl.az-400-implement-ci-azure-pipelines-github-actions" },
+  "az-401-operate-evolve-agentic-devops": { skill: "ai", uid: "learn.wwl.az-401-operate-evolve-agentic-devops" },
+  "az-401-plan-govern-agentic-devops": { skill: "ai", uid: "learn.wwl.az-401-plan-govern-agentic-devops" },
+  "devops-foundations-core-principles-practices": { skill: "cloud-computing", uid: "learn.wwl.devops-foundations-core-principles-practices" },
+  "github-administration-products": { skill: "source-control", uid: "learn.github.github-administration-products-1" },
+  "accelerate-app-development-using-github-copilot": { skill: "ai", uid: "learn.wwl.accelerate-app-development-using-github-copilot" },
+  "ai-people-intellectual-developmental-disabilities": { skill: "ai", uid: "learn.wwl.ai-people-intellectual-developmental-disabilities" },
+  "az-400-develop-sre-strategy": { skill: "cloud-computing", uid: "learn.az-400-develop-sre-strategy" }
+} as const;
+const BATCH_13_PATHS = {
+  "az-400-manage-infrastructure-as-code-using-azure": { skill: "cloud-computing", uid: "learn.wwl.az-400-manage-infrastructure-as-code-using-azure" },
+  "azure-cosmos-db-api-for-mongodb": { skill: "cloud-computing", uid: "learn.wwl.azure-cosmos-db-api-for-mongodb" },
+  "azure-support-engineer-for-connectivity-specialty": { skill: "cloud-computing", uid: "learn.wwl.azure-support-engineer-for-connectivity-specialty" },
+  "create-server-side-programming-azure-cosmos-db-sql-api": { skill: "cloud-computing", uid: "learn.wwl.create-server-side-programming-azure-cosmos-db-sql-api" },
+  "define-implement-indexing-strategy-cosmos-db-sql-api": { skill: "cloud-computing", uid: "learn.wwl.define-implement-indexing-strategy-cosmos-db-sql-api" },
+  "designing-implementing-platform-engineering": { skill: "cloud-computing", uid: "learn.wwl.designing-implementing-platform-engineering" },
+  "endpoint-manager-fundamentals": { skill: "cybersecurity", uid: "learn.endpoint-manager-fundamentals" },
+  "explore-foundations-of-identity-governance": { skill: "cybersecurity", uid: "learn.wwl.explore-foundations-of-identity-governance" },
+  "implement-container-app-hosting-azure": { skill: "cloud-computing", uid: "learn.wwl.implement-container-app-hosting-azure" },
+  "implement-windows-server-high-availability": { skill: "cloud-computing", uid: "learn.wwl.implement-windows-server-high-availability" },
+  "improve-reliability-modern-operations": { skill: "cloud-computing", uid: "learn.improve-reliability-modern-operations" },
+  "intro-to-azure-network-foundation-services": { skill: "cloud-computing", uid: "learn.intro-to-azure-network-foundation-services" },
+  "introduction-microsoft-azure-management-tasks": { skill: "cloud-computing", uid: "learn.wwl.introduction-microsoft-azure-management-tasks" },
+  "manage-cosmos-db-sql-api-solution-using-devops-practices": { skill: "cloud-computing", uid: "learn.wwl.manage-cosmos-db-sql-api-solution-using-devops-practices" },
+  "migrate-cassandra-mongo-db-workloads-to-cosmos-db": { skill: "cloud-computing", uid: "learn.wwl.migrating-cassandra-mongo-db-workloads-cosmos-db" },
+  "migrate-sap-workloads-to-azure": { skill: "cloud-computing", uid: "learn.wwl.migrate-sap-workloads-to-azure" },
+  "monitor-troubleshoot-azure-cosmos-db-sql-api-solution": { skill: "cloud-computing", uid: "learn.wwl.monitor-troubleshoot-azure-cosmos-db-sql-api-solution" },
+  "monitor-troubleshoot-azure-for-sap-workloads": { skill: "cloud-computing", uid: "learn.wwl.monitor-troubleshoot-azure-for-sap-workloads" },
+  "az-400-design-implement-dependency-management-strategy": { skill: "cloud-computing", uid: "learn.wwl.az-400-design-implement-dependency-management-strategy" },
+  "az-400-design-implement-release-strategy": { skill: "cloud-computing", uid: "learn.wwl.az-400-design-implement-release-strategy" },
+  "introduction-to-datacenter": { skill: "cloud-computing", uid: "learn.introduction-to-datacenter" },
+  "plan-implement-high-availability-disaster-recovery-environment": { skill: "cloud-computing", uid: "learn.wwl.plan-implement-ha-dr-environment" }
+} as const;
 const EXACT_BATCH_PATHS = {
   "batch-2": BATCH_2_PATHS,
   "batch-3": BATCH_3_PATHS,
@@ -284,19 +332,21 @@ const EXACT_BATCH_PATHS = {
   "batch-8": BATCH_8_PATHS,
   "batch-9": BATCH_9_PATHS,
   "batch-10": BATCH_10_PATHS,
-  "batch-11": BATCH_11_PATHS
+  "batch-11": BATCH_11_PATHS,
+  "batch-12": BATCH_12_PATHS,
+  "batch-13": BATCH_13_PATHS
 } as const;
 export type MicrosoftBatch = "canary" | keyof typeof EXACT_BATCH_PATHS;
-export type MicrosoftPathSlug = keyof typeof CANARY_PATHS | keyof typeof BATCH_2_PATHS | keyof typeof BATCH_3_PATHS | keyof typeof BATCH_4_PATHS | keyof typeof BATCH_5_PATHS | keyof typeof BATCH_6_PATHS | keyof typeof BATCH_7_PATHS | keyof typeof BATCH_8_PATHS | keyof typeof BATCH_9_PATHS | keyof typeof BATCH_10_PATHS | keyof typeof BATCH_11_PATHS;
+export type MicrosoftPathSlug = keyof typeof CANARY_PATHS | keyof typeof BATCH_2_PATHS | keyof typeof BATCH_3_PATHS | keyof typeof BATCH_4_PATHS | keyof typeof BATCH_5_PATHS | keyof typeof BATCH_6_PATHS | keyof typeof BATCH_7_PATHS | keyof typeof BATCH_8_PATHS | keyof typeof BATCH_9_PATHS | keyof typeof BATCH_10_PATHS | keyof typeof BATCH_11_PATHS | keyof typeof BATCH_12_PATHS | keyof typeof BATCH_13_PATHS;
 type Slug = MicrosoftPathSlug;
 export const readMicrosoftBatch = (value: string = "canary"): MicrosoftBatch => {
-  if (value !== "canary" && value !== "batch-2" && value !== "batch-3" && value !== "batch-4" && value !== "batch-5" && value !== "batch-6" && value !== "batch-7" && value !== "batch-8" && value !== "batch-9" && value !== "batch-10" && value !== "batch-11") {
+  if (value !== "canary" && value !== "batch-2" && value !== "batch-3" && value !== "batch-4" && value !== "batch-5" && value !== "batch-6" && value !== "batch-7" && value !== "batch-8" && value !== "batch-9" && value !== "batch-10" && value !== "batch-11" && value !== "batch-12" && value !== "batch-13") {
     throw new Error("Unknown Microsoft batch.");
   }
   return value;
 };
 export const isMicrosoftPathSlug = (slug: string): slug is Slug =>
-  Object.hasOwn(CANARY_PATHS, slug) || Object.hasOwn(BATCH_2_PATHS, slug) || Object.hasOwn(BATCH_3_PATHS, slug) || Object.hasOwn(BATCH_4_PATHS, slug) || Object.hasOwn(BATCH_5_PATHS, slug) || Object.hasOwn(BATCH_6_PATHS, slug) || Object.hasOwn(BATCH_7_PATHS, slug) || Object.hasOwn(BATCH_8_PATHS, slug) || Object.hasOwn(BATCH_9_PATHS, slug) || Object.hasOwn(BATCH_10_PATHS, slug) || Object.hasOwn(BATCH_11_PATHS, slug);
+  Object.hasOwn(CANARY_PATHS, slug) || Object.hasOwn(BATCH_2_PATHS, slug) || Object.hasOwn(BATCH_3_PATHS, slug) || Object.hasOwn(BATCH_4_PATHS, slug) || Object.hasOwn(BATCH_5_PATHS, slug) || Object.hasOwn(BATCH_6_PATHS, slug) || Object.hasOwn(BATCH_7_PATHS, slug) || Object.hasOwn(BATCH_8_PATHS, slug) || Object.hasOwn(BATCH_9_PATHS, slug) || Object.hasOwn(BATCH_10_PATHS, slug) || Object.hasOwn(BATCH_11_PATHS, slug) || Object.hasOwn(BATCH_12_PATHS, slug) || Object.hasOwn(BATCH_13_PATHS, slug);
 export const microsoftBatchForSlug = (slug: Slug): MicrosoftBatch => {
   if (Object.hasOwn(CANARY_PATHS, slug)) return "canary";
   if (Object.hasOwn(BATCH_2_PATHS, slug)) return "batch-2";
@@ -309,6 +359,8 @@ export const microsoftBatchForSlug = (slug: Slug): MicrosoftBatch => {
   if (Object.hasOwn(BATCH_9_PATHS, slug)) return "batch-9";
   if (Object.hasOwn(BATCH_10_PATHS, slug)) return "batch-10";
   if (Object.hasOwn(BATCH_11_PATHS, slug)) return "batch-11";
+  if (Object.hasOwn(BATCH_12_PATHS, slug)) return "batch-12";
+  if (Object.hasOwn(BATCH_13_PATHS, slug)) return "batch-13";
   throw new Error("Unknown Microsoft learning path.");
 };
 type ExactPath = { uid: string; skill: string };
