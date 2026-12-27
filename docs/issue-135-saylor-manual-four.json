@@ -1,0 +1,678 @@
+{
+  "batchId": "saylor-manual-four-2026-12-27",
+  "receivedAt": "2026-12-27T22:05:49Z",
+  "candidates": [
+    {
+      "candidateId": "saylor-university-manual:CS260",
+      "proposedCourseId": "saylor-university-cs260",
+      "sourceIdentity": {
+        "sourceId": "saylor-university-manual",
+        "providerCourseId": "CS260"
+      },
+      "platform": "Saylor University",
+      "provider": "Saylor University",
+      "canonicalSourceUrl": "https://learn.saylor.org/course/cs260",
+      "discoveredAt": "2026-12-27",
+      "observedAt": "2026-12-27",
+      "course": {
+        "id": "saylor-university-cs260",
+        "title": "Introduction to Cryptography and Network Security",
+        "platform": "Saylor University",
+        "url": "https://learn.saylor.org/course/cs260",
+        "skillSlug": "cybersecurity",
+        "level": "unknown",
+        "durationHours": null,
+        "language": "unknown",
+        "priceModel": "free",
+        "priceAmount": 0,
+        "currency": "USD",
+        "priceInterval": null,
+        "rating": null,
+        "reviewCount": null,
+        "certificate": true,
+        "lastUpdatedAt": null,
+        "shortDescription": null,
+        "syllabusBullets": [],
+        "prerequisitesBullets": [],
+        "source": "manual"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "sourceUrl": "https://learn.saylor.org/course/cs260",
+          "observedAt": "2026-12-27"
+        },
+        {
+          "field": "platform",
+          "sourceUrl": "https://learn.saylor.org/course/cs260",
+          "observedAt": "2026-12-27"
+        },
+        {
+          "field": "sourceUrl",
+          "sourceUrl": "https://learn.saylor.org/course/cs260",
+          "observedAt": "2026-12-27"
+        },
+        {
+          "field": "availability",
+          "sourceUrl": "https://learn.saylor.org/course/cs260",
+          "observedAt": "2026-12-27"
+        },
+        {
+          "field": "pricingOptions",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=73818",
+          "observedAt": "2026-12-27",
+          "note": "Course-specific fees and access requirements."
+        },
+        {
+          "field": "certificate",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=73818",
+          "observedAt": "2026-12-27",
+          "note": "Non-credit course certificate after passing the final exam; not professional certification."
+        },
+        {
+          "field": "continuingEducationUnits",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=73818",
+          "observedAt": "2026-12-27",
+          "note": "Completion certificate CEUs, not college credit or professional certification."
+        },
+        {
+          "field": "documentedFit",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=73818",
+          "observedAt": "2026-12-27",
+          "note": "Paraphrased course scope and starting point for review."
+        }
+      ],
+      "pricingEvidence": [
+        {
+          "id": "saylor-university-cs260-free",
+          "model": "free",
+          "amount": 0,
+          "currency": "USD",
+          "normalizedUsdAmount": 0,
+          "qualifier": "exact",
+          "cadence": "other",
+          "scope": "Self-paced training and non-credit course certificate path",
+          "normalizationBasis": "provider_published_usd",
+          "actionUrl": "https://learn.saylor.org/course/cs260",
+          "evidenceUrls": [
+            "https://learn.saylor.org/mod/page/view.php?id=73818",
+            "https://learn.saylor.org/course/cs260"
+          ],
+          "observedAt": "2026-12-27",
+          "referenceMarket": null,
+          "accessContext": "public_provider_page",
+          "conditions": "Free for full course access and the final exam for a completion certificate; an account and confirmed enrollment are required for full access."
+        }
+      ],
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.saylor.org/course/cs260",
+          "https://learn.saylor.org/mod/page/view.php?id=73818"
+        ],
+        "observedAt": "2026-12-27"
+      },
+      "sourceMetadata": {
+        "courseId": "saylor-university-cs260",
+        "sourceUrl": "https://learn.saylor.org/course/cs260",
+        "sourceType": "official_provider_page",
+        "verificationStatus": "partially_verified",
+        "publicationStatus": "published",
+        "lastVerifiedAt": "2026-12-27",
+        "verifiedFields": {
+          "title": true,
+          "platform": true,
+          "sourceUrl": true,
+          "availability": true,
+          "price": true,
+          "pricingOptions": true,
+          "level": false,
+          "certificate": true,
+          "duration": false,
+          "language": false,
+          "rating": false,
+          "reviewCount": false
+        },
+        "attribution": {
+          "creator": "Saylor University",
+          "sourceUrl": "https://learn.saylor.org/course/cs260",
+          "syllabusUrl": "https://learn.saylor.org/mod/page/view.php?id=73818",
+          "termsUrl": "https://www.saylor.org/TermsOfUse",
+          "license": "CC BY 3.0 Unported",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "changes": "Selected and normalized first-party listing facts only; no source media, third-party content, or final exams reproduced."
+        },
+        "notes": "Manual staging-only candidate. Completion certificate requires at least 70% on the final exam. No academic credit, professional certification, proctoring requirement, endorsement, exact duration or primary taught language is asserted. Software and tool costs outside the course are not represented.",
+        "documentedFit": {
+          "scope": "Applied cryptography, including symmetric and public-key methods, authentication and key management.",
+          "startingPoint": "Basic Python and comfort with mathematics are assumed for implementation exercises.",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=73818"
+        },
+        "completionCertificate": {
+          "continuingEducationUnits": 5,
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=73818"
+        },
+        "listingEvidence": {
+          "observedOn": "2026-12-27",
+          "course": {
+            "url": "https://learn.saylor.org/course/cs260",
+            "httpStatus": 200,
+            "sha256": "884a0f5e4fde6d1c0d1481840b81101954b4ae7d8906d77a912981adf5a25c73"
+          },
+          "syllabus": {
+            "url": "https://learn.saylor.org/mod/page/view.php?id=73818",
+            "httpStatus": 200,
+            "sha256": "7b8f3608c49431a3a7070cb49aa6d6d232c8920acecfc61c9ba0efc93ea732ff"
+          },
+          "nonCreditCompletionReference": "https://support.saylor.org/hc/en-us/articles/23586212781844-FAQ-General",
+          "estimatedAverageHours": 50,
+          "evidenceScope": "Exact public course and syllabus affirm free course/certificate path, enrollment, exam threshold and CEUs; course-specific original content is CC BY 3.0, excluding final exams and third-party material. Duration is a provider estimate retained as provenance only."
+        }
+      }
+    },
+    {
+      "candidateId": "saylor-university-manual:CS406",
+      "proposedCourseId": "saylor-university-cs406",
+      "sourceIdentity": {
+        "sourceId": "saylor-university-manual",
+        "providerCourseId": "CS406"
+      },
+      "platform": "Saylor University",
+      "provider": "Saylor University",
+      "canonicalSourceUrl": "https://learn.saylor.org/course/cs406",
+      "discoveredAt": "2026-12-27",
+      "observedAt": "2026-12-27",
+      "course": {
+        "id": "saylor-university-cs406",
+        "title": "Information Security",
+        "platform": "Saylor University",
+        "url": "https://learn.saylor.org/course/cs406",
+        "skillSlug": "cybersecurity",
+        "level": "unknown",
+        "durationHours": null,
+        "language": "unknown",
+        "priceModel": "free",
+        "priceAmount": 0,
+        "currency": "USD",
+        "priceInterval": null,
+        "rating": null,
+        "reviewCount": null,
+        "certificate": true,
+        "lastUpdatedAt": null,
+        "shortDescription": null,
+        "syllabusBullets": [],
+        "prerequisitesBullets": [],
+        "source": "manual"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "sourceUrl": "https://learn.saylor.org/course/cs406",
+          "observedAt": "2026-12-27"
+        },
+        {
+          "field": "platform",
+          "sourceUrl": "https://learn.saylor.org/course/cs406",
+          "observedAt": "2026-12-27"
+        },
+        {
+          "field": "sourceUrl",
+          "sourceUrl": "https://learn.saylor.org/course/cs406",
+          "observedAt": "2026-12-27"
+        },
+        {
+          "field": "availability",
+          "sourceUrl": "https://learn.saylor.org/course/cs406",
+          "observedAt": "2026-12-27"
+        },
+        {
+          "field": "pricingOptions",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=29506",
+          "observedAt": "2026-12-27",
+          "note": "Course-specific fees and access requirements."
+        },
+        {
+          "field": "certificate",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=29506",
+          "observedAt": "2026-12-27",
+          "note": "Non-credit course certificate after passing the final exam; not professional certification."
+        },
+        {
+          "field": "continuingEducationUnits",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=29506",
+          "observedAt": "2026-12-27",
+          "note": "Completion certificate CEUs, not college credit or professional certification."
+        },
+        {
+          "field": "documentedFit",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=29506",
+          "observedAt": "2026-12-27",
+          "note": "Paraphrased course scope and starting point for review."
+        }
+      ],
+      "pricingEvidence": [
+        {
+          "id": "saylor-university-cs406-free",
+          "model": "free",
+          "amount": 0,
+          "currency": "USD",
+          "normalizedUsdAmount": 0,
+          "qualifier": "exact",
+          "cadence": "other",
+          "scope": "Self-paced training and non-credit course certificate path",
+          "normalizationBasis": "provider_published_usd",
+          "actionUrl": "https://learn.saylor.org/course/cs406",
+          "evidenceUrls": [
+            "https://learn.saylor.org/mod/page/view.php?id=29506",
+            "https://learn.saylor.org/course/cs406"
+          ],
+          "observedAt": "2026-12-27",
+          "referenceMarket": null,
+          "accessContext": "public_provider_page",
+          "conditions": "Free for full course access and the final exam for a completion certificate; an account and confirmed enrollment are required for full access."
+        }
+      ],
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.saylor.org/course/cs406",
+          "https://learn.saylor.org/mod/page/view.php?id=29506"
+        ],
+        "observedAt": "2026-12-27"
+      },
+      "sourceMetadata": {
+        "courseId": "saylor-university-cs406",
+        "sourceUrl": "https://learn.saylor.org/course/cs406",
+        "sourceType": "official_provider_page",
+        "verificationStatus": "partially_verified",
+        "publicationStatus": "published",
+        "lastVerifiedAt": "2026-12-27",
+        "verifiedFields": {
+          "title": true,
+          "platform": true,
+          "sourceUrl": true,
+          "availability": true,
+          "price": true,
+          "pricingOptions": true,
+          "level": false,
+          "certificate": true,
+          "duration": false,
+          "language": false,
+          "rating": false,
+          "reviewCount": false
+        },
+        "attribution": {
+          "creator": "Saylor University",
+          "sourceUrl": "https://learn.saylor.org/course/cs406",
+          "syllabusUrl": "https://learn.saylor.org/mod/page/view.php?id=29506",
+          "termsUrl": "https://www.saylor.org/TermsOfUse",
+          "license": "CC BY 3.0 Unported",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "changes": "Selected and normalized first-party listing facts only; no source media, third-party content, or final exams reproduced."
+        },
+        "notes": "Manual staging-only candidate. Completion certificate requires at least 70% on the final exam. No academic credit, professional certification, proctoring requirement, endorsement, exact duration or primary taught language is asserted. Software and tool costs outside the course are not represented.",
+        "documentedFit": {
+          "scope": "Information protection principles, access controls, cryptography, secure networks, system hardening and privacy.",
+          "startingPoint": "Broad information security foundations rather than a vendor certification pathway.",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=29506"
+        },
+        "completionCertificate": {
+          "continuingEducationUnits": 4.6,
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=29506"
+        },
+        "listingEvidence": {
+          "observedOn": "2026-12-27",
+          "course": {
+            "url": "https://learn.saylor.org/course/cs406",
+            "httpStatus": 200,
+            "sha256": "d1be08ee14ca9d3ad1b9bcf9615b93067837772577c3db72df4c2aa33dc0b296"
+          },
+          "syllabus": {
+            "url": "https://learn.saylor.org/mod/page/view.php?id=29506",
+            "httpStatus": 200,
+            "sha256": "3f70c3d70c457b35ca0711999ce2332ec593e8d7cb410d50082a26702611f6dc"
+          },
+          "nonCreditCompletionReference": "https://support.saylor.org/hc/en-us/articles/23586212781844-FAQ-General",
+          "estimatedAverageHours": 46,
+          "evidenceScope": "Exact public course and syllabus affirm free course/certificate path, enrollment, exam threshold and CEUs; course-specific original content is CC BY 3.0, excluding final exams and third-party material. Duration is a provider estimate retained as provenance only."
+        }
+      }
+    },
+    {
+      "candidateId": "saylor-university-manual:PRDV420",
+      "proposedCourseId": "saylor-university-prdv420",
+      "sourceIdentity": {
+        "sourceId": "saylor-university-manual",
+        "providerCourseId": "PRDV420"
+      },
+      "platform": "Saylor University",
+      "provider": "Saylor University",
+      "canonicalSourceUrl": "https://learn.saylor.org/course/prdv420?section=0",
+      "discoveredAt": "2026-12-27",
+      "observedAt": "2026-12-27",
+      "course": {
+        "id": "saylor-university-prdv420",
+        "title": "Introduction to R Programming",
+        "platform": "Saylor University",
+        "url": "https://learn.saylor.org/course/prdv420?section=0",
+        "skillSlug": "data-analysis",
+        "level": "unknown",
+        "durationHours": null,
+        "language": "unknown",
+        "priceModel": "free",
+        "priceAmount": 0,
+        "currency": "USD",
+        "priceInterval": null,
+        "rating": null,
+        "reviewCount": null,
+        "certificate": true,
+        "lastUpdatedAt": null,
+        "shortDescription": null,
+        "syllabusBullets": [],
+        "prerequisitesBullets": [],
+        "source": "manual"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "sourceUrl": "https://learn.saylor.org/course/prdv420?section=0",
+          "observedAt": "2026-12-27"
+        },
+        {
+          "field": "platform",
+          "sourceUrl": "https://learn.saylor.org/course/prdv420?section=0",
+          "observedAt": "2026-12-27"
+        },
+        {
+          "field": "sourceUrl",
+          "sourceUrl": "https://learn.saylor.org/course/prdv420?section=0",
+          "observedAt": "2026-12-27"
+        },
+        {
+          "field": "availability",
+          "sourceUrl": "https://learn.saylor.org/course/prdv420?section=0",
+          "observedAt": "2026-12-27"
+        },
+        {
+          "field": "pricingOptions",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=56581",
+          "observedAt": "2026-12-27",
+          "note": "Course-specific fees and access requirements."
+        },
+        {
+          "field": "certificate",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=56581",
+          "observedAt": "2026-12-27",
+          "note": "Non-credit course certificate after passing the final exam; not professional certification."
+        },
+        {
+          "field": "continuingEducationUnits",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=56581",
+          "observedAt": "2026-12-27",
+          "note": "Completion certificate CEUs, not college credit or professional certification."
+        },
+        {
+          "field": "documentedFit",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=56581",
+          "observedAt": "2026-12-27",
+          "note": "Paraphrased course scope and starting point for review."
+        }
+      ],
+      "pricingEvidence": [
+        {
+          "id": "saylor-university-prdv420-free",
+          "model": "free",
+          "amount": 0,
+          "currency": "USD",
+          "normalizedUsdAmount": 0,
+          "qualifier": "exact",
+          "cadence": "other",
+          "scope": "Self-paced training and non-credit course certificate path",
+          "normalizationBasis": "provider_published_usd",
+          "actionUrl": "https://learn.saylor.org/course/prdv420?section=0",
+          "evidenceUrls": [
+            "https://learn.saylor.org/mod/page/view.php?id=56581",
+            "https://learn.saylor.org/course/prdv420?section=0"
+          ],
+          "observedAt": "2026-12-27",
+          "referenceMarket": null,
+          "accessContext": "public_provider_page",
+          "conditions": "Free for full course access and the final exam for a completion certificate; an account and confirmed enrollment are required for full access."
+        }
+      ],
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.saylor.org/course/prdv420?section=0",
+          "https://learn.saylor.org/mod/page/view.php?id=56581"
+        ],
+        "observedAt": "2026-12-27"
+      },
+      "sourceMetadata": {
+        "courseId": "saylor-university-prdv420",
+        "sourceUrl": "https://learn.saylor.org/course/prdv420?section=0",
+        "sourceType": "official_provider_page",
+        "verificationStatus": "partially_verified",
+        "publicationStatus": "published",
+        "lastVerifiedAt": "2026-12-27",
+        "verifiedFields": {
+          "title": true,
+          "platform": true,
+          "sourceUrl": true,
+          "availability": true,
+          "price": true,
+          "pricingOptions": true,
+          "level": false,
+          "certificate": true,
+          "duration": false,
+          "language": false,
+          "rating": false,
+          "reviewCount": false
+        },
+        "attribution": {
+          "creator": "Saylor University",
+          "sourceUrl": "https://learn.saylor.org/course/prdv420?section=0",
+          "syllabusUrl": "https://learn.saylor.org/mod/page/view.php?id=56581",
+          "termsUrl": "https://www.saylor.org/TermsOfUse",
+          "license": "CC BY 3.0 Unported",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "changes": "Selected and normalized first-party listing facts only; no source media, third-party content, or final exams reproduced."
+        },
+        "notes": "Manual staging-only candidate. Completion certificate requires at least 70% on the final exam. No academic credit, professional certification, proctoring requirement, endorsement, exact duration or primary taught language is asserted. Software and tool costs outside the course are not represented.",
+        "documentedFit": {
+          "scope": "Data import, manipulation, visualization and statistical functions with R and RStudio.",
+          "startingPoint": "Designed for new R users, including those without programming experience.",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=56581"
+        },
+        "completionCertificate": {
+          "continuingEducationUnits": 1.3,
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=56581"
+        },
+        "listingEvidence": {
+          "observedOn": "2026-12-27",
+          "course": {
+            "url": "https://learn.saylor.org/course/prdv420?section=0",
+            "httpStatus": 200,
+            "sha256": "5fb88357941ebac5a403be93318fab3d10d9c44c55f44fb6dbca253dcc6cc066"
+          },
+          "syllabus": {
+            "url": "https://learn.saylor.org/mod/page/view.php?id=56581",
+            "httpStatus": 200,
+            "sha256": "0b23d3872036499ae8367ca890a6d690f85179833b75aa33c3d0b32e3e155dc9"
+          },
+          "nonCreditCompletionReference": "https://support.saylor.org/hc/en-us/articles/23586212781844-FAQ-General",
+          "estimatedAverageHours": 13,
+          "evidenceScope": "Exact public course and syllabus affirm free course/certificate path, enrollment, exam threshold and CEUs; course-specific original content is CC BY 3.0, excluding final exams and third-party material. Duration is a provider estimate retained as provenance only."
+        }
+      }
+    },
+    {
+      "candidateId": "saylor-university-manual:BUS204",
+      "proposedCourseId": "saylor-university-bus204",
+      "sourceIdentity": {
+        "sourceId": "saylor-university-manual",
+        "providerCourseId": "BUS204"
+      },
+      "platform": "Saylor University",
+      "provider": "Saylor University",
+      "canonicalSourceUrl": "https://learn.saylor.org/course/bus204",
+      "discoveredAt": "2026-12-27",
+      "observedAt": "2026-12-27",
+      "course": {
+        "id": "saylor-university-bus204",
+        "title": "Business Statistics",
+        "platform": "Saylor University",
+        "url": "https://learn.saylor.org/course/bus204",
+        "skillSlug": "data-analysis",
+        "level": "unknown",
+        "durationHours": null,
+        "language": "unknown",
+        "priceModel": "free",
+        "priceAmount": 0,
+        "currency": "USD",
+        "priceInterval": null,
+        "rating": null,
+        "reviewCount": null,
+        "certificate": true,
+        "lastUpdatedAt": null,
+        "shortDescription": null,
+        "syllabusBullets": [],
+        "prerequisitesBullets": [],
+        "source": "manual"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "sourceUrl": "https://learn.saylor.org/course/bus204",
+          "observedAt": "2026-12-27"
+        },
+        {
+          "field": "platform",
+          "sourceUrl": "https://learn.saylor.org/course/bus204",
+          "observedAt": "2026-12-27"
+        },
+        {
+          "field": "sourceUrl",
+          "sourceUrl": "https://learn.saylor.org/course/bus204",
+          "observedAt": "2026-12-27"
+        },
+        {
+          "field": "availability",
+          "sourceUrl": "https://learn.saylor.org/course/bus204",
+          "observedAt": "2026-12-27"
+        },
+        {
+          "field": "pricingOptions",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=88774",
+          "observedAt": "2026-12-27",
+          "note": "Course-specific fees and access requirements."
+        },
+        {
+          "field": "certificate",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=88774",
+          "observedAt": "2026-12-27",
+          "note": "Non-credit certificate after passing the free online-proctored Certificate Final Exam. Optional ACE credit exam is separate."
+        },
+        {
+          "field": "continuingEducationUnits",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=88774",
+          "observedAt": "2026-12-27",
+          "note": "Completion certificate CEUs, not college credit or professional certification."
+        },
+        {
+          "field": "documentedFit",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=88774",
+          "observedAt": "2026-12-27",
+          "note": "Paraphrased course scope and starting point for review."
+        }
+      ],
+      "pricingEvidence": [
+        {
+          "id": "saylor-university-bus204-free",
+          "model": "free",
+          "amount": 0,
+          "currency": "USD",
+          "normalizedUsdAmount": 0,
+          "qualifier": "exact",
+          "cadence": "other",
+          "scope": "Self-paced training and non-credit course certificate path",
+          "normalizationBasis": "provider_published_usd",
+          "actionUrl": "https://learn.saylor.org/course/bus204",
+          "evidenceUrls": [
+            "https://learn.saylor.org/mod/page/view.php?id=88774",
+            "https://learn.saylor.org/course/bus204"
+          ],
+          "observedAt": "2026-12-27",
+          "referenceMarket": null,
+          "accessContext": "public_provider_page",
+          "conditions": "Full access requires an account and enrollment. Training and the online-proctored final for a non-credit completion certificate are free; the optional ACE recommended credit exam is separate and may incur proctoring charges."
+        }
+      ],
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.saylor.org/course/bus204",
+          "https://learn.saylor.org/mod/page/view.php?id=88774"
+        ],
+        "observedAt": "2026-12-27"
+      },
+      "sourceMetadata": {
+        "courseId": "saylor-university-bus204",
+        "sourceUrl": "https://learn.saylor.org/course/bus204",
+        "sourceType": "official_provider_page",
+        "verificationStatus": "partially_verified",
+        "publicationStatus": "published",
+        "lastVerifiedAt": "2026-12-27",
+        "verifiedFields": {
+          "title": true,
+          "platform": true,
+          "sourceUrl": true,
+          "availability": true,
+          "price": true,
+          "pricingOptions": true,
+          "level": false,
+          "certificate": true,
+          "duration": false,
+          "language": false,
+          "rating": false,
+          "reviewCount": false
+        },
+        "attribution": {
+          "creator": "Saylor University",
+          "sourceUrl": "https://learn.saylor.org/course/bus204",
+          "syllabusUrl": "https://learn.saylor.org/mod/page/view.php?id=88774",
+          "termsUrl": "https://www.saylor.org/TermsOfUse",
+          "license": "CC BY 3.0 Unported",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "changes": "Selected and normalized first-party listing facts only; no source media, third-party content, or final exams reproduced."
+        },
+        "notes": "Manual staging-only candidate. Free non-credit completion certificate requires at least 70% on the online-proctored Certificate Final Exam. Optional ACE credit is separate and may have proctoring charges. No professional certification, college-credit entitlement, exact duration or primary taught language is asserted.",
+        "documentedFit": {
+          "scope": "Applied workplace statistics including distributions, probability, sampling, inference and regression.",
+          "startingPoint": "Statistical concepts for business decision-making; not a tool-specific analytics certification.",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=88774"
+        },
+        "completionCertificate": {
+          "continuingEducationUnits": 4,
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=88774"
+        },
+        "listingEvidence": {
+          "observedOn": "2026-12-27",
+          "course": {
+            "url": "https://learn.saylor.org/course/bus204",
+            "httpStatus": 200,
+            "sha256": "b6514837649f03964f95fdcc8f17e1a98dc4c6cd9da7ef391fca65287e99ec8c"
+          },
+          "syllabus": {
+            "url": "https://learn.saylor.org/mod/page/view.php?id=88774",
+            "httpStatus": 200,
+            "sha256": "003b1397f218e4138dbaa9c7ccce9873df1d9b082222ab8d92f9439b232cf0ec"
+          },
+          "nonCreditCompletionReference": "https://support.saylor.org/hc/en-us/articles/23586212781844-FAQ-General",
+          "estimatedAverageHours": 40,
+          "evidenceScope": "Exact public course and syllabus affirm free course/certificate path, enrollment, exam threshold and CEUs; course-specific original content is CC BY 3.0, excluding final exams and third-party material. Duration is a provider estimate retained as provenance only."
+        }
+      }
+    }
+  ]
+}
