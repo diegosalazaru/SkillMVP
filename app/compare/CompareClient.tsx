@@ -10,6 +10,7 @@ import {
   formatSourcePricingAmount,
   getActionablePricingOptions,
   getAcademyTrainingAccess,
+  getMicrosoftTrainingAccess,
   getCourseSnapshot,
   getDecisionSummary,
   getPendingDataRisks,
@@ -48,7 +49,8 @@ const pricingModelLabels = {
 
 const PricingCommitmentCard = ({ course }: { course: Course }) => {
   const pricingOptions = getActionablePricingOptions(course);
-  const trainingAccess = getAcademyTrainingAccess(course);
+  const academyAccess = getAcademyTrainingAccess(course);
+  const trainingAccess = academyAccess ?? getMicrosoftTrainingAccess(course);
 
   return (
     <article className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
@@ -71,9 +73,11 @@ const PricingCommitmentCard = ({ course }: { course: Course }) => {
         <div className="mt-4 rounded-xl border border-blue-100 bg-blue-50/60 p-4 text-sm text-slate-800">
           <p className="font-semibold">{trainingAccess.label}</p>
           <p className="mt-2">{trainingAccess.note}</p>
-          <a className="mt-2 inline-block font-semibold text-blue-700 underline" href={course.externalUrl}>
-            Official Academy course
-          </a>
+          {academyAccess ? (
+            <a className="mt-2 inline-block font-semibold text-blue-700 underline" href={course.externalUrl}>
+              Official Academy course
+            </a>
+          ) : null}
         </div>
       ) : pricingOptions.length > 0 ? (
         <div className="mt-4 space-y-4">
@@ -356,12 +360,15 @@ export default function CompareClient() {
   const hasOtherCourse = pair.some((course) => !course.saylorListing);
   const hasAcademyAccess = pair.some((course) => getAcademyTrainingAccess(course));
   const hasDrChuckAccess = pair.some((course) => course.drChuckListing);
-  const checklist = hasListedSaylor || hasAcademyAccess || hasDrChuckAccess
+  const hasMicrosoftAccess = pair.some((course) => getMicrosoftTrainingAccess(course));
+  const checklist = hasListedSaylor || hasAcademyAccess || hasDrChuckAccess || hasMicrosoftAccess
     ? [
         ...pair.map((course) => course.saylorListing
           ? `I checked free enrollment and the non-credit certificate exam for ${course.title}.`
           : course.drChuckListing
             ? `I checked free course access and separate external credential terms for ${course.title}.`
+            : getMicrosoftTrainingAccess(course)
+            ? `I checked free Microsoft Learn training and any separate exam or service costs for ${course.title}.`
             : getAcademyTrainingAccess(course)
             ? `I checked Academy training access and whether separate credential terms apply to ${course.title}.`
             : `I checked the final price and any applicable payment terms for ${course.title}.`),
@@ -379,7 +386,7 @@ export default function CompareClient() {
           {leftCourse.title} vs {rightCourse.title}
         </h1>
         <p className="max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg">
-          {hasListedSaylor || hasAcademyAccess || hasDrChuckAccess
+          {hasListedSaylor || hasAcademyAccess || hasDrChuckAccess || hasMicrosoftAccess
             ? "Compare verified access terms, practical differences, and uncertainty before checking the provider pages."
             : "Compare current payment commitments, practical differences, and uncertainty before using provider checkout for final confirmation."}
         </p>
@@ -457,10 +464,12 @@ export default function CompareClient() {
             Pricing commitments
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-950">
-            {hasAcademyAccess || hasDrChuckAccess ? "Current training access and pricing" : "Current verified pricing"}
+            {hasAcademyAccess || hasDrChuckAccess || hasMicrosoftAccess ? "Current training access and pricing" : "Current verified pricing"}
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            {hasDrChuckAccess
+            {hasMicrosoftAccess
+              ? "Free Microsoft Learn self-paced training excludes certification exams and separately billed services. Any other published payment paths retain their USD terms and qualifiers."
+              : hasDrChuckAccess
               ? "Free PY4E course access is separate from external credential offerings. Other published payment paths retain their USD terms and qualifiers."
               : hasAcademyAccess
               ? "Free Academy materials are shown separately from credential terms and any published payment paths. Any starting-price qualifiers, taxes, and market terms still apply to the other option."
@@ -537,7 +546,9 @@ export default function CompareClient() {
             Verify current terms, then act
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            {hasDrChuckAccess
+            {hasMicrosoftAccess
+              ? "Confirm free training access and any separate certification exam or billed service costs. For paid options, check regional terms and provider checkout."
+              : hasDrChuckAccess
               ? "Confirm free PY4E access and any separate credential terms. If an option requires payment, check regional terms and provider checkout."
               : hasAcademyAccess
               ? "Confirm Academy training access and any separate credential terms. If an option requires payment, check taxes, eligibility, and regional terms at provider checkout."

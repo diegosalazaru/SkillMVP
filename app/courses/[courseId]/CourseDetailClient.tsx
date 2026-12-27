@@ -10,6 +10,7 @@ import {
   getDistinctPricingAction,
   getCourseDecisionSummary,
   getCourseFitBullets,
+  getListedTrainingAccess,
   hasStartingAtPricing,
   isDurationPending
 } from "@/lib/decision-support";
@@ -66,6 +67,7 @@ export default function CourseDetailClient({ courseId }: CourseDetailClientProps
   const hasPrerequisites = course.prerequisitesBullets.length > 0;
   const compareHref =
     selectedIds.length === 2 ? `/compare?ids=${selectedIds.join(",")}` : null;
+  const listedTrainingAccess = getListedTrainingAccess(course);
   const pendingImpacts = [
     course.rating == null
       ? "Rating and review count are unavailable, so Skills Compare cannot use social proof as a decision signal."
@@ -74,6 +76,8 @@ export default function CourseDetailClient({ courseId }: CourseDetailClientProps
       ? course.drChuckListing.access
       : course.saylorListing
       ? "The course and non-credit certificate are free; enrollment and exam requirements apply."
+      : listedTrainingAccess
+      ? listedTrainingAccess.note
       : getActionablePricingOptions(course).length === 0
       ? "Exact price is pending, so total cost must be confirmed on the provider page."
       : hasStartingAtPricing(course)

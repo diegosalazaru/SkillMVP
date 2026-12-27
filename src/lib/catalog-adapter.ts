@@ -7,6 +7,7 @@ import { canExposeAcademyOrigin } from "./data-europa-academy-attribution";
 import { ACADEMY_PLATFORM } from "./data-europa-academy-source";
 import { hasSaylorMetadata, isSaylorCourseOrigin, resolveSaylorListing, SAYLOR_PLATFORM } from "./saylor-listing";
 import { DR_CHUCK_PLATFORM, PY4E_PRICE_LABEL, resolveDrChuckListing } from "./dr-chuck-listing";
+import { resolveMicrosoftTrainingAccess } from "./microsoft-training-access";
 import type { Course } from "@/types/course";
 
 const mapPlatform = (platform: string): Course["platform"] | null => {
@@ -140,6 +141,7 @@ const mapCourse = (course: NormalizedCourse): Course | null => {
   if (saylorListing === false) return null;
   const drChuckListing = resolveDrChuckListing(course, normalizedCatalog, sourceMetadata);
   if (drChuckListing === false) return null;
+  const microsoftTrainingAccess = resolveMicrosoftTrainingAccess(course, matches);
 
   return {
     id: course.id,
@@ -151,7 +153,9 @@ const mapCourse = (course: NormalizedCourse): Course | null => {
     priceAmount: course.priceAmount,
     currency: course.currency,
     priceInterval: course.priceInterval,
-    priceText: saylorListing ? "Free course and non-credit certificate" : drChuckListing ? PY4E_PRICE_LABEL : formatPriceText(course),
+    priceText: saylorListing ? "Free course and non-credit certificate" : drChuckListing ? PY4E_PRICE_LABEL :
+      microsoftTrainingAccess?.label ?? (course.platform === "Microsoft Learn" && course.priceModel === "free" &&
+        course.pricingOptions.length === 0 ? "Price not verified" : formatPriceText(course)),
     durationHours: course.durationHours,
     durationText: formatDurationText(course.durationHours, course.workload),
     rating: course.rating,
@@ -171,6 +175,7 @@ const mapCourse = (course: NormalizedCourse): Course | null => {
     externalUrl: course.url,
     ...(saylorListing ? { saylorListing } : {}),
     ...(drChuckListing ? { drChuckListing } : {}),
+    ...(microsoftTrainingAccess ? { microsoftTrainingAccess } : {}),
     verifiedFields: sourceMetadataByCourseId.get(course.id)?.verifiedFields ?? {}
   };
 };

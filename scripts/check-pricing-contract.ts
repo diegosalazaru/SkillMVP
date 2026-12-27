@@ -4,21 +4,30 @@ import { courses, formatPriceText } from "../src/lib/catalog-adapter";
 import {
   buildComparisonRows,
   formatPricingOption,
+  formatCoursePricing,
   formatSourcePricingAmount,
   getActionablePricingOptions,
   getDistinctPricingAction,
   getAcademyTrainingAccess,
+  getMicrosoftTrainingAccess,
+  getListedTrainingAccess,
+  isExactPricePending,
   getCourseDecisionSummary,
   getCourseSnapshot,
   getPairDecisionReadiness,
   getPendingDataRisks,
   getVerifyBeforeEnrollingItems,
-  type PricingOption
+  type PricingOption,
+  type ComparisonRow
 } from "../src/lib/decision-support";
 import { trackOutboundCourseClick } from "../src/lib/outbound-tracking";
 import { isActionablePricingOption } from "../src/lib/pricing-contract";
 import { CourseSchema, type Course as NormalizedCourse } from "../src/lib/schema/course";
 import type { Course } from "../src/types/course";
+import normalizedCatalog from "../data/normalized/courses.json";
+import sourceMetadata from "../data/normalized/course-source-metadata.json";
+import { resolveMicrosoftTrainingAccess, MICROSOFT_TRAINING_LABEL } from "../src/lib/microsoft-training-access";
+import { AcceptedSourceMetadataSchema } from "../src/lib/schema/candidate";
 
 type RawPricingOption = Omit<PricingOption, "qualifier"> & {
   qualifier?: PricingOption["qualifier"];
@@ -370,4 +379,66 @@ for (const academy of academyCourses) {
 assert.equal(getAcademyTrainingAccess(saylorCourse), null);
 assert.equal(getAcademyTrainingAccess({...startingCourse, title:"Synthetic qualified DataCamp path"}), null);
 
-console.log("[check:pricing-contract] Exact, starting-at, free, invalid-zero, and Compare regressions passed.");
+
+// All published listing-only Microsoft Learn paths must retain the exact attested scope,
+// without turning source metadata into a structured offer or a decision-grade price.
+const listedMicrosoft = CourseSchema.array().parse(normalizedCatalog).filter(course =>
+  course.platform === "Microsoft Learn" && course.priceModel === "free" && course.pricingOptions.length === 0);
+assert.ok(listedMicrosoft.length >= 2);
+for (const raw of listedMicrosoft) {
+  const rows = sourceMetadata.filter(row => row.courseId === raw.id);
+  const marker = resolveMicrosoftTrainingAccess(raw, rows);
+  assert.ok(marker, raw.id);
+  const course = courses.find(item => item.id === raw.id);
+  assert.ok(course, raw.id);
+  assert.deepEqual(getMicrosoftTrainingAccess(course), marker);
+  assert.equal(course.priceText, MICROSOFT_TRAINING_LABEL);
+  assert.deepEqual(getActionablePricingOptions(course), []);
+  assert.equal(getPairDecisionReadiness(course, exactCourse).pricingReady, false);
+  assert.equal(getDistinctPricingAction(course), null);
+  assert.deepEqual(getCourseSnapshot(course).pricing, [marker.label, marker.note]);
+  assert.match(getCourseDecisionSummary(course).known.join(" "), /Free Microsoft Learn self-paced training/);
+  assert.match(getVerifyBeforeEnrollingItems(course).join(" "), /separate certification exam or billed service costs/);
+}
+const ms = courses.find(course => course.id === "microsoft-learn-3f5f11233fbfc3ff62dc9ed1");
+const ms2 = courses.find(course => course.id === "microsoft-learn-5ca0a8476f955aa8d51931b7");
+assert.ok(ms && ms2);
+for (const right of [exactCourse, ms2]) {
+  const row: ComparisonRow = buildComparisonRows(ms, right)[0];
+  assert.equal(row.label, "Training access and pricing");
+  assert.equal(row.status, "Insufficient data");
+  assert.equal(row.left, MICROSOFT_TRAINING_LABEL);
+  assert.match(row.interpretation, /comparable credential, exam or paid-service costs are not established/);
+}
+const msRisks = getPendingDataRisks([ms, ms2]).join(" ");
+assert.match(msRisks, /certification exams and separately billed services are excluded/);
+assert.doesNotMatch(msRisks, /checkout|access path is not verified/);
+const paidRisks = getPendingDataRisks([ms, exactCourse]).join(" ");
+assert.match(paidRisks, /other course’s pricing was checked/);
+assert.doesNotMatch(paidRisks, /access path is not verified/);
+
+const rawMs = listedMicrosoft.find(course => course.id === ms.id);
+assert.ok(rawMs);
+const rawMsRows = sourceMetadata.filter(row => row.courseId === ms.id);
+const msMeta = AcceptedSourceMetadataSchema.parse(rawMsRows[0]);
+assert.equal(resolveMicrosoftTrainingAccess(rawMs, []), null);
+assert.equal(resolveMicrosoftTrainingAccess(rawMs, [...rawMsRows, ...rawMsRows]), null);
+assert.equal(resolveMicrosoftTrainingAccess(rawMs, [{...msMeta, sourceRevision:"0".repeat(40)}]), null);
+assert.equal(resolveMicrosoftTrainingAccess(rawMs, [{...msMeta, sourceUrl:"https://example.test/course"}]), null);
+assert.equal(resolveMicrosoftTrainingAccess(rawMs, [{...msMeta, verifiedFields:{...msMeta.verifiedFields, price:false}}]), null);
+assert.equal(resolveMicrosoftTrainingAccess(rawMs, [{...msMeta, machineDecision:{...msMeta.machineDecision, policyId:"wrong"}}]), null);
+assert.equal(resolveMicrosoftTrainingAccess(rawMs, [{...msMeta, pricingEvidence:[]}]), null);
+assert.equal(resolveMicrosoftTrainingAccess(rawMs, [{...msMeta, pricingEvidence:[{...msMeta.pricingEvidence![0], scope:"A paid credential"}]}]), null);
+assert.equal(resolveMicrosoftTrainingAccess({...rawMs, certificate:true}, rawMsRows), null);
+const rawZero: Course = {...ms, microsoftTrainingAccess:undefined, priceText:"Free"};
+assert.equal(getListedTrainingAccess(rawZero), null);
+assert.equal(formatCoursePricing(rawZero), "Price not verified");
+assert.equal(isExactPricePending(rawZero), true);
+assert.equal(buildComparisonRows(rawZero, exactCourse)[0]?.status, "Insufficient data");
+assert.equal(buildComparisonRows(rawZero, rawZero)[0]?.status, "Insufficient data");
+assert.equal(getMicrosoftTrainingAccess({...ms, verifiedFields:{...ms.verifiedFields, price:false}}), null);
+assert.equal(getMicrosoftTrainingAccess({...ms, externalUrl:"https://example.test/course"}), null);
+assert.match(getListedTrainingAccess(academyCourses[0])?.note ?? "", /Certificate and exam terms are not verified/);
+assert.equal(buildComparisonRows(academyCourses[0], exactCourse)[0]?.status, "Insufficient data");
+
+console.log("[check:pricing-contract] Exact, starting-at, free, invalid-zero, listing-only training scope, and Compare regressions passed.");

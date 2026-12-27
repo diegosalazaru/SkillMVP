@@ -1,5 +1,6 @@
 import type { SaylorListing } from "../lib/saylor-listing";
 import type { DrChuckListing } from "../lib/dr-chuck-listing";
+import type { MicrosoftTrainingAccess } from "../lib/microsoft-training-access";
 
 export type Course = {
   id: string;
@@ -79,6 +80,7 @@ export type Course = {
   externalUrl: string;
   saylorListing?: SaylorListing;
   drChuckListing?: DrChuckListing;
+  microsoftTrainingAccess?: MicrosoftTrainingAccess;
   verifiedFields?: Partial<
     Record<
       | "platform"
