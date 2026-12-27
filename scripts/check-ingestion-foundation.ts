@@ -664,7 +664,7 @@ const saylorFourValidated=validateCandidateBatch(saylorFourInput,saylorFourAsOf)
 const saylorFourReport=buildBatchReport(saylorFourValidated,saylorFourAsOf);
 assert.deepEqual([saylorFourReport.candidatesReceived,saylorFourReport.reviewReady,saylorFourReport.quarantined,saylorFourReport.promoted],[4,4,0,0]);
 assert.deepEqual(validateCandidateBatch(saylorFourValidated,saylorFourAsOf).batch,saylorFourValidated);
-assert.deepEqual(saylorFourValidated.candidates.map((record)=>record.sourceIdentity.providerCourseId),["CS260","CS406","PRDV420","BUS204"]);
+assert.deepEqual(saylorFourValidated.candidates.map((record)=>record.sourceIdentity.providerCourseId),["BUS204","CS260","CS406","PRDV420"]);
 assert.ok(saylorFourValidated.candidates.every((record)=>record.humanReview===null && record.machineDecision===null));
 const saylorFourBroken=structuredClone(saylorFourInput);
 saylorFourBroken.candidates[0].pricingEvidence=[];
