@@ -19,7 +19,97 @@ export const powerBiGuideSlug = "pl-300-microsoft-learn-vs-datacamp";
 
 export const beginnerPythonGuideSlug = "python-for-beginners-saylor-microsoft-google";
 
+export const machineLearningGuideSlug = "ibm-ai-engineering-vs-microsoft-learn";
+
 export const blogPosts: BlogPost[] = [
+  {
+    slug: machineLearningGuideSlug,
+    "title": "IBM AI Engineering vs Microsoft Learn: Which Machine Learning Path Fits?",
+    "description": "Compare IBM AI Engineering's certificate program with Microsoft Learn's model-building and Azure Databricks paths by goal, prerequisites and cost.",
+    "intro": "If you already code in Python, the choice is less about which provider wins and more about what you need to practice. Microsoft Learn offers a focused route into model-building; IBM's program spans machine learning and deep learning with projects and a certificate; Azure Databricks is a next step when you need experience running machine learning workflows on that platform.",
+    "sections": [
+      {
+        "heading": "Start with your current skills, not the credential name",
+        "points": [
+          "Microsoft's Create machine learning models path covers data exploration, numeric prediction, classification, clustering and neural networks. Basic math is assumed; Python experience helps. Choose it to test whether these topics are the gap you need to close.",
+          "IBM describes its AI Engineering program as an intermediate option for learners with Python, notebooks and math experience. The curriculum expands into deep learning libraries and broader AI projects. If you have not written Python before, work on those fundamentals first."
+        ]
+      },
+      {
+        "heading": "When IBM is a better fit for your goal",
+        "points": [
+          "Choose IBM if you want a structured sequence of practical work in Python, neural networks and frameworks such as PyTorch and TensorFlow, and if the program's completion credential matters to you. Review the current sequence of projects to make sure it fills gaps in your existing work rather than repeating material.",
+          "Coursera offers enrollment and a shareable certificate, but do not assume that free enrollment means free access to every graded activity or the credential. Check subscription terms, any trial conditions, cancellation, and the total amount you expect to pay at your own pace. The current program page gives conflicting workload and course-count descriptions, so confirm the current sequence rather than relying on a fixed duration."
+        ]
+      },
+      {
+        "heading": "When Microsoft Learn is the better starting point",
+        "points": [
+          "If your immediate goal is to understand why a model succeeds or fails, start with the focused model-building path and apply the concepts yourself. Self-paced training materials are free; finishing a learning path is not a Microsoft professional certification. Check any separately required services or assessment terms.",
+          "If you can already train models in Python and need to work with Spark jobs, MLflow or model deployment on Azure Databricks, the Databricks path is the more relevant follow-on. Microsoft explicitly suggests the model-building path as preparation. Azure workspace and compute usage can incur charges, even when the lessons themselves are free. Check access and budget before starting exercises."
+        ]
+      },
+      {
+        "heading": "Try one experiment before committing to a longer program",
+        "points": [
+          "Use a small public tabular dataset with a known numeric or categorical target. Hold out a test set; train a simple baseline model on the rest; compare the model against the baseline using an appropriate metric. Record one mistake you found and how you avoided leaking test data into training.",
+          "If you struggle to interpret the result, focus first on model-building fundamentals. If you can explain it and want to explore neural networks or produce a broader project portfolio, inspect IBM's project sequence. If you already do this locally and need repeatable experiments across a shared cloud environment, compare the Databricks path. This exercise is an independent planning aid, not a provider assessment or an official credential."
+        ]
+      }
+    ],
+    "commonMistakes": [
+      "Comparing a full certificate program with a single self-paced path as if they were equivalent qualifications.",
+      "Treating free learning materials as proof that certification, graded assignments or cloud compute are also free.",
+      "Paying for a broader program before identifying the skill gap you actually need to fill."
+    ],
+    "internalLinks": [
+      {
+        "href": "/compare?ids=ibm-ai-engineering-ibm,microsoft-learn-9d61457aeaaeb43bb1b142bc",
+        "label": "Compare IBM AI Engineering and Microsoft Learn model-building"
+      },
+      {
+        "href": "/compare?ids=microsoft-learn-9d61457aeaaeb43bb1b142bc,microsoft-learn-9f8f8ef77425ddf17c9a6654",
+        "label": "Compare Microsoft Learn model-building and Azure Databricks"
+      },
+      {
+        "href": "/skills/machine-learning",
+        "label": "Browse Machine Learning courses"
+      },
+      {
+        "href": "/skills/python",
+        "label": "Build your Python foundations first"
+      }
+    ],
+    "checklist": [
+      "I can identify the model-building skill I want to practice.",
+      "I checked Python and math prerequisites.",
+      "I checked certificate access and payment terms separately from course access.",
+      "I know whether I need a Databricks workspace and who pays for compute.",
+      "I have a concrete project or experiment to judge my progress."
+    ],
+    "sources": [
+      {
+        "href": "https://www.coursera.org/professional-certificates/ai-engineer",
+        "label": "Coursera: IBM AI Engineering program and prerequisites"
+      },
+      {
+        "href": "https://learn.microsoft.com/en-us/training/paths/create-machine-learn-models/",
+        "label": "Microsoft Learn: Create machine learning models"
+      },
+      {
+        "href": "https://learn.microsoft.com/en-us/training/paths/build-operate-machine-learning-solutions-azure-databricks/",
+        "label": "Microsoft Learn: Build machine learning solutions using Azure Databricks"
+      },
+      {
+        "href": "https://learn.microsoft.com/en-us/training/support/faq",
+        "label": "Microsoft Learn training and credentials FAQ"
+      },
+      {
+        "href": "https://learn.microsoft.com/en-us/azure/databricks/getting-started/starter-journey/cost-monitoring/",
+        "label": "Microsoft Learn: Azure Databricks cost controls"
+      }
+    ]
+  },
   {
     slug: beginnerPythonGuideSlug,
     title: "Where to Start With Python: Saylor, Microsoft Learn, or Google?",
