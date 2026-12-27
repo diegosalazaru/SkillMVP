@@ -13,6 +13,7 @@ import saylorExtension from "../docs/issue-135-saylor-manual-extension.json";
 import saylorDataTopics from "../docs/issue-135-saylor-manual-data-topics.json";
 import saylorBus250 from "../docs/issue-135-saylor-manual-bus250.json";
 import saylorSeven from "../docs/issue-135-saylor-manual-seven.json";
+import saylorFour from "../docs/issue-135-saylor-manual-four.json";
 import { CourseSchema } from "../src/lib/schema/course";
 import { resolveDrChuckListing, DR_CHUCK_PLATFORM, PY4E_PRICE_LABEL, PY4E_ID } from "../src/lib/dr-chuck-listing";
 import { DrChuckCourseDisclosure } from "../app/courses/[courseId]/DrChuckCourseDisclosure";
@@ -345,7 +346,7 @@ for (const item of courses.filter(({platform}) => platform === ACADEMY_PLATFORM)
   assert.ok(!decisionGradeManifest.readinessPairs.some((pair) => pair.some((id) => id === item.id)));
 }
 
-const saylorReviewed = [saylorFixture, saylorExtension, saylorDataTopics, saylorBus250, saylorSeven].flatMap((fixture) => {
+const saylorReviewed = [saylorFixture, saylorExtension, saylorDataTopics, saylorBus250, saylorSeven, saylorFour].flatMap((fixture) => {
   const saylorDate = fixture.receivedAt.slice(0, 10);
   const reviewed = markCandidatesReviewed(ingestCandidateInput(fixture), {
     asOf: saylorDate,
@@ -355,8 +356,8 @@ const saylorReviewed = [saylorFixture, saylorExtension, saylorDataTopics, saylor
   });
   return reviewed.candidates.map((record) => ({record, batchId: reviewed.batchId}));
 });
-assert.equal(saylorReviewed.length, 14, "Only the fourteen scoped origins are in the synthetic proof.");
-assert.equal(new Set(saylorReviewed.map(({record}) => record.proposedCourseId)).size, 14);
+assert.equal(saylorReviewed.length, 18, "Only the eighteen scoped origins are in the synthetic proof.");
+assert.equal(new Set(saylorReviewed.map(({record}) => record.proposedCourseId)).size, 18);
 for (const {record, batchId} of saylorReviewed) {
   const course = CourseSchema.parse(record.course);
   const proof = {
@@ -388,7 +389,7 @@ for (const {record, batchId} of saylorReviewed) {
   assert.ok(html.includes('href="' + credit.licenseUrl + '"'));
   assert.ok(html.includes('href="' + credit.noticesUrl + '"'));
   const isBus250 = course.id === "saylor-university-bus250";
-  const requiresProctoredDisclosure = isBus250 || course.id.endsWith("bus402");
+  const requiresProctoredDisclosure = isBus250 || course.id.endsWith("bus402") || course.id.endsWith("bus204");
   assert.equal(html.includes("online-proctored final exam"), requiresProctoredDisclosure);
   assert.equal(html.includes("optional college-credit pathway"), requiresProctoredDisclosure);
   const alternateUrl = isBus250 ? course.url.replace("?section=0", "?section=1") : course.url + "?section=0";
@@ -415,7 +416,11 @@ for (const {record, batchId} of saylorReviewed) {
     "saylor-university-prdv004": 0.5,
     "saylor-university-prdv007": 1,
     "saylor-university-prdv200": 0.9,
-    "saylor-university-cs207": 1.9
+    "saylor-university-cs207": 1.9,
+    "saylor-university-cs260": 5,
+    "saylor-university-cs406": 4.6,
+    "saylor-university-prdv420": 1.3,
+    "saylor-university-bus204": 4
   } as Record<string, number | undefined>)[course.id];
   if (expectedUnits !== undefined) {
     const certified = `${expectedUnits} continuing education units (CEUs)`;
@@ -432,6 +437,12 @@ for (const {record, batchId} of saylorReviewed) {
   } else {
     assert.doesNotMatch(html, /continuing education units/);
   }
+  if (saylorFour.candidates.some((entry) => entry.proposedCourseId === course.id)) {
+    assert.equal(resolveSaylorListing(course, [course], [{...proof, listingEvidence:undefined}]), false);
+    assert.equal(resolveSaylorListing(course, [course], [{...proof, listingEvidence:{observedOn:record.observedAt, course:{url:course.url,httpStatus:403,sha256:"a".repeat(64)}}}]),false);
+  }
+  if (course.id.endsWith("bus204")) assert.match(html,/may have proctoring charges/);
+  if (course.id.endsWith("prdv420")) assert.equal(resolveSaylorListing({...course,url:course.url.replace("?section=0","?section=1")},[course],[proof]),false);
   assert.doesNotMatch(html, /paid certificate/i);
   assert.equal(resolveSaylorListing(course, [course], []), false);
   assert.equal(resolveSaylorListing(course, [course, course], [proof]), false);

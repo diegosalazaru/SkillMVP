@@ -114,6 +114,39 @@ const scopes = {
     priceCondition: completionPriceCondition,
     continuingEducationUnits: 1.9,
     access: completionWithContinuingEducation(1.9)
+  },
+  "saylor-university-cs260": {
+    nativeId: "CS260", title: "Introduction to Cryptography and Network Security", skill: "cybersecurity", level: "unknown",
+    syllabus: "https://learn.saylor.org/mod/page/view.php?id=73818",
+    priceCondition: completionPriceCondition,
+    continuingEducationUnits: 5,
+    requireDirectEvidence: true,
+    access: completionWithContinuingEducation(5)
+  },
+  "saylor-university-cs406": {
+    nativeId: "CS406", title: "Information Security", skill: "cybersecurity", level: "unknown",
+    syllabus: "https://learn.saylor.org/mod/page/view.php?id=29506",
+    priceCondition: completionPriceCondition,
+    continuingEducationUnits: 4.6,
+    requireDirectEvidence: true,
+    access: completionWithContinuingEducation(4.6)
+  },
+  "saylor-university-prdv420": {
+    nativeId: "PRDV420", title: "Introduction to R Programming", skill: "data-analysis", level: "unknown",
+    courseUrl: "https://learn.saylor.org/course/prdv420?section=0",
+    syllabus: "https://learn.saylor.org/mod/page/view.php?id=56581",
+    priceCondition: completionPriceCondition,
+    continuingEducationUnits: 1.3,
+    requireDirectEvidence: true,
+    access: completionWithContinuingEducation(1.3)
+  },
+  "saylor-university-bus204": {
+    nativeId: "BUS204", title: "Business Statistics", skill: "data-analysis", level: "unknown",
+    syllabus: "https://learn.saylor.org/mod/page/view.php?id=88774",
+    priceCondition: "Full access requires an account and enrollment. Training and the online-proctored final for a non-credit completion certificate are free; the optional ACE recommended credit exam is separate and may incur proctoring charges.",
+    continuingEducationUnits: 4,
+    requireDirectEvidence: true,
+    access: "Create an account and enroll for full access. Earn the free non-credit course certificate by scoring at least 70% on the online-proctored final exam. It lists 4 continuing education units (CEUs); these do not establish college credit or professional certification. The optional college-credit pathway is separate and may have proctoring charges."
   }
 } as const;
 
@@ -137,6 +170,7 @@ const Credit = z.object({
 type Marker = {
   courseId: string;
   sourceUrl?: string;
+  listingEvidence?: unknown;
   ingestionCandidateId?: string;
   ingestion?: { sourceIdentity?: { sourceId: string; providerCourseId?: string | null }; platform?: string; provider?: string };
   attribution?: { creator?: string; sourceUrl?: string };
@@ -245,6 +279,15 @@ export const resolveSaylorListing = (
     price.accessContext !== "public_provider_page" || price.referenceMarket !== null ||
     price.conditions !== scope.priceCondition || ![scope.syllabus, canonical].every((url) => price.evidenceUrls.includes(url))
   ) return false;
+
+  if ("requireDirectEvidence" in scope) {
+    const evidence = z.object({
+      observedOn: z.literal(lastVerifiedAt),
+      course: z.object({url:z.literal(canonical),httpStatus:z.literal(200),sha256:z.string().regex(/^[a-f0-9]{64}$/)}),
+      syllabus: z.object({url:z.literal(scope.syllabus),httpStatus:z.literal(200),sha256:z.string().regex(/^[a-f0-9]{64}$/)})
+    }).safeParse(data.listingEvidence);
+    if (!evidence.success) return false;
+  }
 
   if (expectedDuration !== null && !data.fieldEvidence?.some((fact) =>
     fact.field === "duration" && fact.sourceUrl === scope.syllabus &&
