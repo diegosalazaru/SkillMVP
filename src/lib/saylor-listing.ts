@@ -170,6 +170,7 @@ const Credit = z.object({
 type Marker = {
   courseId: string;
   sourceUrl?: string;
+  listingEvidence?: unknown;
   ingestionCandidateId?: string;
   ingestion?: { sourceIdentity?: { sourceId: string; providerCourseId?: string | null }; platform?: string; provider?: string };
   attribution?: { creator?: string; sourceUrl?: string };
