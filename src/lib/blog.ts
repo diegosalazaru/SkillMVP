@@ -572,7 +572,7 @@ export const blogPosts: BlogPost[] = [
         "heading": "What is changing, and when?",
         "points": [
           "Microsoft lists February 1, 2027 as the retirement date for AZ-400, the DevOps Engineer Expert certification, and its renewal assessments. A credential you earn or renew before retirement stays active on your transcript until its own expiration date.",
-          "As of December 5, 2026, Microsoft’s AZ-401 exam page still lists it as a beta. Microsoft announced that December was the target for general availability, not a confirmed date you can plan around. Beta results are not immediate. Check the current exam page before booking, especially if you need a result by a deadline.",
+          "As of December 27, 2026, Microsoft’s AZ-401 exam page still lists it as a beta. Microsoft announced that December was the target for general availability, not a confirmed date you can plan around. Beta results are not immediate. Check the current exam page before booking, especially if you need a result by a deadline.",
           "Microsoft’s AZ-401 launch announcement specifies passing AZ-401 plus either AZ-104 (Azure Administrator) or GH-300 (GitHub Copilot) for the new expert certification. The beta credential page prominently lists AZ-401, so read the announcement as well and confirm how your existing exams count before paying. Do not treat AZ-400 as a substitute for AZ-401."
         ]
       },
@@ -580,7 +580,8 @@ export const blogPosts: BlogPost[] = [
         "heading": "What you can reuse from AZ-400 preparation",
         "points": [
           "Compare the official study guides rather than the course names. Both cover source control, build and release pipelines, security and compliance, and monitoring. Reuse labs where you can show that a pull request triggers checks, that a release needs approval, and that failures are visible.",
-          "AZ-401 adds explicit AI-assisted workflows using Azure DevOps and GitHub. Start in a practice repository: let an AI assistant suggest a workflow edit, inspect the diff yourself, and check that approvals and permissions still behave as intended. A course that only shows how to generate code does not cover that decision."
+          "AZ-401 adds explicit AI-assisted workflows using Azure DevOps and GitHub. Start in a practice repository: let an AI assistant suggest a workflow edit, inspect the diff yourself, and check that approvals and permissions still behave as intended. A course that only shows how to generate code does not cover that decision.",
+          "Microsoft Learn now has four advanced AZ-401-titled learning paths covering planning, building, deployment and operations. Treat them as complementary practice paths rather than separate credentials or proof that the exam training collection is complete. Compare their topics and prerequisites to decide what to practice next."
         ]
       },
       {
@@ -598,6 +599,14 @@ export const blogPosts: BlogPost[] = [
       "Assuming you need to pay for both prerequisite exams."
     ],
     "internalLinks": [
+      {
+        "href": "/compare?ids=microsoft-learn-fcc8d3fdccdab2da9fb40ec2,microsoft-learn-fa041e04fab56c8183fe65b1",
+        "label": "Compare AZ-401 planning and build practice"
+      },
+      {
+        "href": "/compare?ids=microsoft-learn-0f63ef1079b577a2987cc5f6,microsoft-learn-f07b2fceb685879dbeb08a03",
+        "label": "Compare AZ-401 deployment and operations practice"
+      },
       {
         "href": "/skills/cloud-computing",
         "label": "Compare cloud courses for Azure fundamentals and practice"
@@ -631,6 +640,22 @@ export const blogPosts: BlogPost[] = [
       {
         "href": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-401",
         "label": "Official AZ-401 study guide"
+      },
+      {
+        "href": "https://learn.microsoft.com/en-us/training/paths/az-401-plan-govern-agentic-devops/",
+        "label": "Microsoft Learn: AZ-401 planning and governance practice"
+      },
+      {
+        "href": "https://learn.microsoft.com/en-us/training/paths/az-401-build-validate-governed-ai/",
+        "label": "Microsoft Learn: AZ-401 build and validation practice"
+      },
+      {
+        "href": "https://learn.microsoft.com/en-us/training/paths/az-401-deploy-safely-ai-automation/",
+        "label": "Microsoft Learn: AZ-401 deployment practice"
+      },
+      {
+        "href": "https://learn.microsoft.com/en-us/training/paths/az-401-operate-evolve-agentic-devops/",
+        "label": "Microsoft Learn: AZ-401 operations practice"
       }
     ],
     "checklist": [
