@@ -13,6 +13,8 @@ import sitemap from "../app/sitemap";
 import SkillPage, {
   generateMetadata as generateSkillMetadata
 } from "../app/skills/[skillSlug]/page";
+import { getCompareSelectionHref } from "../src/components/CompareBar";
+import { resolveSkillSlug } from "../src/lib/skill-routing";
 import { AdPlaceholder } from "../src/components/AdPlaceholder";
 import { SITE_URL } from "../src/config/siteConfig";
 import { courses } from "../src/lib/catalog-adapter";
@@ -200,7 +202,71 @@ for (const skillSlug of targetSkillSlugs) {
 const dataAnalysisMetadata = generateSkillMetadata({params:{skillSlug:"data-analysis"}});
 const dataAnalysisPage = SkillPage({params:{skillSlug:"data-analysis"}});
 assert.equal(dataAnalysisPage.props.editorialGuide?.href, `/blog/${powerBiGuideSlug}`);
-assert.equal(SkillPage({params:{skillSlug:"ai"}}).props.editorialGuide, undefined);
+assert.equal(dataAnalysisPage.props.editorialGuide?.prompt, "Preparing for the Power BI exam?");
+assert.equal(dataAnalysisPage.props.relatedEditorialGuide?.href, "/blog/google-vs-ibm-data-analyst-certificate");
+assert.equal(SkillPage({params:{skillSlug:"python"}}).props.relatedEditorialGuide?.href, "/blog/python-for-beginners-saylor-microsoft-google");
+assert.equal(SkillPage({params:{skillSlug:"cloud-computing"}}).props.relatedEditorialGuide, undefined);
+const pythonGuide = blogPosts.find(({ slug }) => slug === "python-for-beginners-saylor-microsoft-google");
+assert.ok(pythonGuide?.internalLinks.some(({ href }) =>
+  href === "/compare?ids=saylor-university-cs105,microsoft-learn-87c362119e3751b506a238e4"));
+assert.ok(pythonGuide?.sources?.some(({ href }) => href === "https://developers.google.com/edu/python"));
+const mlPage = () => SkillPage({params:{skillSlug:"machine-learning"}});
+assert.equal(mlPage().props.relatedEditorialGuide?.href, "/blog/ibm-ai-engineering-vs-microsoft-learn");
+const mlGuide = blogPosts.find(({ slug }) => slug === "ibm-ai-engineering-vs-microsoft-learn");
+assert.ok(mlGuide);
+for (const href of ["/compare?ids=ibm-ai-engineering-ibm,microsoft-learn-9d61457aeaaeb43bb1b142bc","/compare?ids=microsoft-learn-9d61457aeaaeb43bb1b142bc,microsoft-learn-9f8f8ef77425ddf17c9a6654"]) {
+  assert.ok(mlGuide.internalLinks.some((link) => link.href === href));
+}
+for (const id of ["ibm-ai-engineering-ibm","microsoft-learn-9d61457aeaaeb43bb1b142bc","microsoft-learn-9f8f8ef77425ddf17c9a6654"]) {
+  const course = getCoursesForSkill("machine-learning").find((record) => record.id === id);
+  assert.ok(course);
+  const original = course.verifiedFields;
+  try {
+    course.verifiedFields = { ...original, platform: false };
+    assert.equal(mlPage().props.relatedEditorialGuide, undefined,
+      "The machine learning guide requires all three verified listings.");
+  } finally { course.verifiedFields = original; }
+}
+assert.equal(mlPage().props.decisionReadyPairs.length, 0,
+  "The editorial guide must not introduce a decision-grade pair.");
+const cloudPage = () => SkillPage({params:{skillSlug:"cloud-computing"}});
+const cloudGuide = cloudPage().props.editorialGuide;
+assert.equal(cloudGuide?.href, "/blog/az-400-vs-az-401");
+assert.equal(cloudGuide?.prompt, "Planning a Microsoft DevOps credential?");
+assert.equal(cloudPage().props.decisionReadyPairs.length, expectedPairCounts.get("cloud-computing"),
+  "The editorial link must not displace decision-grade Cloud Computing pairs.");
+const azureTraining = getCoursesForSkill("cloud-computing").filter((course) =>
+  course.platform === "Microsoft Learn" &&
+  course.title.startsWith("AZ-104:"));
+assert.ok(azureTraining.length > 0);
+const previousVerification = azureTraining.map(({verifiedFields}) => verifiedFields);
+try {
+  azureTraining.forEach((course) => { course.verifiedFields = undefined; });
+  assert.equal(cloudPage().props.editorialGuide, undefined,
+    "The DevOps exam guide must not appear without verified AZ-104 context.");
+} finally {
+  azureTraining.forEach((course, index) => { course.verifiedFields = previousVerification[index]; });
+}
+const aiPage = () => SkillPage({params:{skillSlug:"ai"}});
+assert.equal(aiPage().props.editorialGuide?.href, "/blog/ai-901-vs-ai-900");
+assert.equal(aiPage().props.editorialGuide?.afterResults, true);
+assert.equal(dataAnalysisPage.props.editorialGuide?.afterResults, false);
+assert.equal(cloudGuide?.afterResults, false);
+assert.equal(aiPage().props.decisionReadyPairs.length, expectedPairCounts.get("ai"),
+  "The AI-901 link must preserve decision-grade AI comparisons.");
+for (const id of ["microsoft-learn-3a32dcc3d4d0eeb8054e9ec8", "microsoft-learn-652fe47399ff1d1ac505bc05"]) {
+  const course = getCoursesForSkill("ai").find((record) => record.id === id);
+  assert.ok(course);
+  const previous = course.verifiedFields;
+  try {
+    course.verifiedFields = { ...previous, platform: false };
+    assert.equal(aiPage().props.editorialGuide, undefined,
+      "The AI-901 guide must not appear unless both matching paths are verified.");
+  } finally {
+    course.verifiedFields = previous;
+  }
+}
+assert.equal(SkillPage({params:{skillSlug:"python"}}).props.editorialGuide, undefined);
 
 assert.match(String(dataAnalysisMetadata.title), /^Compare data analysis courses and certificates/);
 assert.match(dataAnalysisPage.props.decisionIntro,
@@ -314,9 +380,27 @@ const dataAnalysisCourses = getCoursesForSkill("data-analysis");
 const pythonCourses = getCoursesForSkill("python");
 const analysisFilters = getSkillFilterOptions(dataAnalysisCourses);
 const pythonFilters = getSkillFilterOptions(pythonCourses);
-assert.deepEqual(analysisFilters.platforms,
-  ["All", "Coursera", "LinkedIn Learning", "Microsoft Learn", "data.europa academy"]);
-assert.deepEqual(pythonFilters.platforms, ["All", "Microsoft Learn"]);
+const hasAdmittedSaylorDataAnalysis = dataAnalysisCourses.some(({ id, saylorListing }) =>
+  (id === "saylor-university-prdv006" && saylorListing?.sourceUrl === "https://learn.saylor.org/course/prdv006") ||
+  (id === "saylor-university-cs403" && saylorListing?.sourceUrl === "https://learn.saylor.org/course/cs403")
+);
+assert.deepEqual(analysisFilters.platforms, [
+  "All",
+  "Coursera",
+  "LinkedIn Learning",
+  "Microsoft Learn",
+  ...(hasAdmittedSaylorDataAnalysis ? ["Saylor University"] : []),
+  "data.europa academy"
+], "Only the exact admitted Saylor spreadsheet or database listing can expand the expected provider list.");
+const hasAdmittedSaylorPython = pythonCourses.some(({ id, saylorListing }) =>
+  id === "saylor-university-cs105" &&
+  saylorListing?.sourceUrl === "https://learn.saylor.org/course/cs105"
+);
+assert.deepEqual(pythonFilters.platforms, [
+  "All",
+  "Microsoft Learn",
+  ...(hasAdmittedSaylorPython ? ["Saylor University"] : [])
+], "Only the exact admitted Saylor Python listing can expand the expected provider list.");
 assert.deepEqual(pythonFilters.prices, [{value: "All", label: "All"}, {value:"free", label:"Free"}]);
 for (const [options, available] of [[analysisFilters, dataAnalysisCourses], [pythonFilters, pythonCourses]] as const) {
   assert.deepEqual(options.levels, ["All", ...[...new Set(available.map(({level}) => level))].sort()]);
@@ -335,6 +419,21 @@ const skillRoute = (slug: string) => SkillClient({skillSlug:slug,decisionReadyPa
 assert.equal(skillRoute("data-analysis").key, skillRoute("data-analytics").key);
 assert.notEqual(skillRoute("data-analysis").key, skillRoute("python").key,
   "Different skills must not reuse the filter state; Compare belongs to the outer provider.");
+
+assert.equal(getCompareSelectionHref(["google-data-analytics-google", "data-analytics-microsoft-learn"]),
+  "/compare?ids=google-data-analytics-google,data-analytics-microsoft-learn");
+assert.equal(getCompareSelectionHref(["google-data-analytics-google"]), "/compare");
+assert.equal(getCompareSelectionHref(["same", "same"]), "/compare");
+for (const query of ["Power BI", "Microsoft Power BI", "PL-300", "análisis de datos"]) {
+  assert.equal(resolveSkillSlug(query), "data-analysis", `${query} should route to the existing catalog.`);
+}
+assert.match(headingSources.skill, /onClick=\{resetFilters\}[\s\S]*?Clear filters/);
+
+const compareBarSource = readFileSync(resolve("src/components/CompareBar.tsx"), "utf8");
+assert.match(compareBarSource, /role="status" className="sr-only"[^]*?\{showTray \? \(/,
+  "Comparison status must stay mounted when the visible tray is empty.");
+assert.match(compareBarSource, /getElementById\("compare-navigation-link"\)\)\?\.focus\(\);\s*toggle\(id\);/,
+  "Removing a course should move focus before its button disappears.");
 
 const sitemapEntries = sitemap();
 const sitemapUrls = sitemapEntries.map((entry) => entry.url).sort();

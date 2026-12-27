@@ -35,7 +35,7 @@ export const SearchBar = ({ placeholder, onSearch, feedback }: SearchBarProps) =
           Search skills
         </button>
       </form>
-      {feedback ? <p className="px-1 text-sm font-medium text-amber-700">{feedback}</p> : null}
+      <p role="status" className={feedback ? "px-1 text-sm font-medium text-amber-700" : "sr-only"}>{feedback}</p>
     </div>
   );
 };

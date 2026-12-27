@@ -1,3 +1,7 @@
+import type { SaylorListing } from "../lib/saylor-listing";
+import type { DrChuckListing } from "../lib/dr-chuck-listing";
+import type { MicrosoftTrainingAccess } from "../lib/microsoft-training-access";
+
 export type Course = {
   id: string;
   title: string;
@@ -8,7 +12,9 @@ export type Course = {
     | "LinkedIn Learning"
     | "edX"
     | "Pluralsight"
-    | "data.europa academy";
+    | "data.europa academy"
+    | "Saylor University"
+    | "Dr. Chuck";
   skillTags: string[];
   level: "Beginner" | "Intermediate" | "Advanced" | "Mixed" | "Unknown";
   priceModel: "free" | "paid_once" | "subscription" | "unknown";
@@ -72,6 +78,9 @@ export type Course = {
     conditions: string | null;
   }>;
   externalUrl: string;
+  saylorListing?: SaylorListing;
+  drChuckListing?: DrChuckListing;
+  microsoftTrainingAccess?: MicrosoftTrainingAccess;
   verifiedFields?: Partial<
     Record<
       | "platform"

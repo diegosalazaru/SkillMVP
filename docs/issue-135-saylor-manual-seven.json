@@ -1,0 +1,1077 @@
+{
+  "batchId": "saylor-manual-seven-2026-12-23",
+  "receivedAt": "2026-12-23T11:54:22.006Z",
+  "candidates": [
+    {
+      "candidateId": "saylor-university-manual:PRDV251",
+      "proposedCourseId": "saylor-university-prdv251",
+      "sourceIdentity": {
+        "sourceId": "saylor-university-manual",
+        "providerCourseId": "PRDV251"
+      },
+      "platform": "Saylor University",
+      "provider": "Saylor University",
+      "canonicalSourceUrl": "https://learn.saylor.org/course/prdv251",
+      "discoveredAt": "2026-12-23",
+      "observedAt": "2026-12-23",
+      "course": {
+        "id": "saylor-university-prdv251",
+        "title": "Introduction to HTML and CSS",
+        "platform": "Saylor University",
+        "url": "https://learn.saylor.org/course/prdv251",
+        "skillSlug": "frontend",
+        "level": "unknown",
+        "durationHours": null,
+        "language": "unknown",
+        "priceModel": "free",
+        "priceAmount": 0,
+        "currency": "USD",
+        "priceInterval": null,
+        "rating": null,
+        "reviewCount": null,
+        "certificate": true,
+        "lastUpdatedAt": null,
+        "shortDescription": null,
+        "syllabusBullets": [],
+        "prerequisitesBullets": [],
+        "source": "manual"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "sourceUrl": "https://learn.saylor.org/course/prdv251",
+          "observedAt": "2026-12-23"
+        },
+        {
+          "field": "platform",
+          "sourceUrl": "https://learn.saylor.org/course/prdv251",
+          "observedAt": "2026-12-23"
+        },
+        {
+          "field": "sourceUrl",
+          "sourceUrl": "https://learn.saylor.org/course/prdv251",
+          "observedAt": "2026-12-23"
+        },
+        {
+          "field": "availability",
+          "sourceUrl": "https://learn.saylor.org/course/prdv251",
+          "observedAt": "2026-12-23"
+        },
+        {
+          "field": "pricingOptions",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=82160",
+          "observedAt": "2026-12-23",
+          "note": "Course-specific syllabus fees and full-access terms."
+        },
+        {
+          "field": "certificate",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=82160",
+          "observedAt": "2026-12-23",
+          "note": "Non-credit course certificate after a passing final exam; not a professional certification."
+        },
+        {
+          "field": "continuingEducationUnits",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=82160",
+          "observedAt": "2026-12-23",
+          "note": "The official syllabus lists units displayed on the course completion certificate; not college credit or professional certification."
+        }
+      ],
+      "pricingEvidence": [
+        {
+          "id": "saylor-university-prdv251-free",
+          "model": "free",
+          "amount": 0,
+          "currency": "USD",
+          "normalizedUsdAmount": 0,
+          "qualifier": "exact",
+          "cadence": "other",
+          "scope": "Self-paced training and non-credit course certificate path",
+          "normalizationBasis": "provider_published_usd",
+          "actionUrl": "https://learn.saylor.org/course/prdv251",
+          "evidenceUrls": [
+            "https://learn.saylor.org/mod/page/view.php?id=82160",
+            "https://learn.saylor.org/course/prdv251"
+          ],
+          "observedAt": "2026-12-23",
+          "referenceMarket": null,
+          "accessContext": "public_provider_page",
+          "conditions": "Free for full course access and the final exam for a completion certificate; an account and confirmed enrollment are required for full access."
+        }
+      ],
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.saylor.org/course/prdv251",
+          "https://learn.saylor.org/mod/page/view.php?id=82160"
+        ],
+        "observedAt": "2026-12-23"
+      },
+      "sourceMetadata": {
+        "courseId": "saylor-university-prdv251",
+        "sourceUrl": "https://learn.saylor.org/course/prdv251",
+        "sourceType": "official_provider_page",
+        "verificationStatus": "partially_verified",
+        "publicationStatus": "published",
+        "lastVerifiedAt": "2026-12-23",
+        "verifiedFields": {
+          "title": true,
+          "platform": true,
+          "sourceUrl": true,
+          "availability": true,
+          "price": true,
+          "pricingOptions": true,
+          "level": false,
+          "certificate": true,
+          "duration": false,
+          "language": false,
+          "rating": false,
+          "reviewCount": false
+        },
+        "attribution": {
+          "creator": "Saylor University",
+          "sourceUrl": "https://learn.saylor.org/course/prdv251",
+          "syllabusUrl": "https://learn.saylor.org/mod/page/view.php?id=82160",
+          "termsUrl": "https://www.saylor.org/TermsOfUse",
+          "license": "CC BY 3.0 Unported",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "changes": "Selected and normalized first-party listing facts only; no source media, third-party content, or final exams reproduced."
+        },
+        "notes": "Manual staging-only candidate. Completion certificate requires at least 70% on final exam. No academic credit, professional certification, proctoring requirement, endorsement, exact duration or taught language established by this fixture. Software/tool costs outside the course are not represented.",
+        "completionCertificate": {
+          "continuingEducationUnits": 1.5,
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=82160"
+        },
+        "listingEvidence": {
+          "observedOn": "2026-12-23",
+          "method": "Manual review of readable official course and syllabus pages; raw HTTP response hashes were not captured.",
+          "course": {
+            "url": "https://learn.saylor.org/course/prdv251"
+          },
+          "syllabus": {
+            "url": "https://learn.saylor.org/mod/page/view.php?id=82160"
+          },
+          "nonCreditCompletionReference": "https://support.saylor.org/hc/en-us/articles/23586212781844-FAQ-General",
+          "evidenceScope": "Course and syllabus agree on exact listed CEUs. Syllabus confirms 70% final, account/enrollment and free course and completion exam; provider footer CC BY 3.0 excludes exams and third-party material."
+        }
+      }
+    },
+    {
+      "candidateId": "saylor-university-manual:PRDV401",
+      "proposedCourseId": "saylor-university-prdv401",
+      "sourceIdentity": {
+        "sourceId": "saylor-university-manual",
+        "providerCourseId": "PRDV401"
+      },
+      "platform": "Saylor University",
+      "provider": "Saylor University",
+      "canonicalSourceUrl": "https://learn.saylor.org/course/prdv401",
+      "discoveredAt": "2026-12-23",
+      "observedAt": "2026-12-23",
+      "course": {
+        "id": "saylor-university-prdv401",
+        "title": "Introduction to JavaScript I",
+        "platform": "Saylor University",
+        "url": "https://learn.saylor.org/course/prdv401",
+        "skillSlug": "frontend",
+        "level": "unknown",
+        "durationHours": null,
+        "language": "unknown",
+        "priceModel": "free",
+        "priceAmount": 0,
+        "currency": "USD",
+        "priceInterval": null,
+        "rating": null,
+        "reviewCount": null,
+        "certificate": true,
+        "lastUpdatedAt": null,
+        "shortDescription": null,
+        "syllabusBullets": [],
+        "prerequisitesBullets": [],
+        "source": "manual"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "sourceUrl": "https://learn.saylor.org/course/prdv401",
+          "observedAt": "2026-12-23"
+        },
+        {
+          "field": "platform",
+          "sourceUrl": "https://learn.saylor.org/course/prdv401",
+          "observedAt": "2026-12-23"
+        },
+        {
+          "field": "sourceUrl",
+          "sourceUrl": "https://learn.saylor.org/course/prdv401",
+          "observedAt": "2026-12-23"
+        },
+        {
+          "field": "availability",
+          "sourceUrl": "https://learn.saylor.org/course/prdv401",
+          "observedAt": "2026-12-23"
+        },
+        {
+          "field": "pricingOptions",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=36837",
+          "observedAt": "2026-12-23",
+          "note": "Course-specific syllabus fees and full-access terms."
+        },
+        {
+          "field": "certificate",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=36837",
+          "observedAt": "2026-12-23",
+          "note": "Non-credit course certificate after a passing final exam; not a professional certification."
+        },
+        {
+          "field": "continuingEducationUnits",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=36837",
+          "observedAt": "2026-12-23",
+          "note": "The official syllabus lists units displayed on the course completion certificate; not college credit or professional certification."
+        }
+      ],
+      "pricingEvidence": [
+        {
+          "id": "saylor-university-prdv401-free",
+          "model": "free",
+          "amount": 0,
+          "currency": "USD",
+          "normalizedUsdAmount": 0,
+          "qualifier": "exact",
+          "cadence": "other",
+          "scope": "Self-paced training and non-credit course certificate path",
+          "normalizationBasis": "provider_published_usd",
+          "actionUrl": "https://learn.saylor.org/course/prdv401",
+          "evidenceUrls": [
+            "https://learn.saylor.org/mod/page/view.php?id=36837",
+            "https://learn.saylor.org/course/prdv401"
+          ],
+          "observedAt": "2026-12-23",
+          "referenceMarket": null,
+          "accessContext": "public_provider_page",
+          "conditions": "Free for full course access and the final exam for a completion certificate; an account and confirmed enrollment are required for full access."
+        }
+      ],
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.saylor.org/course/prdv401",
+          "https://learn.saylor.org/mod/page/view.php?id=36837"
+        ],
+        "observedAt": "2026-12-23"
+      },
+      "sourceMetadata": {
+        "courseId": "saylor-university-prdv401",
+        "sourceUrl": "https://learn.saylor.org/course/prdv401",
+        "sourceType": "official_provider_page",
+        "verificationStatus": "partially_verified",
+        "publicationStatus": "published",
+        "lastVerifiedAt": "2026-12-23",
+        "verifiedFields": {
+          "title": true,
+          "platform": true,
+          "sourceUrl": true,
+          "availability": true,
+          "price": true,
+          "pricingOptions": true,
+          "level": false,
+          "certificate": true,
+          "duration": false,
+          "language": false,
+          "rating": false,
+          "reviewCount": false
+        },
+        "attribution": {
+          "creator": "Saylor University",
+          "sourceUrl": "https://learn.saylor.org/course/prdv401",
+          "syllabusUrl": "https://learn.saylor.org/mod/page/view.php?id=36837",
+          "termsUrl": "https://www.saylor.org/TermsOfUse",
+          "license": "CC BY 3.0 Unported",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "changes": "Selected and normalized first-party listing facts only; no source media, third-party content, or final exams reproduced."
+        },
+        "notes": "Manual staging-only candidate. Completion certificate requires at least 70% on final exam. No academic credit, professional certification, proctoring requirement, endorsement, exact duration or taught language established by this fixture. Software/tool costs outside the course are not represented.",
+        "completionCertificate": {
+          "continuingEducationUnits": 1.7,
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=36837"
+        },
+        "listingEvidence": {
+          "observedOn": "2026-12-23",
+          "method": "Manual review of readable official course and syllabus pages; raw HTTP response hashes were not captured.",
+          "course": {
+            "url": "https://learn.saylor.org/course/prdv401"
+          },
+          "syllabus": {
+            "url": "https://learn.saylor.org/mod/page/view.php?id=36837"
+          },
+          "nonCreditCompletionReference": "https://support.saylor.org/hc/en-us/articles/23586212781844-FAQ-General",
+          "evidenceScope": "Course and syllabus agree on exact listed CEUs. Syllabus confirms 70% final, account/enrollment and free course and completion exam; provider footer CC BY 3.0 excludes exams and third-party material."
+        }
+      }
+    },
+    {
+      "candidateId": "saylor-university-manual:PRDV402",
+      "proposedCourseId": "saylor-university-prdv402",
+      "sourceIdentity": {
+        "sourceId": "saylor-university-manual",
+        "providerCourseId": "PRDV402"
+      },
+      "platform": "Saylor University",
+      "provider": "Saylor University",
+      "canonicalSourceUrl": "https://learn.saylor.org/course/prdv402",
+      "discoveredAt": "2026-12-23",
+      "observedAt": "2026-12-23",
+      "course": {
+        "id": "saylor-university-prdv402",
+        "title": "Introduction to JavaScript II",
+        "platform": "Saylor University",
+        "url": "https://learn.saylor.org/course/prdv402",
+        "skillSlug": "frontend",
+        "level": "unknown",
+        "durationHours": null,
+        "language": "unknown",
+        "priceModel": "free",
+        "priceAmount": 0,
+        "currency": "USD",
+        "priceInterval": null,
+        "rating": null,
+        "reviewCount": null,
+        "certificate": true,
+        "lastUpdatedAt": null,
+        "shortDescription": null,
+        "syllabusBullets": [],
+        "prerequisitesBullets": [],
+        "source": "manual"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "sourceUrl": "https://learn.saylor.org/course/prdv402",
+          "observedAt": "2026-12-23"
+        },
+        {
+          "field": "platform",
+          "sourceUrl": "https://learn.saylor.org/course/prdv402",
+          "observedAt": "2026-12-23"
+        },
+        {
+          "field": "sourceUrl",
+          "sourceUrl": "https://learn.saylor.org/course/prdv402",
+          "observedAt": "2026-12-23"
+        },
+        {
+          "field": "availability",
+          "sourceUrl": "https://learn.saylor.org/course/prdv402",
+          "observedAt": "2026-12-23"
+        },
+        {
+          "field": "pricingOptions",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=67715",
+          "observedAt": "2026-12-23",
+          "note": "Course-specific syllabus fees and full-access terms."
+        },
+        {
+          "field": "certificate",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=67715",
+          "observedAt": "2026-12-23",
+          "note": "Non-credit course certificate after a passing final exam; not a professional certification."
+        },
+        {
+          "field": "continuingEducationUnits",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=67715",
+          "observedAt": "2026-12-23",
+          "note": "The official syllabus lists units displayed on the course completion certificate; not college credit or professional certification."
+        }
+      ],
+      "pricingEvidence": [
+        {
+          "id": "saylor-university-prdv402-free",
+          "model": "free",
+          "amount": 0,
+          "currency": "USD",
+          "normalizedUsdAmount": 0,
+          "qualifier": "exact",
+          "cadence": "other",
+          "scope": "Self-paced training and non-credit course certificate path",
+          "normalizationBasis": "provider_published_usd",
+          "actionUrl": "https://learn.saylor.org/course/prdv402",
+          "evidenceUrls": [
+            "https://learn.saylor.org/mod/page/view.php?id=67715",
+            "https://learn.saylor.org/course/prdv402"
+          ],
+          "observedAt": "2026-12-23",
+          "referenceMarket": null,
+          "accessContext": "public_provider_page",
+          "conditions": "Free for full course access and the final exam for a completion certificate; an account and confirmed enrollment are required for full access."
+        }
+      ],
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.saylor.org/course/prdv402",
+          "https://learn.saylor.org/mod/page/view.php?id=67715"
+        ],
+        "observedAt": "2026-12-23"
+      },
+      "sourceMetadata": {
+        "courseId": "saylor-university-prdv402",
+        "sourceUrl": "https://learn.saylor.org/course/prdv402",
+        "sourceType": "official_provider_page",
+        "verificationStatus": "partially_verified",
+        "publicationStatus": "published",
+        "lastVerifiedAt": "2026-12-23",
+        "verifiedFields": {
+          "title": true,
+          "platform": true,
+          "sourceUrl": true,
+          "availability": true,
+          "price": true,
+          "pricingOptions": true,
+          "level": false,
+          "certificate": true,
+          "duration": false,
+          "language": false,
+          "rating": false,
+          "reviewCount": false
+        },
+        "attribution": {
+          "creator": "Saylor University",
+          "sourceUrl": "https://learn.saylor.org/course/prdv402",
+          "syllabusUrl": "https://learn.saylor.org/mod/page/view.php?id=67715",
+          "termsUrl": "https://www.saylor.org/TermsOfUse",
+          "license": "CC BY 3.0 Unported",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "changes": "Selected and normalized first-party listing facts only; no source media, third-party content, or final exams reproduced."
+        },
+        "notes": "Manual staging-only candidate. Completion certificate requires at least 70% on final exam. No academic credit, professional certification, proctoring requirement, endorsement, exact duration or taught language established by this fixture. Software/tool costs outside the course are not represented.",
+        "completionCertificate": {
+          "continuingEducationUnits": 1.2,
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=67715"
+        },
+        "listingEvidence": {
+          "observedOn": "2026-12-23",
+          "method": "Manual review of readable official course and syllabus pages; raw HTTP response hashes were not captured.",
+          "course": {
+            "url": "https://learn.saylor.org/course/prdv402"
+          },
+          "syllabus": {
+            "url": "https://learn.saylor.org/mod/page/view.php?id=67715"
+          },
+          "nonCreditCompletionReference": "https://support.saylor.org/hc/en-us/articles/23586212781844-FAQ-General",
+          "evidenceScope": "Course and syllabus agree on exact listed CEUs. Syllabus confirms 70% final, account/enrollment and free course and completion exam; provider footer CC BY 3.0 excludes exams and third-party material."
+        }
+      }
+    },
+    {
+      "candidateId": "saylor-university-manual:PRDV004",
+      "proposedCourseId": "saylor-university-prdv004",
+      "sourceIdentity": {
+        "sourceId": "saylor-university-manual",
+        "providerCourseId": "PRDV004"
+      },
+      "platform": "Saylor University",
+      "provider": "Saylor University",
+      "canonicalSourceUrl": "https://learn.saylor.org/course/prdv004",
+      "discoveredAt": "2026-12-23",
+      "observedAt": "2026-12-23",
+      "course": {
+        "id": "saylor-university-prdv004",
+        "title": "Spreadsheets",
+        "platform": "Saylor University",
+        "url": "https://learn.saylor.org/course/prdv004",
+        "skillSlug": "data-analysis",
+        "level": "unknown",
+        "durationHours": null,
+        "language": "unknown",
+        "priceModel": "free",
+        "priceAmount": 0,
+        "currency": "USD",
+        "priceInterval": null,
+        "rating": null,
+        "reviewCount": null,
+        "certificate": true,
+        "lastUpdatedAt": null,
+        "shortDescription": null,
+        "syllabusBullets": [],
+        "prerequisitesBullets": [],
+        "source": "manual"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "sourceUrl": "https://learn.saylor.org/course/prdv004",
+          "observedAt": "2026-12-23"
+        },
+        {
+          "field": "platform",
+          "sourceUrl": "https://learn.saylor.org/course/prdv004",
+          "observedAt": "2026-12-23"
+        },
+        {
+          "field": "sourceUrl",
+          "sourceUrl": "https://learn.saylor.org/course/prdv004",
+          "observedAt": "2026-12-23"
+        },
+        {
+          "field": "availability",
+          "sourceUrl": "https://learn.saylor.org/course/prdv004",
+          "observedAt": "2026-12-23"
+        },
+        {
+          "field": "pricingOptions",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=90764",
+          "observedAt": "2026-12-23",
+          "note": "Course-specific syllabus fees and full-access terms."
+        },
+        {
+          "field": "certificate",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=90764",
+          "observedAt": "2026-12-23",
+          "note": "Non-credit course certificate after a passing final exam; not a professional certification."
+        },
+        {
+          "field": "continuingEducationUnits",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=90764",
+          "observedAt": "2026-12-23",
+          "note": "The official syllabus lists units displayed on the course completion certificate; not college credit or professional certification."
+        }
+      ],
+      "pricingEvidence": [
+        {
+          "id": "saylor-university-prdv004-free",
+          "model": "free",
+          "amount": 0,
+          "currency": "USD",
+          "normalizedUsdAmount": 0,
+          "qualifier": "exact",
+          "cadence": "other",
+          "scope": "Self-paced training and non-credit course certificate path",
+          "normalizationBasis": "provider_published_usd",
+          "actionUrl": "https://learn.saylor.org/course/prdv004",
+          "evidenceUrls": [
+            "https://learn.saylor.org/mod/page/view.php?id=90764",
+            "https://learn.saylor.org/course/prdv004"
+          ],
+          "observedAt": "2026-12-23",
+          "referenceMarket": null,
+          "accessContext": "public_provider_page",
+          "conditions": "Free for full course access and the final exam for a completion certificate; an account and confirmed enrollment are required for full access."
+        }
+      ],
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.saylor.org/course/prdv004",
+          "https://learn.saylor.org/mod/page/view.php?id=90764"
+        ],
+        "observedAt": "2026-12-23"
+      },
+      "sourceMetadata": {
+        "courseId": "saylor-university-prdv004",
+        "sourceUrl": "https://learn.saylor.org/course/prdv004",
+        "sourceType": "official_provider_page",
+        "verificationStatus": "partially_verified",
+        "publicationStatus": "published",
+        "lastVerifiedAt": "2026-12-23",
+        "verifiedFields": {
+          "title": true,
+          "platform": true,
+          "sourceUrl": true,
+          "availability": true,
+          "price": true,
+          "pricingOptions": true,
+          "level": false,
+          "certificate": true,
+          "duration": false,
+          "language": false,
+          "rating": false,
+          "reviewCount": false
+        },
+        "attribution": {
+          "creator": "Saylor University",
+          "sourceUrl": "https://learn.saylor.org/course/prdv004",
+          "syllabusUrl": "https://learn.saylor.org/mod/page/view.php?id=90764",
+          "termsUrl": "https://www.saylor.org/TermsOfUse",
+          "license": "CC BY 3.0 Unported",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "changes": "Selected and normalized first-party listing facts only; no source media, third-party content, or final exams reproduced."
+        },
+        "notes": "Manual staging-only candidate. Completion certificate requires at least 70% on final exam. No academic credit, professional certification, proctoring requirement, endorsement, exact duration or taught language established by this fixture. Software/tool costs outside the course are not represented.",
+        "completionCertificate": {
+          "continuingEducationUnits": 0.5,
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=90764"
+        },
+        "listingEvidence": {
+          "observedOn": "2026-12-23",
+          "method": "Manual review of readable official course and syllabus pages; raw HTTP response hashes were not captured.",
+          "course": {
+            "url": "https://learn.saylor.org/course/prdv004"
+          },
+          "syllabus": {
+            "url": "https://learn.saylor.org/mod/page/view.php?id=90764"
+          },
+          "nonCreditCompletionReference": "https://support.saylor.org/hc/en-us/articles/23586212781844-FAQ-General",
+          "evidenceScope": "Course and syllabus agree on exact listed CEUs. Syllabus confirms 70% final, account/enrollment and free course and completion exam; provider footer CC BY 3.0 excludes exams and third-party material."
+        }
+      }
+    },
+    {
+      "candidateId": "saylor-university-manual:PRDV007",
+      "proposedCourseId": "saylor-university-prdv007",
+      "sourceIdentity": {
+        "sourceId": "saylor-university-manual",
+        "providerCourseId": "PRDV007"
+      },
+      "platform": "Saylor University",
+      "provider": "Saylor University",
+      "canonicalSourceUrl": "https://learn.saylor.org/course/prdv007",
+      "discoveredAt": "2026-12-23",
+      "observedAt": "2026-12-23",
+      "course": {
+        "id": "saylor-university-prdv007",
+        "title": "Spreadsheets III: Presenting Data",
+        "platform": "Saylor University",
+        "url": "https://learn.saylor.org/course/prdv007",
+        "skillSlug": "data-analysis",
+        "level": "unknown",
+        "durationHours": null,
+        "language": "unknown",
+        "priceModel": "free",
+        "priceAmount": 0,
+        "currency": "USD",
+        "priceInterval": null,
+        "rating": null,
+        "reviewCount": null,
+        "certificate": true,
+        "lastUpdatedAt": null,
+        "shortDescription": null,
+        "syllabusBullets": [],
+        "prerequisitesBullets": [],
+        "source": "manual"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "sourceUrl": "https://learn.saylor.org/course/prdv007",
+          "observedAt": "2026-12-23"
+        },
+        {
+          "field": "platform",
+          "sourceUrl": "https://learn.saylor.org/course/prdv007",
+          "observedAt": "2026-12-23"
+        },
+        {
+          "field": "sourceUrl",
+          "sourceUrl": "https://learn.saylor.org/course/prdv007",
+          "observedAt": "2026-12-23"
+        },
+        {
+          "field": "availability",
+          "sourceUrl": "https://learn.saylor.org/course/prdv007",
+          "observedAt": "2026-12-23"
+        },
+        {
+          "field": "pricingOptions",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=82842",
+          "observedAt": "2026-12-23",
+          "note": "Course-specific syllabus fees and full-access terms."
+        },
+        {
+          "field": "certificate",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=82842",
+          "observedAt": "2026-12-23",
+          "note": "Non-credit course certificate after a passing final exam; not a professional certification."
+        },
+        {
+          "field": "continuingEducationUnits",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=82842",
+          "observedAt": "2026-12-23",
+          "note": "The official syllabus lists units displayed on the course completion certificate; not college credit or professional certification."
+        }
+      ],
+      "pricingEvidence": [
+        {
+          "id": "saylor-university-prdv007-free",
+          "model": "free",
+          "amount": 0,
+          "currency": "USD",
+          "normalizedUsdAmount": 0,
+          "qualifier": "exact",
+          "cadence": "other",
+          "scope": "Self-paced training and non-credit course certificate path",
+          "normalizationBasis": "provider_published_usd",
+          "actionUrl": "https://learn.saylor.org/course/prdv007",
+          "evidenceUrls": [
+            "https://learn.saylor.org/mod/page/view.php?id=82842",
+            "https://learn.saylor.org/course/prdv007"
+          ],
+          "observedAt": "2026-12-23",
+          "referenceMarket": null,
+          "accessContext": "public_provider_page",
+          "conditions": "Free for full course access and the final exam for a completion certificate; an account and confirmed enrollment are required for full access."
+        }
+      ],
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.saylor.org/course/prdv007",
+          "https://learn.saylor.org/mod/page/view.php?id=82842"
+        ],
+        "observedAt": "2026-12-23"
+      },
+      "sourceMetadata": {
+        "courseId": "saylor-university-prdv007",
+        "sourceUrl": "https://learn.saylor.org/course/prdv007",
+        "sourceType": "official_provider_page",
+        "verificationStatus": "partially_verified",
+        "publicationStatus": "published",
+        "lastVerifiedAt": "2026-12-23",
+        "verifiedFields": {
+          "title": true,
+          "platform": true,
+          "sourceUrl": true,
+          "availability": true,
+          "price": true,
+          "pricingOptions": true,
+          "level": false,
+          "certificate": true,
+          "duration": false,
+          "language": false,
+          "rating": false,
+          "reviewCount": false
+        },
+        "attribution": {
+          "creator": "Saylor University",
+          "sourceUrl": "https://learn.saylor.org/course/prdv007",
+          "syllabusUrl": "https://learn.saylor.org/mod/page/view.php?id=82842",
+          "termsUrl": "https://www.saylor.org/TermsOfUse",
+          "license": "CC BY 3.0 Unported",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "changes": "Selected and normalized first-party listing facts only; no source media, third-party content, or final exams reproduced."
+        },
+        "notes": "Manual staging-only candidate. Completion certificate requires at least 70% on final exam. No academic credit, professional certification, proctoring requirement, endorsement, exact duration or taught language established by this fixture. Software/tool costs outside the course are not represented.",
+        "completionCertificate": {
+          "continuingEducationUnits": 1,
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=82842"
+        },
+        "listingEvidence": {
+          "observedOn": "2026-12-23",
+          "method": "Manual review of readable official course and syllabus pages; raw HTTP response hashes were not captured.",
+          "course": {
+            "url": "https://learn.saylor.org/course/prdv007"
+          },
+          "syllabus": {
+            "url": "https://learn.saylor.org/mod/page/view.php?id=82842"
+          },
+          "nonCreditCompletionReference": "https://support.saylor.org/hc/en-us/articles/23586212781844-FAQ-General",
+          "evidenceScope": "Course and syllabus agree on exact listed CEUs. Syllabus confirms 70% final, account/enrollment and free course and completion exam; provider footer CC BY 3.0 excludes exams and third-party material."
+        }
+      }
+    },
+    {
+      "candidateId": "saylor-university-manual:PRDV200",
+      "proposedCourseId": "saylor-university-prdv200",
+      "sourceIdentity": {
+        "sourceId": "saylor-university-manual",
+        "providerCourseId": "PRDV200"
+      },
+      "platform": "Saylor University",
+      "provider": "Saylor University",
+      "canonicalSourceUrl": "https://learn.saylor.org/course/prdv200",
+      "discoveredAt": "2026-12-23",
+      "observedAt": "2026-12-23",
+      "course": {
+        "id": "saylor-university-prdv200",
+        "title": "Communicating with Data",
+        "platform": "Saylor University",
+        "url": "https://learn.saylor.org/course/prdv200",
+        "skillSlug": "data-analysis",
+        "level": "unknown",
+        "durationHours": null,
+        "language": "unknown",
+        "priceModel": "free",
+        "priceAmount": 0,
+        "currency": "USD",
+        "priceInterval": null,
+        "rating": null,
+        "reviewCount": null,
+        "certificate": true,
+        "lastUpdatedAt": null,
+        "shortDescription": null,
+        "syllabusBullets": [],
+        "prerequisitesBullets": [],
+        "source": "manual"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "sourceUrl": "https://learn.saylor.org/course/prdv200",
+          "observedAt": "2026-12-23"
+        },
+        {
+          "field": "platform",
+          "sourceUrl": "https://learn.saylor.org/course/prdv200",
+          "observedAt": "2026-12-23"
+        },
+        {
+          "field": "sourceUrl",
+          "sourceUrl": "https://learn.saylor.org/course/prdv200",
+          "observedAt": "2026-12-23"
+        },
+        {
+          "field": "availability",
+          "sourceUrl": "https://learn.saylor.org/course/prdv200",
+          "observedAt": "2026-12-23"
+        },
+        {
+          "field": "pricingOptions",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=82088",
+          "observedAt": "2026-12-23",
+          "note": "Course-specific syllabus fees and full-access terms."
+        },
+        {
+          "field": "certificate",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=82088",
+          "observedAt": "2026-12-23",
+          "note": "Non-credit course certificate after a passing final exam; not a professional certification."
+        },
+        {
+          "field": "continuingEducationUnits",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=82088",
+          "observedAt": "2026-12-23",
+          "note": "The official syllabus lists units displayed on the course completion certificate; not college credit or professional certification."
+        }
+      ],
+      "pricingEvidence": [
+        {
+          "id": "saylor-university-prdv200-free",
+          "model": "free",
+          "amount": 0,
+          "currency": "USD",
+          "normalizedUsdAmount": 0,
+          "qualifier": "exact",
+          "cadence": "other",
+          "scope": "Self-paced training and non-credit course certificate path",
+          "normalizationBasis": "provider_published_usd",
+          "actionUrl": "https://learn.saylor.org/course/prdv200",
+          "evidenceUrls": [
+            "https://learn.saylor.org/mod/page/view.php?id=82088",
+            "https://learn.saylor.org/course/prdv200"
+          ],
+          "observedAt": "2026-12-23",
+          "referenceMarket": null,
+          "accessContext": "public_provider_page",
+          "conditions": "Free for full course access and the final exam for a completion certificate; an account and confirmed enrollment are required for full access."
+        }
+      ],
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.saylor.org/course/prdv200",
+          "https://learn.saylor.org/mod/page/view.php?id=82088"
+        ],
+        "observedAt": "2026-12-23"
+      },
+      "sourceMetadata": {
+        "courseId": "saylor-university-prdv200",
+        "sourceUrl": "https://learn.saylor.org/course/prdv200",
+        "sourceType": "official_provider_page",
+        "verificationStatus": "partially_verified",
+        "publicationStatus": "published",
+        "lastVerifiedAt": "2026-12-23",
+        "verifiedFields": {
+          "title": true,
+          "platform": true,
+          "sourceUrl": true,
+          "availability": true,
+          "price": true,
+          "pricingOptions": true,
+          "level": false,
+          "certificate": true,
+          "duration": false,
+          "language": false,
+          "rating": false,
+          "reviewCount": false
+        },
+        "attribution": {
+          "creator": "Saylor University",
+          "sourceUrl": "https://learn.saylor.org/course/prdv200",
+          "syllabusUrl": "https://learn.saylor.org/mod/page/view.php?id=82088",
+          "termsUrl": "https://www.saylor.org/TermsOfUse",
+          "license": "CC BY 3.0 Unported",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "changes": "Selected and normalized first-party listing facts only; no source media, third-party content, or final exams reproduced."
+        },
+        "notes": "Manual staging-only candidate. Completion certificate requires at least 70% on final exam. No academic credit, professional certification, proctoring requirement, endorsement, exact duration or taught language established by this fixture. Software/tool costs outside the course are not represented.",
+        "completionCertificate": {
+          "continuingEducationUnits": 0.9,
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=82088"
+        },
+        "listingEvidence": {
+          "observedOn": "2026-12-23",
+          "method": "Manual review of readable official course and syllabus pages; raw HTTP response hashes were not captured.",
+          "course": {
+            "url": "https://learn.saylor.org/course/prdv200"
+          },
+          "syllabus": {
+            "url": "https://learn.saylor.org/mod/page/view.php?id=82088"
+          },
+          "nonCreditCompletionReference": "https://support.saylor.org/hc/en-us/articles/23586212781844-FAQ-General",
+          "evidenceScope": "Course and syllabus agree on exact listed CEUs. Syllabus confirms 70% final, account/enrollment and free course and completion exam; provider footer CC BY 3.0 excludes exams and third-party material."
+        }
+      }
+    },
+    {
+      "candidateId": "saylor-university-manual:CS207",
+      "proposedCourseId": "saylor-university-cs207",
+      "sourceIdentity": {
+        "sourceId": "saylor-university-manual",
+        "providerCourseId": "CS207"
+      },
+      "platform": "Saylor University",
+      "provider": "Saylor University",
+      "canonicalSourceUrl": "https://learn.saylor.org/course/cs207",
+      "discoveredAt": "2026-12-23",
+      "observedAt": "2026-12-23",
+      "course": {
+        "id": "saylor-university-cs207",
+        "title": "Fundamentals of Machine Learning",
+        "platform": "Saylor University",
+        "url": "https://learn.saylor.org/course/cs207",
+        "skillSlug": "machine-learning",
+        "level": "unknown",
+        "durationHours": null,
+        "language": "unknown",
+        "priceModel": "free",
+        "priceAmount": 0,
+        "currency": "USD",
+        "priceInterval": null,
+        "rating": null,
+        "reviewCount": null,
+        "certificate": true,
+        "lastUpdatedAt": null,
+        "shortDescription": null,
+        "syllabusBullets": [],
+        "prerequisitesBullets": [],
+        "source": "manual"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "sourceUrl": "https://learn.saylor.org/course/cs207",
+          "observedAt": "2026-12-23"
+        },
+        {
+          "field": "platform",
+          "sourceUrl": "https://learn.saylor.org/course/cs207",
+          "observedAt": "2026-12-23"
+        },
+        {
+          "field": "sourceUrl",
+          "sourceUrl": "https://learn.saylor.org/course/cs207",
+          "observedAt": "2026-12-23"
+        },
+        {
+          "field": "availability",
+          "sourceUrl": "https://learn.saylor.org/course/cs207",
+          "observedAt": "2026-12-23"
+        },
+        {
+          "field": "pricingOptions",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=91181",
+          "observedAt": "2026-12-23",
+          "note": "Course-specific syllabus fees and full-access terms."
+        },
+        {
+          "field": "certificate",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=91181",
+          "observedAt": "2026-12-23",
+          "note": "Non-credit course certificate after a passing final exam; not a professional certification."
+        },
+        {
+          "field": "continuingEducationUnits",
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=91181",
+          "observedAt": "2026-12-23",
+          "note": "The official syllabus lists units displayed on the course completion certificate; not college credit or professional certification."
+        }
+      ],
+      "pricingEvidence": [
+        {
+          "id": "saylor-university-cs207-free",
+          "model": "free",
+          "amount": 0,
+          "currency": "USD",
+          "normalizedUsdAmount": 0,
+          "qualifier": "exact",
+          "cadence": "other",
+          "scope": "Self-paced training and non-credit course certificate path",
+          "normalizationBasis": "provider_published_usd",
+          "actionUrl": "https://learn.saylor.org/course/cs207",
+          "evidenceUrls": [
+            "https://learn.saylor.org/mod/page/view.php?id=91181",
+            "https://learn.saylor.org/course/cs207"
+          ],
+          "observedAt": "2026-12-23",
+          "referenceMarket": null,
+          "accessContext": "public_provider_page",
+          "conditions": "Free for full course access and the final exam for a completion certificate; an account and confirmed enrollment are required for full access."
+        }
+      ],
+      "availability": {
+        "status": "current",
+        "evidenceUrls": [
+          "https://learn.saylor.org/course/cs207",
+          "https://learn.saylor.org/mod/page/view.php?id=91181"
+        ],
+        "observedAt": "2026-12-23"
+      },
+      "sourceMetadata": {
+        "courseId": "saylor-university-cs207",
+        "sourceUrl": "https://learn.saylor.org/course/cs207",
+        "sourceType": "official_provider_page",
+        "verificationStatus": "partially_verified",
+        "publicationStatus": "published",
+        "lastVerifiedAt": "2026-12-23",
+        "verifiedFields": {
+          "title": true,
+          "platform": true,
+          "sourceUrl": true,
+          "availability": true,
+          "price": true,
+          "pricingOptions": true,
+          "level": false,
+          "certificate": true,
+          "duration": false,
+          "language": false,
+          "rating": false,
+          "reviewCount": false
+        },
+        "attribution": {
+          "creator": "Saylor University",
+          "sourceUrl": "https://learn.saylor.org/course/cs207",
+          "syllabusUrl": "https://learn.saylor.org/mod/page/view.php?id=91181",
+          "termsUrl": "https://www.saylor.org/TermsOfUse",
+          "license": "CC BY 3.0 Unported",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "changes": "Selected and normalized first-party listing facts only; no source media, third-party content, or final exams reproduced."
+        },
+        "notes": "Manual staging-only candidate. Completion certificate requires at least 70% on final exam. No academic credit, professional certification, proctoring requirement, endorsement, exact duration or taught language established by this fixture. Software/tool costs outside the course are not represented.",
+        "completionCertificate": {
+          "continuingEducationUnits": 1.9,
+          "sourceUrl": "https://learn.saylor.org/mod/page/view.php?id=91181"
+        },
+        "listingEvidence": {
+          "observedOn": "2026-12-23",
+          "method": "Manual review of readable official course and syllabus pages; raw HTTP response hashes were not captured.",
+          "course": {
+            "url": "https://learn.saylor.org/course/cs207"
+          },
+          "syllabus": {
+            "url": "https://learn.saylor.org/mod/page/view.php?id=91181"
+          },
+          "nonCreditCompletionReference": "https://support.saylor.org/hc/en-us/articles/23586212781844-FAQ-General",
+          "evidenceScope": "Course and syllabus agree on exact listed CEUs. Syllabus confirms 70% final, account/enrollment and free course and completion exam; provider footer CC BY 3.0 excludes exams and third-party material."
+        }
+      }
+    }
+  ]
+}

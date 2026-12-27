@@ -1,6 +1,6 @@
 "use client";
 
-import { createElement, useEffect, useMemo, useState } from "react";
+import { createElement, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { CourseCard } from "@/components/CourseCard";
 import { SkillDecisionGuide } from "@/components/SkillDecisionGuide";
@@ -38,7 +38,8 @@ type SkillClientProps = {
   skillSlug: string;
   decisionReadyPairs: DecisionReadyPair[];
   decisionIntro?: string;
-  editorialGuide?: { href: string; label: string };
+  editorialGuide?: { href: string; label: string; prompt: string; afterResults?: boolean };
+  relatedEditorialGuide?: { href: string; label: string };
 };
 
 export default function SkillClient({ skillSlug: rawSkillSlug, ...props }: SkillClientProps) {
@@ -51,10 +52,16 @@ function SkillContent({
   skillSlug,
   decisionReadyPairs,
   decisionIntro,
-  editorialGuide
+  editorialGuide,
+  relatedEditorialGuide
 }: SkillClientProps) {
   const { selectedIds, clear } = useCompareSelection();
   const [filters, setFilters] = useState(defaultSkillFilters);
+  const filterSummary = useRef<HTMLParagraphElement>(null);
+  const resetFilters = () => {
+    setFilters(defaultSkillFilters);
+    filterSummary.current?.focus();
+  };
   const skillCourses = useMemo(() => getCoursesForSkill(skillSlug), [skillSlug]);
   const skillExists = skillCourses.length > 0;
   const alternatives = useMemo(() => getSkillAlternatives(), []);
@@ -101,6 +108,13 @@ function SkillContent({
   ).length;
   const hasActiveFilters = Object.values(filters).some((value) => value !== "All");
 
+  const guideLink = editorialGuide ? (
+    <p className="text-sm text-slate-700">
+      {editorialGuide.prompt}{" "}
+      <Link href={editorialGuide.href} className="font-medium text-blue-700 underline">{editorialGuide.label}</Link>
+    </p>
+  ) : null;
+
   return (
     <section className="flex flex-col gap-8 sm:gap-10">
       <div className="rounded-[1.75rem] border border-slate-200/80 bg-white/90 p-5 shadow-[0_24px_70px_-50px_rgba(15,23,42,0.45)] sm:p-8 lg:p-10">
@@ -139,12 +153,7 @@ function SkillContent({
         />
       ) : null}
 
-      {editorialGuide ? (
-        <p className="text-sm text-slate-700">
-          Preparing for the Power BI exam?{" "}
-          <Link href={editorialGuide.href} className="font-medium text-blue-700 underline">{editorialGuide.label}</Link>
-        </p>
-      ) : null}
+      {!editorialGuide?.afterResults ? guideLink : null}
 
       <Filters
         value={filters}
@@ -154,7 +163,7 @@ function SkillContent({
 
       {skillExists ? (
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 pb-4 text-sm text-slate-600">
-          <p>
+          <p ref={filterSummary} tabIndex={-1} role="status">
             <span className="font-semibold text-slate-900">{filteredCourses.length}</span> of{" "}
             {skillCourses.length} courses shown{hasActiveFilters ? " with current filters" : ""}.
           </p>
@@ -189,7 +198,11 @@ function SkillContent({
         </div>
       ) : filteredCourses.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-slate-600">
-          No courses match these filters. Try adjusting your search or clearing filters.
+          <p>No courses match these filters.</p>
+          <button type="button" onClick={resetFilters}
+            className="mt-4 min-h-11 rounded-lg border border-blue-200 px-4 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50">
+            Clear filters
+          </button>
         </div>
       ) : (
         <div className="grid items-stretch gap-6 lg:grid-cols-2">
@@ -198,6 +211,11 @@ function SkillContent({
           ))}
         </div>
       )}
+
+      {editorialGuide?.afterResults ? guideLink : null}
+      {relatedEditorialGuide ? (
+        <Link href={relatedEditorialGuide.href} className="self-start text-sm font-medium text-blue-700 underline">{relatedEditorialGuide.label}</Link>
+      ) : null}
 
       {skillExists ? (
         <details className="group rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_14px_36px_-30px_rgba(15,23,42,0.4)] sm:p-6">

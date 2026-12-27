@@ -1,0 +1,85 @@
+name: Stage Microsoft Learn catalog
+
+on:
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: Existing Microsoft Learn listing batch
+        type: choice
+        required: true
+        default: canary
+        options:
+          - canary
+          - batch-2
+          - batch-3
+          - batch-4
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stage-microsoft-learn-catalog
+  cancel-in-progress: false
+
+jobs:
+  stage:
+    if: github.repository == 'diegosalazaru/SkillMVP' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout without persisted credentials
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "lts/*"
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Stage bounded public listing batch
+        shell: bash
+        env:
+          REQUESTED_BATCH: ${{ inputs.batch }}
+          SKILLMVP_MS_LEARN_GITHUB_PILOT_AUTHORIZED: "1"
+        run: |
+          set -euo pipefail
+
+          case "$REQUESTED_BATCH" in
+            canary) limit=22 ;;
+            batch-2|batch-3|batch-4) limit=20 ;;
+            *) echo "Unsupported Microsoft Learn batch"; exit 1 ;;
+          esac
+
+          mkdir -p data/staging
+          workspace="$(mktemp -d data/staging/cloud-microsoft-learn.XXXXXXXX)"
+          evidence="$workspace/exports/report.json"
+          mkdir "$workspace/exports"
+          sha256sum data/normalized/courses.json data/normalized/course-source-metadata.json data/decision-grade-manifest.json > "$RUNNER_TEMP/catalog-before.sha256"
+          trap 'sha256sum --check --status "$RUNNER_TEMP/catalog-before.sha256" || { echo "Protected files changed"; exit 1; }' EXIT
+
+          pnpm run:authorized-ingestion -- --source microsoft-learn-github --microsoft-batch "$REQUESTED_BATCH" --limit "$limit" --live --workspace "$workspace" --evidence-output "$evidence" > "$RUNNER_TEMP/microsoft-staging.log"
+
+          node --input-type=commonjs - "$evidence" "$REQUESTED_BATCH" "$limit" <<'NODE'
+          const fs = require("node:fs");
+          const [path, batch, limit] = process.argv.slice(2);
+          const report = JSON.parse(fs.readFileSync(path, "utf8"));
+          if (report.sourceId !== "microsoft-learn-github" ||
+              report.microsoftBatch !== batch ||
+              report.sourcePaused !== false ||
+              report.productionTargetsChanged !== false ||
+              report.discovered !== Number(limit) ||
+              report.valid !== Number(limit) ||
+              report.quarantined !== 0 ||
+              report.confirmedWithdrawals !== 0) {
+            throw new Error("Microsoft Learn staging did not pass all batch and isolation checks.");
+          }
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+            `Microsoft Learn ${batch}: ${report.valid} validated, ${report.quarantined} quarantined; no production writes.\n`);
+          NODE

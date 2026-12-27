@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { Course } from "@/types/course";
 import { useCompareSelection } from "@/contexts/CompareSelectionContext";
-import { courses } from "@/lib/catalog-adapter";
-import { getActionablePricingOptions } from "@/lib/decision-support";
+import { getDistinctPricingAction } from "@/lib/decision-support";
 import { trackOutboundCourseClick } from "@/lib/outbound-tracking";
 import {
   EXTERNAL_PROVIDER_CONTEXT,
@@ -17,19 +16,10 @@ type CourseCardProps = {
 };
 
 export const CourseCard = ({ course }: CourseCardProps) => {
-  const { toggle, isSelected, selectedIds, clear } = useCompareSelection();
-  const primaryPricingOption = getActionablePricingOptions(course)[0] ?? null;
+  const { toggle, isSelected, selectedIds } = useCompareSelection();
+  const primaryPricingOption = getDistinctPricingAction(course);
   const selected = isSelected(course.id);
   const atLimit = selectedIds.length >= 2;
-  const selectedCourses = selectedIds
-    .map((id) => courses.find((item) => item.id === id))
-    .filter((item): item is Course => item != null);
-  const selectedFromAnotherSkill =
-    atLimit &&
-    !selected &&
-    selectedCourses.every((item) =>
-      item.skillTags.every((tag) => !course.skillTags.includes(tag))
-    );
   const durationLabel = course.durationText.toLowerCase();
   const priceLabel = course.priceText.toLowerCase();
   const hasKnownDuration =
@@ -92,6 +82,7 @@ export const CourseCard = ({ course }: CourseCardProps) => {
         <button
           type="button"
           aria-pressed={selected}
+          disabled={atLimit && !selected}
           onClick={() => toggle(course.id)}
           className={`min-h-12 w-full rounded-xl px-4 py-2.5 text-sm font-semibold shadow-sm transition ${
             selected
@@ -101,13 +92,16 @@ export const CourseCard = ({ course }: CourseCardProps) => {
                 : "bg-blue-700 text-white hover:bg-blue-600"
           }`}
         >
-          {selected ? "Remove from compare" : "Add to compare"}
+          {selected ? "Remove from compare" : atLimit ? "Comparison full" : "Add to compare"}
         </button>
         {primaryPricingOption ? (
           <a
             href={primaryPricingOption.actionUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackOutboundCourseClick(course, EXTERNAL_PROVIDER_CONTEXT.card, {
+              kind: "pricing", destinationUrl: primaryPricingOption.actionUrl
+            })}
             aria-label={`Open verified pricing path for ${course.title}: ${primaryPricingOption.scope}`}
             className="flex min-h-11 w-full items-center justify-center rounded-xl border border-blue-200 bg-blue-50 px-4 py-2.5 text-center text-sm font-semibold text-blue-800 transition hover:border-blue-300 hover:bg-blue-100"
           >
@@ -135,18 +129,6 @@ export const CourseCard = ({ course }: CourseCardProps) => {
       <p className="border-t border-slate-100 pt-3 text-xs leading-relaxed text-slate-500">
         {PROVIDER_DETAILS_NOTICE}
       </p>
-      {atLimit && !selected ? (
-        <div className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900">
-          <p>
-            {selectedFromAnotherSkill
-              ? "You have two courses selected from another skill. Clear them to compare courses in this skill."
-              : "You already have two courses selected. Clear them to choose a different pair."}
-          </p>
-          <button type="button" onClick={clear} className="mt-2 min-h-10 rounded-lg border border-amber-300 bg-white px-3 py-2 font-semibold">
-            Clear selection
-          </button>
-        </div>
-      ) : null}
     </article>
   );
 };
