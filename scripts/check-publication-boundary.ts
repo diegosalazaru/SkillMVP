@@ -535,6 +535,10 @@ for (const delta of [
   {ingestion:{...py4eProof.ingestion,sourceIdentity:{sourceId:"dr-chuck-manual",providerCourseId:"PG4E"}}}
 ]) assert.equal(resolveDrChuckListing(py4eCourse,[py4eCourse],[{...py4eProof,...delta}]),false);
 for (const delta of [
+  {amount:1}, {normalizedUsdAmount:1}, {currency:"EUR"}, {qualifier:"starting_at"},
+  {qualifier:undefined}, {cadence:"month"}, {normalizationBasis:"currency_converted"}
+]) assert.equal(resolveDrChuckListing(py4eCourse,[py4eCourse],[{...py4eProof,pricingEvidence:[{...(py4eProof.pricingEvidence[0] as Record<string,unknown>),...delta}]}]),false);
+for (const delta of [
   {title:"Another course"},{url:"https://umsi.py4e.com/"},{platform:"Coursera"},
   {certificate:true},{durationHours:25},{skillSlug:"frontend"},{priceAmount:1},
   {id:"dr-chuck-pg4e",url:"https://www.pg4e.com/"}

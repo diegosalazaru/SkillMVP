@@ -23,6 +23,13 @@ const Credit = z.object({
   changes: z.literal(CHANGES)
 });
 const Digest = z.string().regex(/^[a-f0-9]{64}$/);
+// Require the original persisted free-price fields explicitly, even though the
+// shared pricing parser supplies a backward-compatible default qualifier.
+const ExactFreePrice = z.array(z.object({
+  model:z.literal("free"), amount:z.literal(0), normalizedUsdAmount:z.literal(0),
+  currency:z.literal("USD"), qualifier:z.literal("exact"), cadence:z.literal("other"),
+  normalizationBasis:z.literal("provider_published_usd")
+})).length(1);
 const ListingEvidence = z.object({
   observedOn: z.string().date(),
   course: z.object({url:z.literal(URL), httpStatus:z.literal(200), sha256:Digest}),
@@ -31,7 +38,7 @@ const ListingEvidence = z.object({
 export type DrChuckListing = z.infer<typeof Credit> & { access: string };
 
 type Marker = {
-  courseId: string; sourceUrl?: string; ingestionCandidateId?: string;
+  courseId: string; sourceUrl?: string; ingestionCandidateId?: string; pricingEvidence?: unknown;
   ingestion?: {sourceIdentity?: {sourceId:string;providerCourseId?:string|null};platform?:string;provider?:string};
   attribution?: {creator?:string;sourceUrl?:string};
 };
@@ -71,6 +78,7 @@ export const resolveDrChuckListing = (course:Course, catalog:readonly Origin[], 
       metadata.filter((record) => record.courseId === course.id || isPythonAlias(record.sourceUrl) ||
         isPythonAlias(record.attribution?.sourceUrl) || record.ingestionCandidateId === SOURCE_ID + ":" + NATIVE_ID ||
         (record.ingestion?.sourceIdentity?.sourceId === SOURCE_ID && record.ingestion.sourceIdentity.providerCourseId === NATIVE_ID)).length !== 1) return false;
+  if (!ExactFreePrice.safeParse(matchById[0].pricingEvidence).success) return false;
   const parsed = AcceptedSourceMetadataSchema.safeParse(matchById[0]);
   if (!parsed.success) return false;
   const {data} = parsed;
