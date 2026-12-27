@@ -61,6 +61,12 @@ const PricingCommitmentCard = ({ course }: { course: Course }) => {
             Official syllabus and exam terms
           </a>
         </div>
+      ) : course.drChuckListing ? (
+        <div className="mt-4 rounded-xl border border-blue-100 bg-blue-50/60 p-4 text-sm text-slate-800">
+          <p className="font-semibold">{course.priceText}</p>
+          <p className="mt-2">{course.drChuckListing.access}</p>
+          <a className="mt-2 inline-block font-semibold text-blue-700 underline" href={course.drChuckListing.syllabusUrl}>Official course lessons</a>
+        </div>
       ) : trainingAccess ? (
         <div className="mt-4 rounded-xl border border-blue-100 bg-blue-50/60 p-4 text-sm text-slate-800">
           <p className="font-semibold">{trainingAccess.label}</p>
@@ -349,11 +355,14 @@ export default function CompareClient() {
   const hasListedSaylor = pair.some((course) => course.saylorListing);
   const hasOtherCourse = pair.some((course) => !course.saylorListing);
   const hasAcademyAccess = pair.some((course) => getAcademyTrainingAccess(course));
-  const checklist = hasListedSaylor || hasAcademyAccess
+  const hasDrChuckAccess = pair.some((course) => course.drChuckListing);
+  const checklist = hasListedSaylor || hasAcademyAccess || hasDrChuckAccess
     ? [
         ...pair.map((course) => course.saylorListing
           ? `I checked free enrollment and the non-credit certificate exam for ${course.title}.`
-          : getAcademyTrainingAccess(course)
+          : course.drChuckListing
+            ? `I checked free course access and separate external credential terms for ${course.title}.`
+            : getAcademyTrainingAccess(course)
             ? `I checked Academy training access and whether separate credential terms apply to ${course.title}.`
             : `I checked the final price and any applicable payment terms for ${course.title}.`),
         ...decisionChecklist.slice(1)
@@ -370,7 +379,7 @@ export default function CompareClient() {
           {leftCourse.title} vs {rightCourse.title}
         </h1>
         <p className="max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg">
-          {hasListedSaylor || hasAcademyAccess
+          {hasListedSaylor || hasAcademyAccess || hasDrChuckAccess
             ? "Compare verified access terms, practical differences, and uncertainty before checking the provider pages."
             : "Compare current payment commitments, practical differences, and uncertainty before using provider checkout for final confirmation."}
         </p>
@@ -448,10 +457,12 @@ export default function CompareClient() {
             Pricing commitments
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-950">
-            {hasAcademyAccess ? "Current training access and pricing" : "Current verified pricing"}
+            {hasAcademyAccess || hasDrChuckAccess ? "Current training access and pricing" : "Current verified pricing"}
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            {hasAcademyAccess
+            {hasDrChuckAccess
+              ? "Free PY4E course access is separate from external credential offerings. Other published payment paths retain their USD terms and qualifiers."
+              : hasAcademyAccess
               ? "Free Academy materials are shown separately from credential terms and any published payment paths. Any starting-price qualifiers, taxes, and market terms still apply to the other option."
               : hasListedSaylor
               ? hasOtherCourse
@@ -526,7 +537,9 @@ export default function CompareClient() {
             Verify current terms, then act
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            {hasAcademyAccess
+            {hasDrChuckAccess
+              ? "Confirm free PY4E access and any separate credential terms. If an option requires payment, check regional terms and provider checkout."
+              : hasAcademyAccess
               ? "Confirm Academy training access and any separate credential terms. If an option requires payment, check taxes, eligibility, and regional terms at provider checkout."
               : hasListedSaylor
               ? hasOtherCourse

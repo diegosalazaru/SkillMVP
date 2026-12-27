@@ -6,6 +6,7 @@ import { formatPricingOption } from "@/lib/decision-support";
 import { canExposeAcademyOrigin } from "./data-europa-academy-attribution";
 import { ACADEMY_PLATFORM } from "./data-europa-academy-source";
 import { hasSaylorMetadata, isSaylorCourseOrigin, resolveSaylorListing, SAYLOR_PLATFORM } from "./saylor-listing";
+import { DR_CHUCK_PLATFORM, PY4E_PRICE_LABEL, resolveDrChuckListing } from "./dr-chuck-listing";
 import type { Course } from "@/types/course";
 
 const mapPlatform = (platform: string): Course["platform"] | null => {
@@ -22,6 +23,7 @@ const mapPlatform = (platform: string): Course["platform"] | null => {
   }
   if (normalized === ACADEMY_PLATFORM) return ACADEMY_PLATFORM;
   if (platform === SAYLOR_PLATFORM) return SAYLOR_PLATFORM;
+  if (platform === DR_CHUCK_PLATFORM) return DR_CHUCK_PLATFORM;
   if (normalized === "pluralsight") {
     return "Pluralsight";
   }
@@ -136,6 +138,8 @@ const mapCourse = (course: NormalizedCourse): Course | null => {
   const saylorListing = isSaylorCourseOrigin(course) || matches.some(hasSaylorMetadata)
     ? resolveSaylorListing(course, normalizedCatalog, sourceMetadata) : undefined;
   if (saylorListing === false) return null;
+  const drChuckListing = resolveDrChuckListing(course, normalizedCatalog, sourceMetadata);
+  if (drChuckListing === false) return null;
 
   return {
     id: course.id,
@@ -147,7 +151,7 @@ const mapCourse = (course: NormalizedCourse): Course | null => {
     priceAmount: course.priceAmount,
     currency: course.currency,
     priceInterval: course.priceInterval,
-    priceText: saylorListing ? "Free course and non-credit certificate" : formatPriceText(course),
+    priceText: saylorListing ? "Free course and non-credit certificate" : drChuckListing ? PY4E_PRICE_LABEL : formatPriceText(course),
     durationHours: course.durationHours,
     durationText: formatDurationText(course.durationHours, course.workload),
     rating: course.rating,
@@ -166,6 +170,7 @@ const mapCourse = (course: NormalizedCourse): Course | null => {
     pricingOptions: course.pricingOptions,
     externalUrl: course.url,
     ...(saylorListing ? { saylorListing } : {}),
+    ...(drChuckListing ? { drChuckListing } : {}),
     verifiedFields: sourceMetadataByCourseId.get(course.id)?.verifiedFields ?? {}
   };
 };
