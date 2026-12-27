@@ -134,16 +134,17 @@ export default function CourseDetailClient({ courseId }: CourseDetailClientProps
               <button
                 type="button"
                 aria-pressed={selected}
+                disabled={atLimit}
                 onClick={() => toggle(course.id)}
                 className={`min-h-12 rounded-xl px-5 py-2.5 text-sm font-semibold transition ${
                   selected
                     ? "bg-emerald-600 text-white hover:bg-emerald-500"
                     : atLimit
-                      ? "bg-slate-800 text-slate-500"
+                      ? "cursor-not-allowed bg-slate-800 text-slate-400"
                       : "bg-white text-slate-950 hover:bg-slate-100"
                 }`}
               >
-                {selected ? "Remove from compare" : "Add to compare"}
+                {selected ? "Remove from compare" : atLimit ? "Comparison full" : "Add to compare"}
               </button>
               <Link
                 href={course.skillTags[0] ? `/skills/${course.skillTags[0]}` : "/"}
@@ -237,10 +238,12 @@ export default function CourseDetailClient({ courseId }: CourseDetailClientProps
           ) : null}
           <button
             type="button"
+            aria-pressed={selected}
+            disabled={atLimit}
             onClick={() => toggle(course.id)}
-            className="min-h-11 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:border-slate-400"
+            className="min-h-11 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:border-slate-400 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:border-slate-300"
           >
-            {selected ? "Remove from compare" : "Add to compare"}
+            {selected ? "Remove from compare" : atLimit ? "Comparison full" : "Add to compare"}
           </button>
           {selectedIds.length > 0 ? (
             <button
