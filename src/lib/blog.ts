@@ -34,6 +34,13 @@ export const blogPosts: BlogPost[] = [
         ]
       },
       {
+        heading: "Two more options if you want to start free",
+        points: [
+          "Python for Everybody (PY4E) provides free lessons, a textbook and programming assignments. Try its materials if you prefer to work through programming fundamentals independently.",
+          "If a credential matters too, freeCodeCamp offers a free Python certification with interactive practice, five required projects and an exam. The certification comes from freeCodeCamp; do not assume that it substitutes for a degree or another provider's credential. Both resources are editorial links, not additional listings in the comparison below."
+        ]
+      },
+      {
         heading: "Microsoft Learn: write your first programs and set up VS Code",
         points: [
           "Part 1 is a beginner learning path with four modules. It covers basic input and output, working with data, setting up VS Code, and writing decisions in code. The setup module also introduces GitHub Copilot.",
@@ -72,7 +79,10 @@ export const blogPosts: BlogPost[] = [
       { href: "https://learn.saylor.org/course/cs105", label: "Saylor CS105 course page" },
       { href: "https://learn.saylor.org/mod/page/view.php?id=94217", label: "Saylor CS105 syllabus" },
       { href: "https://learn.microsoft.com/en-us/training/paths/get-started-with-python-fundamentals/", label: "Microsoft Learn Python Fundamentals" },
-      { href: "https://developers.google.com/edu/python", label: "Google's Python Class and exercises" }
+      { href: "https://developers.google.com/edu/python", label: "Google's Python Class and exercises" },
+      { href: "https://www.py4e.com/", label: "Python for Everybody free learning materials" },
+      { href: "https://www.freecodecamp.org/learn/python-v9/", label: "freeCodeCamp Python curriculum" },
+      { href: "https://www.freecodecamp.org/news/freecodecamps-new-python-certification-is-now-live/", label: "freeCodeCamp Python certification requirements" }
     ]
   },
   {
