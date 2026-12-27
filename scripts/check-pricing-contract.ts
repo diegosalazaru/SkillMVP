@@ -17,7 +17,8 @@ import {
   getPairDecisionReadiness,
   getPendingDataRisks,
   getVerifyBeforeEnrollingItems,
-  type PricingOption
+  type PricingOption,
+  type ComparisonRow
 } from "../src/lib/decision-support";
 import { trackOutboundCourseClick } from "../src/lib/outbound-tracking";
 import { isActionablePricingOption } from "../src/lib/pricing-contract";
@@ -403,7 +404,7 @@ const ms = courses.find(course => course.id === "microsoft-learn-3f5f11233fbfc3f
 const ms2 = courses.find(course => course.id === "microsoft-learn-5ca0a8476f955aa8d51931b7");
 assert.ok(ms && ms2);
 for (const right of [exactCourse, ms2]) {
-  const row = buildComparisonRows(ms, right)[0];
+  const row: ComparisonRow = buildComparisonRows(ms, right)[0];
   assert.equal(row.label, "Training access and pricing");
   assert.equal(row.status, "Insufficient data");
   assert.equal(row.left, MICROSOFT_TRAINING_LABEL);
