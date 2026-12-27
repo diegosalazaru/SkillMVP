@@ -803,7 +803,7 @@ const testCloudSnapshotValidator = (root: string) => {
   const baseCourse = { id: "base", url: "https://example.org/course", platform: "Example" };
   const baseRow = { courseId: baseCourse.id, sourceUrl: baseCourse.url, publicationStatus: "published",
     ingestion: { sourceIdentity: { sourceId: "example", providerCourseId: "base" } } };
-  const prepare = (batch: "batch-6" | "batch-8", present: number) => {
+  const prepare = (batch: "batch-6" | "batch-8" | "batch-9", present: number) => {
     const records = microsoftBatchPaths(batch).map((slug, index) => ({
       id: batch + "-" + index, url: microsoftCanonicalCourseUrl(slug), platform: "Microsoft Learn"
     }));
@@ -891,6 +891,19 @@ const testCloudSnapshotValidator = (root: string) => {
   put(fixture.catalogPath, [...fixture.acceptedCourses.slice(0, -1), { ...fixture.acceptedCourses.at(-1),
     url: fixture.acceptedCourses[1].url }]);
   reject();
+  prepare("batch-9", 22);
+  assert.equal(run("batch-9").stdout.trim(), "already-present");
+  prepare("batch-9", 1);
+  reject("batch-9");
+  fixture = prepare("batch-9", 0);
+  result = run("batch-9");
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout.trim(), "append-only");
+  for (const change of [{ sourcePaused: true }, { discovered: 18 }, { valid: 18 }, { isolatedInserted: 18 }, { normalized: 18 }, { isolatedPublished: 18 }, { quarantined: 4 }, { confirmedWithdrawals: 1 }]) {
+    fixture = prepare("batch-9", 0);
+    put(fixture.reportPath, { ...fixture.report, ...change });
+    reject("batch-9");
+  }
   console.log("[check:authorized-ingestion] exact cloud writer cohorts and rejection cases PASS");
 };
 
