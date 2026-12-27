@@ -1074,6 +1074,21 @@ const testRegisteredAggregate = (root: string) => {
   assert.equal(readJson<unknown[]>(join(artifact,"course-source-metadata.json")).length,45);
   assert.deepEqual(readdirSync(artifact).sort(),["course-source-metadata.json","courses.json"]);
   assertProtected();
+  // A replay can legitimately classify identical evidence as unchanged.
+  for (const [refreshed, unchanged] of [[0,22],[10,12]]) {
+    fixtures=prepare();
+    for (const i of [0,1]) {
+      put(fixtures[i].replayReport,{...fixtures[i].report,runId:cohortNames[i]+"-replay",
+        isolatedInserted:0,isolatedRefreshed:refreshed,isolatedUnchanged:unchanged});
+      const replay=validate(i,"registered-replay");
+      assert.equal(replay.status,0,replay.stderr);
+      assert.equal(replay.stdout.trim(),"replay-unchanged");
+    }
+    const result=combine();
+    assert.equal(result.status,0,result.stderr);
+    assert.equal(JSON.parse(result.stdout).count,44);
+    assertProtected();
+  }
   const reject = (args=relative, extraEnv=env) => {
     const bad=combine(args,extraEnv);
     assert.notEqual(bad.status,0,bad.stdout);
@@ -1085,6 +1100,13 @@ const testRegisteredAggregate = (root: string) => {
   fixtures=prepare(); reject(relative,{...env,GITHUB_SHA:"e".repeat(40)});
   fixtures=prepare(); unlinkSync(fixtures[1].firstReport); reject();
   fixtures=prepare(); put(fixtures[1].replayReport,{...fixtures[1].report,runId:"batch-13-replay",isolatedInserted:1,isolatedRefreshed:21}); reject();
+  for (const [refreshed, unchanged] of [[10,11],[23,-1],[10.5,11.5]]) {
+    fixtures=prepare();
+    put(fixtures[1].replayReport,{...fixtures[1].report,runId:"batch-13-replay",isolatedInserted:0,
+      isolatedRefreshed:refreshed,isolatedUnchanged:unchanged});
+    assert.notEqual(validate(1,"registered-replay").status,0);
+    reject();
+  }
   fixtures=prepare(); put(fixtures[1].context,{base,run:"999",cohort:"batch-13"}); reject();
   fixtures=prepare(); put(fixtures[1].firstReport,{...fixtures[1].report,runId:"batch-13-first",isolatedInserted:22,isolatedRefreshed:0,productionDigests:{}}); reject();
   fixtures=prepare();

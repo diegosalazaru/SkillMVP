@@ -67,10 +67,14 @@ for (const [index, cohort] of cohorts.entries()) {
     assert.deepEqual(report.productionDigests, digests);
     assert.equal(report.sourcePaused, false);
     for (const field of ["discovered", "valid", "normalized", "isolatedPublished"]) assert.equal(report[field], 22);
-    for (const field of ["quarantined", "confirmedWithdrawals", "isolatedUpdated", "isolatedUnchanged"]) assert.equal(report[field], 0);
+    for (const field of ["quarantined", "confirmedWithdrawals", "isolatedUpdated"]) assert.equal(report[field], 0);
     for (const field of ["productionTargetsChanged", "decisionGradeManifestChanged", "seoOutputsChanged"]) assert.equal(report[field], false);
     assert.equal(report.isolatedInserted, phase === 0 ? 22 : 0);
-    assert.equal(report.isolatedRefreshed, phase === 0 ? 0 : 22);
+    const refreshed = report.isolatedRefreshed;
+    const unchanged = report.isolatedUnchanged;
+    assert(typeof refreshed === "number" && Number.isInteger(refreshed) && refreshed >= 0);
+    assert(typeof unchanged === "number" && Number.isInteger(unchanged) && unchanged >= 0);
+    assert.equal(refreshed + unchanged, phase === 0 ? 0 : 22);
     assert(typeof report.runId === "string" && /^[a-zA-Z0-9-]+$/.test(report.runId));
     assert(!runs.has(report.runId), "Repeated run identity");
     runs.add(report.runId);

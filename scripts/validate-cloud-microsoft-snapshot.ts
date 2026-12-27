@@ -126,8 +126,13 @@ if (!registered && existing.length === expected.size && report.isolatedInserted 
   assert.equal(existing.length, 0, "Partial overlap requires independent review");
   assert(registered || batch === "batch-8" || batch === "batch-9", "Batch 6 is a no-op control only");
   assert.equal(report.isolatedInserted, replay ? 0 : expected.size);
-  assert.equal(report.isolatedRefreshed, replay ? expected.size : 0);
-  assert.equal(report.isolatedUnchanged, 0);
+  if (replay) {
+    for (const count of [report.isolatedRefreshed, report.isolatedUnchanged]) assert(Number.isInteger(count) && count >= 0);
+    assert.equal(report.isolatedRefreshed + report.isolatedUnchanged, expected.size);
+  } else {
+    assert.equal(report.isolatedRefreshed, 0);
+    assert.equal(report.isolatedUnchanged, 0);
+  }
   const stagedCourses: Course[] = readJson(join(workspace, "accepted", "courses.json"));
   const stagedEvidence: Evidence[] = readJson(join(workspace, "accepted", "course-source-metadata.json"));
   assert.deepEqual(stagedCourses.slice(0, courses.length), courses);
