@@ -926,11 +926,11 @@ const testCloudSnapshotValidator = (root: string) => {
   mkdirSync(production, { recursive: true });
   mkdirSync(join(workspace, "exports"), { recursive: true });
   mkdirSync(join(workspace, "accepted"), { recursive: true });
-  const put = (path: string, value: unknown) => writeFileSync(path, JSON.stringify(value) + "\n");
+  const put = (path: string, value: unknown) => writeFileSync(path, JSON.stringify(value, null, 2) + "\n");
   const baseCourse = { id: "base", url: "https://example.org/course", platform: "Example" };
   const baseRow = { courseId: baseCourse.id, sourceUrl: baseCourse.url, publicationStatus: "published",
     ingestion: { sourceIdentity: { sourceId: "example", providerCourseId: "base" } } };
-  const prepare = (batch: "batch-6" | "batch-8" | "batch-9", present: number) => {
+  const prepare = (batch: "batch-6" | "batch-8" | "batch-9" | "batch-14", present: number) => {
     const records = microsoftBatchPaths(batch).map((slug, index) => ({
       id: batch + "-" + index, url: microsoftCanonicalCourseUrl(slug), platform: "Microsoft Learn"
     }));
@@ -970,9 +970,9 @@ const testCloudSnapshotValidator = (root: string) => {
     put(metadataPath, acceptedRows);
     return {report, acceptedCourses, acceptedRows, reportPath, catalogPath, metadataPath};
   };
-  const run = (batch: string, path = relativeWorkspace) => spawnSync(
+  const run = (batch: string, path = relativeWorkspace, mode = batch === "batch-14" ? "registered-first" : undefined) => spawnSync(
     process.execPath, ["--import", resolve("node_modules/tsx/dist/loader.mjs"),
-      resolve("scripts/validate-cloud-microsoft-snapshot.ts"), path, batch], { cwd: root, encoding: "utf8" }
+      resolve("scripts/validate-cloud-microsoft-snapshot.ts"), path, batch, ...(mode ? [mode] : [])], { cwd: root, encoding: "utf8" }
   );
   const reject = (batch = "batch-8", path = relativeWorkspace) => {
     const result = run(batch, path);
@@ -1031,6 +1031,92 @@ const testCloudSnapshotValidator = (root: string) => {
     put(fixture.reportPath, { ...fixture.report, ...change });
     reject("batch-9");
   }
+  // B14 is the only registered App-writer command currently admitted.
+  prepare("batch-14", 22);
+  assert.equal(run("batch-14").stdout.trim(), "already-present");
+  prepare("batch-14", 1);
+  reject("batch-14");
+  fixture = prepare("batch-14", 0);
+  result = run("batch-14");
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout.trim(), "append-only");
+  const replayPath = join(workspace, "exports", "replay.json");
+  put(replayPath, {...fixture.report, isolatedInserted:0, isolatedRefreshed:22});
+  assert.equal(run("batch-14", relativeWorkspace, "registered-replay").stdout.trim(), "replay-unchanged");
+  put(replayPath, {...fixture.report, isolatedInserted:1, isolatedRefreshed:21});
+  assert.notEqual(run("batch-14", relativeWorkspace, "registered-replay").status, 0);
+  for (const change of [{sourcePaused:true},{discovered:21},{valid:21},{isolatedInserted:21},
+    {normalized:21},{isolatedPublished:21},{quarantined:1},{confirmedWithdrawals:1},
+    {productionDigests:{}},{asOf:"2020-01-01"}]) {
+    fixture = prepare("batch-14",0);
+    put(fixture.reportPath,{...fixture.report,...change});
+    reject("batch-14");
+  }
+  fixture = prepare("batch-14",0);
+  put(fixture.metadataPath,[...fixture.acceptedRows.slice(0,-1),
+    {...fixture.acceptedRows.at(-1),ingestion:fixture.acceptedRows[1].ingestion}]);
+  reject("batch-14");
+  fixture = prepare("batch-14",0);
+  const eventPath = join(root,"event.json");
+  const event = {action:"created",repository:{id:1140024159,full_name:"diegosalazaru/SkillMVP",default_branch:"main"},
+    issue:{number:135,id:5525909266,state:"open"},sender:{type:"User",id:67016611},
+    comment:{body:"skillmvp:write-registered-microsoft-batch14",user:{type:"User",id:67016611}}};
+  const env = {...process.env,GITHUB_EVENT_PATH:eventPath,GITHUB_EVENT_NAME:"issue_comment",
+    GITHUB_REPOSITORY:"diegosalazaru/SkillMVP",GITHUB_REPOSITORY_ID:"1140024159",
+    GITHUB_REF:"refs/heads/main",GITHUB_ACTOR_ID:"67016611",GITHUB_ACTOR:"connector",
+    GITHUB_TRIGGERING_ACTOR:"connector",GITHUB_RUN_ATTEMPT:"1",GITHUB_RUN_ID:"123",
+    GITHUB_SHA:"a".repeat(40)};
+  const select = (payload: unknown, extraEnv = env) => {
+    put(eventPath,payload);
+    return spawnSync(process.execPath,[resolve("scripts/select-registered-microsoft-writer.mjs")],
+      {cwd:root,env:extraEnv,encoding:"utf8"});
+  };
+  assert.equal(select(event).stdout.trim(),"batch-14");
+  for (const body of ["skillmvp:write-registered-microsoft-batch14 ","SKILLMVP:write-registered-microsoft-batch14",
+    "skillmvp:write-registered-microsoft-batch15","skillmvp:stage-microsoft-batch9","batch-14; echo injected","batch-14"]) {
+    assert.notEqual(select({...event,comment:{...event.comment,body}}).status,0);
+  }
+  for(const payload of [{...event,action:"edited"},{...event,sender:{...event.sender,id:99}},
+    {...event,comment:{...event.comment,user:{type:"Bot",id:67016611}}},
+    {...event,issue:{...event.issue,state:"closed"}},{...event,issue:{...event.issue,pull_request:{}}},
+    {...event,repository:{...event.repository,id:1}}]) assert.notEqual(select(payload).status,0);
+  for(const extra of [{GITHUB_RUN_ATTEMPT:"2"},{GITHUB_REF:"refs/heads/another"},
+    {GITHUB_TRIGGERING_ACTOR:"other"},{GITHUB_ACTOR_ID:"99"},{GITHUB_SHA:"invalid"}]) {
+    assert.notEqual(select(event,{...env,...extra}).status,0);
+  }
+  const runner = join(root,"runner");
+  const snapshot = join(runner,"review-snapshot");
+  mkdirSync(snapshot,{recursive:true});
+  copyFileSync(fixture.catalogPath,join(snapshot,"courses.json"));
+  copyFileSync(fixture.metadataPath,join(snapshot,"course-source-metadata.json"));
+  const snapshotEnv = {...env,RUNNER_TEMP:runner,EXPECTED_COHORT:"batch-14"};
+  const digest = (mode:string,extraEnv=snapshotEnv) => spawnSync(process.execPath,
+    [resolve("scripts/registered-microsoft-writer-snapshot.mjs"),mode],
+    {cwd:root,env:extraEnv,encoding:"utf8"});
+  const bound = digest("digest");
+  assert.equal(bound.status,0,bound.stderr);
+  const expectedDigest = bound.stdout.trim();
+  assert.match(expectedDigest,/^[a-f0-9]{64}$/);
+  const verifyEnv = {...snapshotEnv,EXPECTED_DIGEST:expectedDigest};
+  assert.equal(digest("verify",verifyEnv).status,0);
+  assert.notEqual(digest("verify",{...verifyEnv,GITHUB_SHA:"b".repeat(40)}).status,0);
+  assert.notEqual(digest("verify",{...verifyEnv,GITHUB_RUN_ID:"456"}).status,0);
+  assert.notEqual(digest("verify",{...verifyEnv,EXPECTED_COHORT:"batch-15"}).status,0);
+  put(join(snapshot,"courses.json"),[...fixture.acceptedCourses.slice(0,-1),
+    {...fixture.acceptedCourses.at(-1),platform:"Changed"}]);
+  assert.notEqual(digest("verify",verifyEnv).status,0);
+  copyFileSync(fixture.catalogPath,join(snapshot,"courses.json"));
+  put(join(snapshot,"extra.json"),{});
+  assert.notEqual(digest("verify",verifyEnv).status,0);
+  unlinkSync(join(snapshot,"extra.json"));
+  unlinkSync(join(snapshot,"course-source-metadata.json"));
+  assert.notEqual(digest("verify",verifyEnv).status,0);
+  linkSync(fixture.metadataPath,join(snapshot,"course-source-metadata.json"));
+  assert.notEqual(digest("verify",verifyEnv).status,0);
+  unlinkSync(join(snapshot,"course-source-metadata.json"));
+  copyFileSync(fixture.metadataPath,join(snapshot,"course-source-metadata.json"));
+  assert.equal(digest("verify",verifyEnv).status,0);
+  console.log("[check:authorized-ingestion] B14 exact cohort, replay, command and digest boundary PASS");
   console.log("[check:authorized-ingestion] exact cloud writer cohorts and rejection cases PASS");
 };
 

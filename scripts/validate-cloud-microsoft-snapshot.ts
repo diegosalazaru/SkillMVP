@@ -17,8 +17,8 @@ const replay = mode === "registered-replay";
 assert((mode === undefined && process.argv.length === 4) || (registered && process.argv.length === 5),
   "Expected workspace, exact cohort and optional registered stage");
 const batch = process.argv[3];
-assert(batch === "batch-6" || batch === "batch-8" || batch === "batch-9" || batch === "batch-12" || batch === "batch-13", "Unrecognized cohort");
-assert(registered === (batch === "batch-12" || batch === "batch-13"), "Unrecognized cohort for validation mode");
+assert(batch === "batch-6" || batch === "batch-8" || batch === "batch-9" || batch === "batch-12" || batch === "batch-13" || batch === "batch-14", "Unrecognized cohort");
+assert(registered === (batch === "batch-12" || batch === "batch-13" || batch === "batch-14"), "Unrecognized cohort for validation mode");
 if (registered) assert.equal(MICROSOFT_REVISION, "78abb8f2a6376c3d3448acb24722bf3800a77420");
 const targetCount = batch === "batch-6" ? 20 : 22;
 const expected = new Map(
@@ -31,7 +31,7 @@ assert.equal(expected.size, targetCount);
 assert.equal(new Set(expected.values()).size, expected.size);
 assert(![...expected.values()].includes(undefined));
 const workspace = process.argv[2]!;
-assert.match(workspace, registered ? /^data\/staging\/cloud-registered\.[A-Za-z0-9]{8}$/ : /^data\/staging\/cloud-review\.[A-Za-z0-9]{8}$/);
+assert.match(workspace, registered && batch !== "batch-14" ? /^data\/staging\/cloud-registered\.[A-Za-z0-9]{8}$/ : /^data\/staging\/cloud-review\.[A-Za-z0-9]{8}$/);
 const readJson = (relativePath: string) => JSON.parse(readFileSync(relativePath, "utf8"));
 const report = readJson(join(workspace, "exports", replay ? "replay.json" : "report.json"));
 assert.equal(report.sourceId, MICROSOFT_SOURCE_ID);
@@ -117,7 +117,7 @@ const assertExactCohort = (records: Course[], rows: Evidence[]) => {
   assert.equal(rowIds.size, 0);
 };
 const existing = courses.filter((course) => expected.has(course.url));
-if (!registered && existing.length === expected.size && report.isolatedInserted === 0) {
+if ((!registered || (batch === "batch-14" && !replay)) && existing.length === expected.size && report.isolatedInserted === 0) {
   assert.equal(report.isolatedRefreshed + report.isolatedUnchanged, expected.size);
   const ids = new Set(existing.map((course) => course.id));
   assertExactCohort(existing, evidence.filter((row) => ids.has(row.courseId)));
